@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Capture the AI Assistant's Search mode: send each test query, keep the documents it returns, in order.
 
-    .venv/bin/python capture_search.py --cases "../../qa/golden/assistant/meity-search-v1/search_trial_40.json" \
+    .venv/bin/python capture_search.py --cases golden/meity-search-v1/search_trial_40.json \
         --out data/artifacts/search_captured_<date>.json [--dry-run] [--ids A,B] [--force]
 
 Search is a plain JSON call (capture/client.call_search), not the chat stream, and it generates no answer:

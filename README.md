@@ -1,22 +1,22 @@
 # pqa-eval-framework
 
-**Version 0.2.0** · 23 Nov 2026 · [Changelog](#changelog)
+**Version 0.3.0** · 15 Dec 2026 · [Changelog](#changelog)
 
 Test and evaluation framework for the AI-Enabled Common Platform for Parliamentary Questions & Answers (PQA), a
 Government of India platform on which each ministry is an isolated tenant and AI-drafted answers are grounded in
 that tenant's knowledge base.
 
-- **pqa-qa** (this repo): Playwright/TypeScript suites for the Super Admin panel, document ingestion, UI/UX design
+- **pqa-qa**: Playwright/TypeScript suites for the Super Admin panel, document ingestion, UI/UX design
   conformance and Document Intelligence.
-- **PQA_Chabot_Evaluation** (companion repo): scores the tenant AI Assistant, in both Generate reply and Search
+- **pqa-chatbot-eval**: scores the tenant AI Assistant, in both Generate reply and Search
   mode, with RAGAS and LLM judges on AWS Bedrock.
 
 ## Architecture
 
 ![PQA Evaluation Framework v0.2 architecture](docs/architecture/pqa-evaluation-framework.png)
 
-**How to read it.** The diagram has three regions: this repo's suites at the top left, the companion
-PQA_Chabot_Evaluation at the bottom left, and the live platform they test on the right. Each row is one suite: what
+**How to read it.** The diagram has three regions: the pqa-qa suites at the top left, the AI Assistant
+evaluation (`pqa-chatbot-eval`, drawn as PQA_Chabot_Evaluation) at the bottom left, and the live platform they test on the right. Each row is one suite: what
 it reads is above it, the results it writes are to its left, and the part of the platform it drives is to its right.
 Solid arrows are calls and data the framework handles itself. Dashed arrows are indirect: the sign-in cookies, the
 judge calls and the platform team's ingestion. The box colour gives its kind: green for suites and services, purple
@@ -50,21 +50,22 @@ Files:
 | Document ingestion | `pqa-qa/src/ingestion` | `qa:ingest:provision`, then `qa:ingest`, then `qa:ingest:retire` | Ingestion golden set: 89 files, 13 types |
 | UI/UX design conformance | `pqa-qa/src/design` | `qa:design:login -- executive\|parliament\|division`, then `qa:design` | 260 `DS-*` cases from the shared design's FINAL page |
 | Document Intelligence | `pqa-qa/scripts/di-record.mjs` | `qa:di:record -- parliament\|division`, then `extract_outputs.py` and `score_di.py` | Question-only PDFs |
-| AI Assistant | PQA_Chabot_Evaluation | `capture_new_chatbot.py` / `capture_search.py`, then `cli.py` and `build_combined_report.py` | 115 questions, 86 searches |
+| AI Assistant | `pqa-chatbot-eval` | `capture_new_chatbot.py` / `capture_search.py`, then `cli.py` and `build_combined_report.py` | 136 questions, 86 searches |
 
 Offline checks, with no portal access: `npm run typecheck` and `npm run qa:unit`. `npm run qa:pipeline` runs the
 typecheck, the unit tests and the design suite.
 
 The golden sets, test catalogues and the design snapshot live in the `PQA Builder/qa/` workspace, outside this repo;
-`pqa-qa/.env.example` names the setting for each.
+`pqa-qa/.env.example` names the setting for each. The AI Assistant's question sets and Search queries are in
+`pqa-chatbot-eval/`.
 
 ## Results so far
 
 - **Super Admin:** 398 pass, 20 fail, 16 skip (final run, 22–26 Oct).
 - **Ingestion golden run:** type accuracy 0.907, metadata accuracy 0.665, across 13 document types.
-- **AI Assistant, Generate reply (115 questions):** overall 0.75 when the official reply is in the knowledge base,
-  0.71 when it is not; faithfulness 0.99 and 0.98.
-- **AI Assistant, Search (40 queries):** 18 of 25 queries with an ingested reply passed; the withheld reply was never
+- **AI Assistant, Generate reply (136 questions, 2 Dec 2026):** overall 0.84 when the official reply is in the
+  knowledge base, 0.84 when it is not; faithfulness 0.98 and 0.96.
+- **AI Assistant, Search (40 queries, 2 Dec 2026):** 23 of 25 queries with an ingested reply passed; the withheld reply was never
   returned (0 of 8).
 
 ## Design graph
@@ -117,6 +118,8 @@ cp .env.example .env
 
 Fill in `.env` for the suites you run. Sign-in sessions are saved under `pqa-qa/src/.auth/`, which is git-ignored.
 
+The AI Assistant evaluation has its own setup: [pqa-chatbot-eval/SETUP.md](pqa-chatbot-eval/SETUP.md).
+
 ## Rules
 
 - One Playwright process at a time, and one process per saved session.
@@ -126,6 +129,14 @@ Fill in `.env` for the suites you run. Sign-in sessions are saved under `pqa-qa/
 - Judge cost is reported, never gated.
 
 ## Changelog
+
+### 0.3.0 (15 Dec 2026)
+
+- The AI Assistant evaluation moved into this repo as `pqa-chatbot-eval/`, with its history, from the companion
+  repo PQA_Chabot_Evaluation.
+- Portal sign-in goes through Parichay (since 2 Dec 2026) instead of email codes.
+- 87-question main set and 49-question developer-change set; the Search queries are kept in the repo, and Search
+  is scored by counting, with no judge model.
 
 ### 0.2.0 (23 Nov 2026)
 

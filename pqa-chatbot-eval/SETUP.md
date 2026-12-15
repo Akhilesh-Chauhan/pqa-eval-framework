@@ -19,8 +19,8 @@ Commands below are for Windows (Git Bash or PowerShell). On macOS or Linux, use
 ## 1. Get the code
 
 ```bash
-git clone https://github.com/vishnu9315/PQA_Chabot_Evaluation.git
-cd PQA_Chabot_Evaluation
+git clone https://github.com/Akhilesh-Chauhan/pqa-eval-framework.git
+cd pqa-eval-framework/pqa-chatbot-eval
 ```
 
 ## 2. Create the Python environment

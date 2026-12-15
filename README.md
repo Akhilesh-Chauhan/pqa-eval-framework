@@ -13,7 +13,7 @@ that tenant's knowledge base.
 
 ## Architecture
 
-![PQA Evaluation Framework v0.2 architecture](docs/architecture/pqa-evaluation-framework.png)
+![PQA Evaluation Framework v0.3 architecture](docs/architecture/pqa-evaluation-framework.png)
 
 **How to read it.** The diagram has three regions: the pqa-qa suites at the top left, the AI Assistant
 evaluation (`pqa-chatbot-eval`) at the bottom left, and the live platform they test on the right. Each row is one suite: what
@@ -137,6 +137,8 @@ The AI Assistant evaluation has its own setup: [pqa-chatbot-eval/SETUP.md](pqa-c
 - Portal sign-in goes through Parichay (since 2 Dec 2026) instead of email codes.
 - 87-question main set and 49-question developer-change set; the Search queries are kept in the repo, and Search
   is scored by counting, with no judge model.
+- Architecture diagram updated to v0.3: the evaluation drawn as `pqa-chatbot-eval` with its golden sets and its
+  Parichay sign-in, and the cards brought up to date.
 
 ### 0.2.0 (23 Nov 2026)
 

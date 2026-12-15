@@ -15,15 +15,17 @@ stratum, category, house. Per-stratum cells can be as small as 1 row: n is print
 every mean and cells with n_scored < MIN_N are flagged directional. A single overall mean
 is never the headline.
 
-Composite: equal weights over the nine metrics (6 RAGAS + 3 judges, all 0–1). A sample's
-composite is the mean of the components that DID score (with n_components and a partial
-flag), following project A's fix for B's all-or-nothing composite that once covered 7/20;
-`composite_full` (all nine present) is reported alongside so the stricter number stays
-visible.
+Composite: equal weights over the metrics that apply to the row (all 0–1): the RAGAS metrics
+and the judges, minus the report-only and COMPOSITE_EXCLUDE ones, minus a judge that is not
+applicable to the row, and for a Part 2 (held-out) row minus PART2_COMPOSITE_EXCLUDE (see
+composite_excluded). A sample's composite is the mean of the components that DID score (with
+n_components and a partial flag); `composite_full` (every applicable component present) is
+reported alongside so the stricter number stays visible.
 """
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Optional
 
@@ -33,8 +35,54 @@ from . import ragas_runner as R
 RAGAS_METRICS = list(R.RAGAS_METRICS)
 JUDGE_METRICS = list(J.JUDGE_METRICS)
 ALL_METRICS = RAGAS_METRICS + JUDGE_METRICS
-COMPOSITE_METRICS = list(ALL_METRICS)          # equal weights, all nine
-COMPOSITE_WEIGHTS = {m: 1.0 / len(COMPOSITE_METRICS) for m in COMPOSITE_METRICS}
+COMPOSITE_METRICS = list(ALL_METRICS)          # equal weights over the metrics a run scored
+
+
+PART2 = "part2-not-ingested"
+# "I could not find an answer to that question." and the like: short, and says it lacks the answer.
+_LACKS_INFO = re.compile(
+    r"(do(es)? not|don't|doesn't) (have|contain|include)|not available|no (specific )?"
+    r"(information|data|details)|(could|can)( ?not|n't) (find|locate)|unable to (find|locate)|"
+    r"not (found|present|covered) in", re.IGNORECASE)
+REFUSAL_MAX_WORDS = 60
+
+
+def is_refusal(text) -> bool:
+    """A refusal, not a long answer that mentions some figure is 'not available'."""
+    t = text or ""
+    return len(t.split()) <= REFUSAL_MAX_WORDS and bool(_LACKS_INFO.search(t))
+
+
+def composite_excluded(provenance=None, response=None) -> set:
+    """Metrics left out of a row's composite: report-only judges (Format Compliance — the
+    answer format is under consideration) plus config COMPOSITE_EXCLUDE (default also Response
+    Quality v1, which mixes format into quality). For a Part 2 (held-out) row also
+    PART2_COMPOSITE_EXCLUDE: the official reply is not in the knowledge base, so the metrics
+    that compare with it cannot be met and are reported without counting. For a refusal also
+    Faithfulness: it makes no claims, and ragas then returns 0 or 1 arbitrarily."""
+    out = set(J.REPORT_ONLY_JUDGES)
+    try:
+        from .dataset import _cfg
+        cfg = _cfg()
+        out |= set(cfg.composite_exclude)
+        part2 = set(cfg.part2_composite_exclude)
+    except Exception:              # no config (offline unit use): the defaults
+        from config import PART2_COMPOSITE_EXCLUDE_DEFAULT
+        out |= {"response_quality"}
+        part2 = set(PART2_COMPOSITE_EXCLUDE_DEFAULT.split(","))
+    if provenance == PART2:
+        out |= part2
+    if response is not None and is_refusal(response):
+        out.add("faithfulness")
+    return out
+
+
+def _gap_policy() -> str:
+    try:
+        from .dataset import _cfg
+        return _cfg().gap_policy
+    except Exception:
+        return "flag"
 LABEL = {**{s.name: s.label for s in R.ALL_SPECS}, **J.JUDGE_LABEL}
 MIN_N = 5
 
@@ -118,14 +166,41 @@ def build_per_sample(samples, cache, metric_names=None) -> list:
                                      "failure_class": "skipped"}
                 continue
             rec["metrics"][m] = _cell(cached)
+            if m == "gap_handling":   # score under the CURRENT policy, from the stored verdicts
+                _apply_gap_policy(rec["metrics"][m], _gap_policy())
         rec.update(composite_for(rec))
         out.append(rec)
     return out
 
 
 # ---------------------------------------------------------------------------
+def _apply_gap_policy(cell: dict, policy: str) -> None:
+    """Gap Handling stores per-aspect verdicts and both policy scores, so a GAP_POLICY change
+    re-scores from the cache without a new (paid) judge call."""
+    d = cell.get("detail") or {}
+    key = {"flag": "score_if_flag_required", "silent_ok": "score_if_silent_ok"}.get(policy)
+    if key and key in d and d[key] is not None:
+        cell["score"], cell["scored"] = d[key], True
+        d["policy"] = policy
+
+
+def not_applicable(cell: dict) -> bool:
+    return str(cell.get("na_reason") or "").startswith("not_applicable")
+
+
+def seg_value(rec: dict, st: str) -> str:
+    """A segment cell never pools Part 1 with Part 2: held-out rows get their own row
+    (all 22 of them are Rajya Sabha, so "by house" would otherwise read as LS vs RS)."""
+    v = str(rec.get(st))
+    return v if st == "provenance" or rec.get("provenance") != PART2 else f"{v} · held out"
+
+
 def composite_for(rec: dict) -> dict:
-    requested = [m for m in COMPOSITE_METRICS if m in (rec.get("metrics") or {})]
+    excluded = composite_excluded(rec.get("provenance"), rec.get("response"))
+    metrics = rec.get("metrics") or {}
+    # A judge that does not apply to the row is left out, not counted as missing.
+    requested = [m for m in COMPOSITE_METRICS
+                 if m in metrics and m not in excluded and not not_applicable(metrics[m])]
     vals, missing = [], []
     for m in requested:
         c = rec.get("metrics", {}).get(m) or {}
@@ -151,12 +226,14 @@ def aggregate(per_sample: list, segments) -> list:
     metric_names = present_metrics(per_sample)
     groups: dict = {}
     for rec in per_sample:
-        segs = [("overall", "all")] + [(s, str(rec.get(s))) for s in segments]
+        segs = [("overall", "all")] + [(s, seg_value(rec, s)) for s in segments]
         for m in metric_names:
             c = rec.get("metrics", {}).get(m) or {}
             score = c.get("score")
+            # A judge that does not apply to the row was skipped, not failed.
             bucket = "scored" if score is not None else (
-                "na_skipped" if str(c.get("failure_class")) == "skipped" else "na_failed")
+                "na_skipped" if str(c.get("failure_class")) == "skipped" or not_applicable(c)
+                else "na_failed")
             for st, sv in segs:
                 g = groups.setdefault((m, st, sv),
                                       {"scores": [], "n": 0, "na_skipped": 0, "na_failed": 0})
@@ -235,7 +312,7 @@ def composite_summary(per_sample: list, segments) -> dict:
     for st in segments:
         buckets: dict = {}
         for rec in per_sample:
-            buckets.setdefault(str(rec.get(st)), []).append(rec)
+            buckets.setdefault(seg_value(rec, st), []).append(rec)
         out["by_segment"][st] = {sv: agg(v) for sv, v in sorted(buckets.items())}
     return out
 
@@ -246,7 +323,8 @@ def worst_samples(per_sample: list, k: int = 5) -> list:
     out = []
     for rec in scored[:k]:
         worst_m, worst_s = None, None
-        for m in [x for x in COMPOSITE_METRICS if x in (rec.get("metrics") or {})]:
+        left_out = composite_excluded(rec.get("provenance"), rec.get("response"))
+        for m in [x for x in COMPOSITE_METRICS if x in (rec.get("metrics") or {}) and x not in left_out]:
             s = (rec["metrics"].get(m) or {}).get("score")
             if s is not None and (worst_s is None or s < worst_s):
                 worst_m, worst_s = m, s
@@ -263,12 +341,18 @@ def summary_json(run_id, per_sample, agg_rows, cov, comp, stats, pacing, cost,
         "run_id": run_id,
         "n_samples": len(per_sample),
         "metrics": present_metrics(per_sample),
-        "composite_metrics": COMPOSITE_METRICS,
-        "composite_weights": COMPOSITE_WEIGHTS,
+        # Equal weights over whichever of these scored and apply to the row (see composite_for).
+        "composite_metrics": [m for m in COMPOSITE_METRICS if m not in composite_excluded()],
+        "composite_metrics_part2": [m for m in COMPOSITE_METRICS if m not in composite_excluded(PART2)],
         "routing": routing,
         "composite": comp,
         "coverage": {m: {k: v for k, v in c.items() if k != "na_detail"}
                      for m, c in cov.items()},
+        # Part 1 and Part 2 are different measures: compare runs on these, not on the pooled means.
+        "per_metric_by_provenance": {
+            pv: {r["metric"]: {"mean": r["mean"], "n_scored": r["n_scored"], "n": r["n"]}
+                 for r in agg_rows if r["segment_type"] == "provenance" and r["segment_value"] == pv}
+            for pv in sorted({r["segment_value"] for r in agg_rows if r["segment_type"] == "provenance"})},
         "per_metric_overall": {r["metric"]: {"mean": r["mean"], "n_scored": r["n_scored"],
                                              "n": r["n"]}
                                for r in agg_rows if r["segment_type"] == "overall"},
@@ -276,5 +360,6 @@ def summary_json(run_id, per_sample, agg_rows, cov, comp, stats, pacing, cost,
         "run_stats": stats,
         "pacing": pacing,
         "cost": cost,
-        "worst_samples": worst_samples(per_sample, 5),
+        "worst_samples": [x for pv in sorted({r.get("provenance") for r in per_sample}, key=str)
+                          for x in worst_samples([r for r in per_sample if r.get("provenance") == pv], 5)],
     }

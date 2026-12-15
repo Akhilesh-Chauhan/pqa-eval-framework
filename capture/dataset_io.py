@@ -25,12 +25,14 @@ PROTECTED_FIELDS = (
 )
 
 # Fields this script is responsible for populating from a live capture.
-CAPTURE_FIELDS = ("response", "retrieved_contexts", "cited_sources", "cited_sources_raw")
+CAPTURE_FIELDS = ("response", "retrieved_contexts", "cited_sources", "cited_sources_raw",
+                  # kept across a resumed capture, or only the last invocation's rows would have them
+                  "stream_matches_final", "capture_seconds", "chat_session_id", "stream_text")
 
-# Defaults are this project's dataset (meity-pq-SHORT-2part-v1: 66 rows, all
+# Defaults are this project's dataset (meity-pq-SHORT-2part-v2: 87 rows, all
 # ragas_eligible, no judge-only rows); override with these env vars if the dataset changes.
-EXPECTED_TOTAL_ROWS = int(os.environ.get("GOLDEN_EXPECTED_TOTAL_ROWS", "66"))
-EXPECTED_RAGAS_ELIGIBLE = int(os.environ.get("GOLDEN_EXPECTED_RAGAS_ELIGIBLE", "66"))
+EXPECTED_TOTAL_ROWS = int(os.environ.get("GOLDEN_EXPECTED_TOTAL_ROWS", "87"))
+EXPECTED_RAGAS_ELIGIBLE = int(os.environ.get("GOLDEN_EXPECTED_RAGAS_ELIGIBLE", "87"))
 _judge_only_raw = os.environ.get("GOLDEN_EXPECTED_JUDGE_ONLY_IDS", "")
 EXPECTED_JUDGE_ONLY_IDS = tuple(x.strip() for x in _judge_only_raw.split(",") if x.strip())
 
@@ -86,7 +88,9 @@ def load_existing_capture(path: Path) -> Optional[dict]:
 def row_already_captured(row: dict) -> bool:
     """True if this row already holds a genuine successful capture that --resume should
     skip: a non-empty response and no recorded capture_error."""
-    return bool(row.get("response")) and not row.get("capture_error")
+    # A follow-up captured without its earlier turn is not a usable capture: try it again.
+    return (bool(row.get("response")) and not row.get("capture_error")
+            and not str(row.get("capture_status") or "").endswith("_no_continuity"))
 
 
 def assert_protected_fields_unchanged(original_row: dict, new_row: dict) -> None:

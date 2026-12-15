@@ -344,3 +344,42 @@ def test_follow_up_row_sent_standalone_and_flagged_when_prior_turn_unavailable(
     by_id = {r["id"]: r for r in saved["rows"]}
     assert by_id["GD-F2"]["capture_status"] == "captured_preview_only_no_continuity"
     assert by_id["GD-F1"]["response"] == ""  # untouched - never selected by --ids
+
+
+def test_request_limit_stops_the_run_instead_of_firing_every_question_into_it(tmp_path, fake_env, monkeypatch):
+    """21 Nov 2026: the portal answered 60 requests, then refused the 61st with HTTP 429. The run must
+    stop there; the questions not yet asked stay un-attempted and are asked on the next run."""
+    import io
+    import urllib.error
+    golden_path = _make_golden(tmp_path, n_rows=5)
+    calls = []
+
+    def fake_post(req, timeout):
+        calls.append(1)
+        if len(calls) >= 3:
+            raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {"Retry-After": "120"},
+                                         io.BytesIO(b'{"detail":"Too many assistant requests. Please try again later."}'))
+        return _sse_ok("a real answer")
+
+    monkeypatch.setattr(client_mod, "_http_post", fake_post)
+    out_path = tmp_path / "out.json"
+    assert cnc.main(["--golden", str(golden_path), "--out", str(out_path)]) == 4
+    assert len(calls) == 3                                             # two answers, one refusal, then nothing
+    rows = json.loads(out_path.read_text(encoding="utf-8"))["rows"]
+    assert [r["capture_status"] for r in rows] == ["captured_preview_only"] * 2 + ["failed"] + ["not_captured"] * 2
+    assert "Retry-After: 120" in rows[2]["capture_error"]
+    # the next run asks only what is still missing
+    calls.clear()
+    monkeypatch.setattr(client_mod, "_http_post", lambda req, timeout: calls.append(1) or _sse_ok("later answer"))
+    assert cnc.main(["--golden", str(golden_path), "--out", str(out_path)]) == 0
+    assert len(calls) == 3
+
+
+def test_min_interval_spaces_the_requests(tmp_path, fake_env, monkeypatch):
+    golden_path = _make_golden(tmp_path, n_rows=3)
+    monkeypatch.setenv("PQA_CHATBOT_MIN_INTERVAL", "30")
+    slept = []
+    monkeypatch.setattr(cnc.time, "sleep", lambda s: slept.append(round(s)))
+    monkeypatch.setattr(client_mod, "_http_post", lambda req, timeout: _sse_ok("a real answer"))
+    assert cnc.main(["--golden", str(golden_path), "--out", str(tmp_path / "out.json")]) == 0
+    assert slept == [30, 30]                                           # before the 2nd and 3rd request, not the 1st

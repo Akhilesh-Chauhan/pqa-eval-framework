@@ -231,7 +231,11 @@ def _row_detail(rec, metrics, esc) -> list:
 
     notes = []
     for k, label in (("completeness", "Completeness"), ("response_quality", "Response quality"),
-                     ("sources_validation", "Sources")):
+                     ("sources_validation", "Sources"), ("answer_quality", "Answer quality"),
+                     ("temporal_accuracy", "Temporal accuracy"), ("gap_handling", "Gap handling"),
+                     ("instruction_following", "Instruction following"),
+                     ("format_compliance", "Format (report only)"),
+                     ("reply_comparison", "Parliament reply vs chatbot (report only)")):
         c = m.get(k) or {}
         if not c.get("justification"):
             continue
@@ -283,10 +287,11 @@ def build_html(per_sample, cfg, run_meta=None, cost=None, snapshot=None, pacing=
                "knowledge base, so several of its scores are low by design." if has_parts else
                "read the provenance split first: the subsets have different lineage.")
     w(f'<div class="notice">A single overall mean is never the headline — {lineage} Composite '
-      f'(equal-weight, 9 metrics): <b>{"—" if o["composite_mean"] is None else o["composite_mean"]}'
-      f'</b> over {o["n_scored"]}/{o["n_total"]} rows '
-      f'(strict all-components: {"—" if o["composite_full_mean"] is None else o["composite_full_mean"]} '
-      f'over {o["n_full"]}).</div>')
+      f'(equal-weight; Part 1 and Part 2 use different metrics, report section 3): '
+      + "; ".join(f'{html.escape(str(pv))} <b>{"—" if c["composite_mean"] is None else c["composite_mean"]}</b> '
+                  f'over {c["n_scored"]}/{c["n_total"]}'
+                  for pv, c in sorted((comp["by_segment"].get("provenance") or {}).items()))
+      + f' (all {o["n_total"]} rows pooled is not a meaningful figure).</div>')
 
     from .dataset import FULL_ANSWER_CONTEXT_IDS
     fa = [r["id"] for r in per_sample if r["id"] in FULL_ANSWER_CONTEXT_IDS]

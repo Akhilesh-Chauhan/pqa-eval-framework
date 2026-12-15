@@ -10,6 +10,7 @@ runs/
 data/artifacts/*
 !data/artifacts/.gitkeep
 !data/artifacts/judge_prompts_v1.md
+!data/artifacts/judge_prompts_meity_v1.md
 # The 2026-11-20 capture of the MeitY chatbot and the scoring input built from it, so a
 # teammate can score without re-capturing. The capture debug log stays local.
 !data/artifacts/golden_dataset_new_chatbot_captured.json

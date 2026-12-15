@@ -1,8 +1,8 @@
 # Setting up PQA_ragas
 
 This repository scores the MeitY Parliament AI chatbot (`https://pqa.myscheme.in/meityy`)
-on 66 real parliamentary questions, using 6 RAGAS metrics and 3 LLM judges on AWS Bedrock.
-The chatbot's answers from 20 Nov 2026 are already included, so you can score them without
+on 87 real parliamentary questions, using 6 RAGAS metrics and 3 LLM judges on AWS Bedrock.
+The chatbot's answers from 20 Nov 2026 (the earlier 66-row set) are already included, so you can score them without
 logging in to the portal.
 
 Commands below are for Windows (Git Bash or PowerShell). On macOS or Linux, use
@@ -12,7 +12,7 @@ Commands below are for Windows (Git Bash or PowerShell). On macOS or Linux, use
 
 | For | You need |
 |---|---|
-| Scoring (the main use) | Git, **Python 3.10.x exactly** (newer versions break the pinned `ragas` 0.4.3), and AWS credentials with Bedrock access in `ap-south-1` to `global.anthropic.claude-sonnet-5` and `amazon.titan-embed-text-v2:0` |
+| Scoring (the main use) | Git, **Python 3.10.x exactly** (newer versions break the pinned `ragas` 0.4.3), and AWS credentials with Bedrock access in `ap-south-1` to `in.anthropic.claude-sonnet-5` and `amazon.titan-embed-text-v2:0` |
 | Capturing fresh answers (optional) | Node.js 18 or newer, and your own login on the MeitY portal |
 | Reading the source documents (optional) | `documents.zip` from the repo owner (395 MB of PDFs) |
 
@@ -50,8 +50,9 @@ else as it is; the defaults are this project's settings. Never commit `.env`.
 .venv/Scripts/python.exe cli.py --connectivity        # one small paid call
 ```
 
-`--validate` should report `66 rows parsed (44 part1-ingested + 22 part2-not-ingested)` and
-0 warnings. `--connectivity` should end with `thinking active on this call: True`.
+`--validate` should report `87 rows parsed (65 part1-ingested + 22 part2-not-ingested)` and
+0 warnings for a capture of the current set (the included 20 Nov file shows 66 rows and one warning,
+`expected 87 samples, found 66`). `--connectivity` should end with `thinking active on this call: True`.
 
 ## 5. Score
 
@@ -60,7 +61,7 @@ else as it is; the defaults are this project's settings. Never commit `.env`.
 ```
 
 This takes about 20 minutes and costs about $29 on Bedrock. Results go to
-`runs/run_vN/<timestamp>/`:
+`runs/run_vN/<timestamp>/` (finished rounds are then filed by date under `runs/`; see `runs/README.md`):
 
 - `dashboard.html`: the shareable report. Open it in a browser.
 - `report.md`: the same results as text.
@@ -87,7 +88,7 @@ cd auth-capture
 npm install
 npx playwright install chromium
 cp .env.example .env
-npm run login        # asks for your portal email, then the 6-digit code from your inbox
+npm run login        # opens a browser window on Parichay: sign in there yourself
 cd ..
 ```
 
@@ -103,7 +104,7 @@ without `--force` the script skips them all.
 ```
 
 The first capture command asks a single question, so you can check the login works before
-asking all 66. For a different dataset, see "Using a new dataset" in `README.md`.
+asking all 87. For a different dataset, see "Using a new dataset" in `README.md`.
 
 ## If something goes wrong
 
@@ -113,4 +114,4 @@ asking all 66. For a different dataset, see "Using a new dataset" in `README.md`
 | `[error] no scoring input yet` | `data/artifacts/golden_dataset_final_unified_eval.json` is missing. Pull the repository again, or run `tools/build_unified_eval.py` after a capture. |
 | Bedrock `AccessDeniedException` | Your AWS account doesn't have access to the model in `ap-south-1`. Request access in the Bedrock console. |
 | Capture fails with 401 or 403 | The portal session expired. Run `npm run login` in `auth-capture/` again. |
-| `npm run login` times out | Enter the code within 3 minutes of it being sent, then run it again. |
+| `npm run login` times out | Finish the Parichay sign-in within 10 minutes of the window opening, then run it again. |

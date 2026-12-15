@@ -29,8 +29,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 WORKSPACE = ROOT.parent
 
-# Judge model pinned by the S10 spec (Claude Sonnet on Bedrock + Titan V2 embeddings).
-PINNED_MODEL_ID = "global.anthropic.claude-sonnet-5"
+# Judge model: Claude Sonnet 5, as the S10 spec pins, through the India profile (in.) instead of global.
+# (owner decision, 21 Nov 2026; same model, so scores compare). Known limit: the chatbot also answers with
+# Sonnet 5, so the judge marks its own model's work. Opus 5 was tried first, but the AWS organization's
+# service control policy denies Opus 5 and 5.5 to this account; Opus 4.8 is the allowed alternative.
+PINNED_MODEL_ID = "in.anthropic.claude-sonnet-5"
 PINNED_EMBED_ID = "amazon.titan-embed-text-v2:0"
 
 # Efforts Bedrock accepts for this model, weakest -> strongest (probed by the Parivesh
@@ -71,6 +74,10 @@ def _f(name: str, default: float) -> float:
 
 def _i(name: str, default: int) -> int:
     return int(_f(name, default))
+
+
+PART2_COMPOSITE_EXCLUDE_DEFAULT = ("answer_correctness,semantic_similarity,answer_relevancy,"
+                                   "context_precision,context_recall,completeness,sources_validation")
 
 
 def _s(name: str, default: str) -> str:
@@ -146,8 +153,8 @@ class Config:
     documents_dir: Path = field(default_factory=lambda: Path(
         _s("PQA_DOCUMENTS_DIR", str(ROOT / "documents"))).resolve())
 
-    # This project's dataset size (meity-pq-SHORT-2part-v1); override with MOC_EXPECTED_N.
-    expected_sample_count: int = field(default_factory=lambda: _i("MOC_EXPECTED_N", 66))
+    # This project's dataset size (meity-pq-SHORT-2part-v2); override with MOC_EXPECTED_N.
+    expected_sample_count: int = field(default_factory=lambda: _i("MOC_EXPECTED_N", 87))
 
     # --- report segments. Provenance FIRST: Part 1 (ingested) and Part 2 (not ingested)
     # must always be readable separately, never averaged together. ---
@@ -155,12 +162,34 @@ class Config:
                       "category", "house")
 
     # --- cost rates ($ per 1K tokens; tracked and reported, NEVER gated) ---
-    rate_llm_in_per_1k: float = field(default_factory=lambda: _f("RATE_LLM_IN_PER_1K", 0.003))
-    rate_llm_out_per_1k: float = field(default_factory=lambda: _f("RATE_LLM_OUT_PER_1K", 0.015))
+    # Bedrock list price of the pinned judge, 21 Nov 2026: Claude Sonnet 5 through a geo profile (in.) is
+    # $2.20 / $11.00 per million tokens; the global. profile is $2.00 / $10.00. Change with the model.
+    rate_llm_in_per_1k: float = field(default_factory=lambda: _f("RATE_LLM_IN_PER_1K", 0.0022))
+    rate_llm_out_per_1k: float = field(default_factory=lambda: _f("RATE_LLM_OUT_PER_1K", 0.011))
     rate_embed_per_1k: float = field(default_factory=lambda: _f("RATE_EMBED_PER_1K", 0.00002))
 
     # stability check: max tolerated spread across smoke repeats on a composite metric
     stability_tolerance: float = field(default_factory=lambda: _f("STABILITY_TOLERANCE", 0.05))
+
+    # --- MeitY custom judges (judge_prompts_meity_v1.md, 20 Nov 2026) ----------------------
+    # How Gap Handling scores an unsupported aspect the answer does not mention: `flag` (the
+    # spec: every gap must be stated) or `silent_ok` (the developer's 20 Nov change removed
+    # "Not covered" notes). Pending the MeitY owner's decision; stamped on every run.
+    gap_policy: str = field(default_factory=lambda: _s("GAP_POLICY", "flag").lower())
+    # Which rows get the Parliament Reply vs Chatbot comparison: `part2` (not-ingested rows,
+    # the default) or `all`.
+    reply_comparison_scope: str = field(default_factory=lambda: _s("REPLY_COMPARISON_SCOPE", "part2").lower())
+    # Judges kept OUT of the composite (comma-separated). Format Compliance always is: the
+    # answer format is under consideration. Response Quality (v1) mixes format into quality.
+    composite_exclude: tuple = field(default_factory=lambda: tuple(
+        x.strip() for x in _s("COMPOSITE_EXCLUDE", "response_quality,format_compliance").split(",")
+        if x.strip()))
+    # Part 2 (held-out) rows cannot contain the official reply, so the metrics that compare the
+    # answer or the retrieval with it are reported for them but kept out of THEIR composite.
+    # Answer Relevancy is listed because ragas scores an honest "not available" 0.
+    part2_composite_exclude: tuple = field(default_factory=lambda: tuple(
+        x.strip() for x in _s("PART2_COMPOSITE_EXCLUDE", PART2_COMPOSITE_EXCLUDE_DEFAULT).split(",")
+        if x.strip()))
 
     # --- Answer Correctness weighting (OWNER OVERRIDE, 2026-08-20) -------------------------
     # ragas ships weights [0.75, 0.25] over [claim-F1, semantic similarity] and beta=1.0
@@ -205,11 +234,18 @@ class Config:
     # --- derived input paths ---
     @property
     def unified_eval_json(self) -> Path:
-        return self.artifacts_dir / "golden_dataset_final_unified_eval.json"
+        # UNIFIED_EVAL_JSON scores another row file with the same judges, e.g. the Document
+        # Intelligence drafts exported by qa/golden/document-intelligence/di-eval/score_di.py.
+        return Path(_s("UNIFIED_EVAL_JSON",
+                       str(self.artifacts_dir / "golden_dataset_final_unified_eval.json"))).resolve()
 
     @property
     def judge_prompts_md(self) -> Path:
         return self.artifacts_dir / "judge_prompts_v1.md"
+
+    @property
+    def judge_prompts_meity_md(self) -> Path:
+        return self.artifacts_dir / "judge_prompts_meity_v1.md"
 
     @property
     def freeze_manifest_json(self) -> Path:
@@ -266,10 +302,18 @@ class Config:
             problems.append(f"BEDROCK_THINKING={self.thinking_mode!r} is not adaptive|enabled|off")
         if self.thinking_mode == "adaptive" and self.thinking_effort not in THINKING_EFFORTS:
             problems.append(f"BEDROCK_THINKING_EFFORT={self.thinking_effort!r} not in {THINKING_EFFORTS}")
+        if self.gap_policy not in ("flag", "silent_ok"):
+            problems.append(f"GAP_POLICY={self.gap_policy!r} is not flag|silent_ok")
+        if self.reply_comparison_scope not in ("part2", "all"):
+            problems.append(f"REPLY_COMPARISON_SCOPE={self.reply_comparison_scope!r} is not part2|all")
+        if "format_compliance" not in self.composite_exclude:
+            problems.append("COMPOSITE_EXCLUDE must keep format_compliance out of the composite "
+                            "(answer format is under consideration)")
         if self.pace_concurrency_max > self.boto_pool:
             problems.append("PACE_CONCURRENCY_MAX exceeds BOTO_POOL — calls will starve on sockets")
         for label, p in (("unified eval file", self.unified_eval_json),
                          ("judge prompts", self.judge_prompts_md),
+                         ("MeitY judge prompts", self.judge_prompts_meity_md),
                          ("freeze manifest", self.freeze_manifest_json),
                          ("golden_v2 (lineage/join)", self.golden_v2_json),
                          ("kb snapshot sha", self.kb_snapshot_sha_file)):
@@ -285,7 +329,7 @@ class Config:
         d["segments"] = list(self.segments)
         d["additional_model_request_fields"] = self.additional_model_request_fields()
         d["thinking_enabled"] = self.thinking_enabled
-        d["temperature"] = "unset (Sonnet 5 rejects the parameter; thinking implies temperature=1)"
+        d["temperature"] = "unset (the judge model rejects the parameter; thinking implies temperature=1)"
         return d
 
 

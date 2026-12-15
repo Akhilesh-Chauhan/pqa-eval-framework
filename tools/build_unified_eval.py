@@ -46,9 +46,26 @@ def build(captured_path: Path, out_path: Path) -> dict:
             f"{len(not_captured)} row(s) were never captured: {not_captured[:5]}"
             f"{'...' if len(not_captured) > 5 else ''} - run capture_new_chatbot.py "
             f"again (it resumes automatically) before building the unified eval file.")
-    if failed:
-        print(f"WARNING: {len(failed)} row(s) have capture_status='failed' and will be "
-              f"scored with an empty response: {failed}", file=sys.stderr)
+    # A question the capture got no answer for (error, timeout) and a follow-up sent without its
+    # earlier turn are NOT scored: an empty or context-less answer would be marked as the
+    # assistant's quality. They are listed in the report (section 9b) instead.
+    def unusable(r):
+        return (r.get("capture_status") == "failed" or not r.get("response")
+                or str(r.get("capture_status") or "").endswith("_no_continuity"))
+    not_scored = [{"id": r["id"], "capture_status": r.get("capture_status"),
+                   "capture_error": r.get("capture_error")} for r in data["rows"] if unusable(r)]
+    if not_scored:
+        print(f"WARNING: {len(not_scored)} row(s) have no usable answer and are left out of scoring "
+              f"(listed in the report): {[x['id'] for x in not_scored]}. Re-run capture_new_chatbot.py "
+              f"to retry them.", file=sys.stderr)
+    data = {**data, "rows": [r for r in data["rows"] if not unusable(r)]}
+    # Where the streamed text was kept (it differed at capture time), judge it again by the current
+    # rule, so a rule fixed after the capture does not leave stale flags in the report.
+    from capture.client import stream_matches_final
+    for r in data["rows"]:
+        if r.get("stream_text"):
+            r["stream_matches_final"] = stream_matches_final(r["stream_text"], r.get("response") or "")
+    data["n_rows"] = len(data["rows"])
 
     unified = {
         "name": data.get("name"),
@@ -59,6 +76,7 @@ def build(captured_path: Path, out_path: Path) -> dict:
         ),
         "amendments": data.get("amendments", []),
         "n_rows": data["n_rows"],
+        "not_scored": not_scored,
         "rows": data["rows"],
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)

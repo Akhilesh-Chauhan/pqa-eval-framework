@@ -88,9 +88,10 @@ def _now_iso() -> str:
 
 # ---------------------------------------------------------------------------
 def _split_metrics(names):
-    """Split a --metrics list into (ragas_subset, judge_subset); None -> full sets."""
+    """Split a --metrics list into (ragas_subset, judge_subset); None -> the RAGAS set and the
+    default judges (judge_runner.DEFAULT_JUDGES: v1 Response Quality only when named)."""
     if not names:
-        return list(R.RAGAS_METRICS), list(J.JUDGE_METRICS)
+        return list(R.RAGAS_METRICS), list(J.DEFAULT_JUDGES)
     unknown = [n for n in names if n not in R.BY_NAME and n not in J.JUDGE_METRICS]
     if unknown:
         raise SystemExit(f"[error] unknown metric(s): {unknown}; known: "
@@ -140,7 +141,7 @@ def _run_dir(cfg, smoke=False, name=None) -> Path:
         return d
     mx = 0
     if cfg.runs_dir.exists():
-        for p in cfg.runs_dir.iterdir():
+        for p in cfg.runs_dir.rglob("run_v*"):  # finished runs are filed under per-round folders
             m = re.match(r"run_v(\d+)$", p.name)
             if p.is_dir() and m:
                 mx = max(mx, int(m.group(1)))
@@ -278,10 +279,14 @@ def cmd_validate(cfg, args) -> int:
           f"{st['response_chars_max']:,} chars; longest reference {st['reference_chars_max']:,}")
 
     print(f"[metric] RAGAS: {', '.join(R.RAGAS_METRICS)}")
-    print(f"[metric] judges: {', '.join(J.JUDGE_METRICS)}  "
-          f"(Hallucination dropped — forbidden_facts unconsumed)")
+    print(f"[metric] judges (default): {', '.join(J.DEFAULT_JUDGES)}  "
+          f"(Hallucination dropped — forbidden_facts unconsumed; response_quality only via --metrics)")
+    print(f"[metric] composite leaves out: {', '.join(sorted(__import__('ragas_eval.aggregate', fromlist=['x']).composite_excluded()))}; "
+          f"GAP_POLICY={cfg.gap_policy}")
+    print(f"[metric] Part 2 (held-out) composite also leaves out: {', '.join(cfg.part2_composite_exclude)}")
     rubrics = J.load_rubrics(cfg)
-    print(f"[judge]  {len(rubrics)} verbatim rubrics parsed from {cfg.judge_prompts_md.name}")
+    print(f"[judge]  {len(rubrics)} verbatim rubrics parsed from {cfg.judge_prompts_md.name}"
+          f" + {cfg.judge_prompts_meity_md.name}")
 
     issues = cfg.issues()
     for i in issues:
@@ -361,9 +366,10 @@ def cmd_run(cfg, args, smoke=False, ragas_only=False, judge_only=False) -> int:
                                    ("resume" if args.resume else "all")))
 
     log(f"START --{mode}  run_dir={run_dir}")
-    log(f"parity gate PASSED (unified sha, KB union fingerprint, judge-prompts sha, "
-        f"golden_v2 lineage)")
-    log(f"samples={len(samples)} ({', '.join(s.id for s in samples) if len(samples) <= 12 else 'all 41'})")
+    log("parity gate PASSED (unified sha, KB union fingerprint, judge-prompts sha, golden_v2 lineage)"
+        if cfg.parity_gate_available else
+        "parity gate SKIPPED (no freeze_manifest.json): inputs are not pinned for this run")
+    log(f"samples={len(samples)} ({', '.join(s.id for s in samples) if len(samples) <= 12 else f'all {len(samples)}'})")
     _print_routing(routing)
     log(f"metrics: ragas={rm or '—'} judges={jm or '—'}  dataset_sha={dhash}")
     log(f"judge={cfg.bedrock_model_id} thinking={cfg.thinking_mode}@{cfg.thinking_effort} "
@@ -466,9 +472,8 @@ def cmd_run(cfg, args, smoke=False, ragas_only=False, judge_only=False) -> int:
                                       ragas_usage, judge_usage, est, rm, jm, stability)
     cache.close()
 
-    o = paths["composite"]["overall"]
-    log(f"COMPOSITE {o['composite_mean']} over {o['n_scored']}/{o['n_total']} samples "
-        f"(read the provenance split in report.md before quoting this)")
+    for pv, o in sorted((paths["composite"]["by_segment"].get("provenance") or {}).items()):
+        log(f"COMPOSITE {pv}: {o['composite_mean']} over {o['n_scored']}/{o['n_total']} samples")
     log(f"cost measured ${cost['actual']['total_usd']:.2f} "
         f"(estimate ${cost['estimate']['total_usd']:.2f}) — reported, never gated")
     log(f"DONE --{mode}")
@@ -482,7 +487,8 @@ def _stability_rows(reps: dict, cfg, repeats: int) -> dict:
         got = [s for s in scores if s is not None]
         mean = round(statistics.fmean(got), 4) if got else None
         spread = round(max(got) - min(got), 4) if len(got) > 1 else (0.0 if got else None)
-        exceeds = bool(spread is not None and spread > cfg.stability_tolerance)
+        mixed = bool(got) and len(got) < len(scores)    # scored in one repeat, NA in another: not stable
+        exceeds = bool(mixed or (spread is not None and spread > cfg.stability_tolerance))
         rows.append({"id": sid, "metric": metric, "scores": scores, "mean": mean,
                      "spread": spread, "exceeds": exceeds,
                      "na": [r.get("na_reason") for r in recs if r.get("score") is None]})
@@ -510,6 +516,16 @@ def cmd_report(cfg, args) -> int:
         p = run_dir / name
         if p.exists():
             kept[key] = json.loads(p.read_text(encoding="utf-8"))
+    # A run's report is rebuilt from the cells of ITS dataset. After a new capture the cache holds
+    # none for this run, and a rebuild would overwrite its results with "not computed".
+    old = (kept.get("snapshot") or {}).get("dataset_sha256_16")
+    if old and old != dhash:
+        raise SystemExit(f"[error] {run_dir.name} was scored on dataset {old}; the current file is {dhash}. "
+                         f"Point UNIFIED_EVAL_JSON at that run's dataset to rebuild its report.")
+    if kept.get("snapshot"):   # a re-score under a changed policy must say so
+        kept["snapshot"].update({"gap_policy": cfg.gap_policy, "rescored": _now_iso(),
+                                 "composite_exclude": sorted(cfg.composite_exclude),
+                                 "part2_composite_exclude": sorted(cfg.part2_composite_exclude)})
     summ = run_dir / "summary.json"
     if summ.exists():
         kept["pacing"] = json.loads(summ.read_text(encoding="utf-8")).get("pacing") or None

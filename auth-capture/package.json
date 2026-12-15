@@ -2,10 +2,9 @@
   "name": "pqa-ragas-auth-capture",
   "version": "1.0.0",
   "private": true,
-  "description": "One-off Playwright OTP login + session capture, for capture_new_chatbot.py's PQA_CHATBOT_SESSION_FILE. Template copied from a previous project - see README.md.",
+  "description": "Parichay sign-in (done by hand in a browser window) + session capture, for capture_new_chatbot.py's PQA_CHATBOT_SESSION_FILE.",
   "scripts": {
-    "login": "node scripts/login.mjs",
-    "auth:capture": "playwright test --config=playwright.auth.config.ts"
+    "login": "playwright test --config=playwright.auth.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",

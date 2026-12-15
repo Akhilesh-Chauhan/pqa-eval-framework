@@ -42,7 +42,8 @@ _ragas_prompt_patch.apply()
 from . import _ragas_answer_correctness_patch as _ragas_answer_correctness_patch  # noqa: E402
 _ragas_answer_correctness_patch.apply()
 
-# ISSUE-P11 (A): context-judge calibration knobs. BOTH DEFAULT STOCK for this corpus —
+# ISSUE-P11 (A): context-judge calibration knobs. The defaults are set in each patch module
+# (precision: hardened; see _ragas_ctx_precision_patch.py), not here. Original note —
 # the hardened precision arm was gate-validated on the PARIVESH corpus only; adopt here
 # only after a gated pilot on MoC data (see KNOWN_ISSUES.md).
 from . import _ragas_ctx_precision_patch as _ragas_ctx_precision_patch  # noqa: E402

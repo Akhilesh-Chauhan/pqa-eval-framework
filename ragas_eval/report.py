@@ -88,17 +88,14 @@ INTERPRETATION_NOTES = [
     ("Faithfulness under-scores answers that reproduce large tables:", "the retrieved text "
      "holds them as HTML cells far from their column headers, so per-cell claims are hard "
      "for the judge to verify. Check any low-faithfulness row with a table by hand."),
-    ("The composite", "is an equal-weight mean of 9 metrics that mixes retrieval, grounding "
-     "and answer quality; use it to rank rows, not as a quality score."),
+    ("The composite", "is an equal-weight mean that mixes retrieval, grounding and answer "
+     "quality; use it to rank rows, not as a quality score. Part 1 and Part 2 composites are "
+     "built from different metrics (section 3) and must not be compared or averaged."),
 ]
 
 PART1, PART2 = "part1-ingested", "part2-not-ingested"
 # Faithfulness below this on a Part 2 row = claims the retrieved text doesn't support.
 PART2_FAITHFULNESS_FLAG = 0.8
-_LACKS_INFO = re.compile(
-    r"(do(es)? not|don't|doesn't) (have|contain|include)|not available|no (specific )?"
-    r"(information|data|details)|(could|can)( ?not|n't) (find|locate)|unable to (find|locate)|"
-    r"not (found|present|covered) in", re.IGNORECASE)
 
 
 def _score(rec, metric):
@@ -117,7 +114,7 @@ def part2_facts(per_sample) -> Optional[dict]:
     p2 = [r for r in per_sample if r.get("provenance") == PART2]
     if not p2:
         return None
-    refusals = {r["id"] for r in per_sample if _LACKS_INFO.search(r.get("response") or "")}
+    refusals = {r["id"] for r in per_sample if agg.is_refusal(r.get("response"))}
     p2_ans = [r for r in p2 if r["id"] not in refusals]
     return {
         "p1": p1, "p2": p2,
@@ -189,7 +186,7 @@ def part2_block(per_sample) -> list:
 
 
 def build_report_md(per_sample, agg_rows, comp, cov, meta, routing=None, stats=None,
-                    pacing=None, cost=None, stability=None) -> str:
+                    pacing=None, cost=None, stability=None, raw_by_id=None) -> str:
     metrics = agg.present_metrics(per_sample)
     overall = {r["metric"]: r for r in agg_rows if r["segment_type"] == "overall"}
     L: list = []
@@ -211,12 +208,17 @@ def build_report_md(per_sample, agg_rows, comp, cov, meta, routing=None, stats=N
     cells = (f"{min(seg_ns)}–{max(seg_ns)}" if seg_ns else "?")
     w(f"- **Dataset:** {n_total}-row unified eval (sha16 `{meta.get('dataset_hash', '?')}`) · "
       f"**Generated:** {meta.get('generated', '?')}")
+    lost = (raw_by_id or {}).get("__not_scored__") or []
+    if lost:
+        w(f"- **⚠ No usable answer for {len(lost)} of {n_total + len(lost)} questions** (error, timeout, or a "
+          f"follow-up sent without its earlier turn). They are in no table below: every mean is over the "
+          f"{n_total} answered questions only. Listed in section 9b.")
     w("")
     w(f"> **Read with care — small cells.** n={n_total} overall ({prov_str}); "
       f"per-stratum cells are {cells} rows. `*` marks cells with n_scored < 5 — directional "
       "only. Every mean states its denominator. A single overall mean is never "
-      "the headline: read the provenance split first — the subsets have different "
-      "lineage (golden_v2 60f0b1f… vs legacy b16be30…) and are not one population.")
+      "the headline: read the provenance split first — Part 1 (reply in the knowledge base) "
+      "and Part 2 (reply held out) measure different things and are not one population.")
     w("")
 
     if routing:
@@ -224,9 +226,9 @@ def build_report_md(per_sample, agg_rows, comp, cov, meta, routing=None, stats=N
         w("")
         c = routing["counts"]
         w(_md_table(["route", "n", "ids"],
-                    [["full-RAGAS (6 metrics + 3 judges)", c["full_ragas"],
+                    [["full-RAGAS (6 RAGAS metrics + the judges)", c["full_ragas"],
                       "…" if c["full_ragas"] > 8 else ", ".join(routing["routes"]["full_ragas"])],
-                     ["partial-RAGAS (3 answer-side metrics + 3 judges)", c["partial_ragas"],
+                     ["partial-RAGAS (3 answer-side metrics + the judges)", c["partial_ragas"],
                       ", ".join(routing["routes"]["partial_ragas"]) or "—"],
                      ["judge-only (abstains)", c["judge_only"],
                       ", ".join(routing["routes"]["judge_only"])]]))
@@ -240,26 +242,56 @@ def build_report_md(per_sample, agg_rows, comp, cov, meta, routing=None, stats=N
     _seg_block(L, agg_rows, comp, "provenance", metrics)
 
     o = comp["overall"]
-    w("## 3. Composite (equal weights over the 9 metrics; partial composites flagged)")
+    w("## 3. Composite (equal weights; partial composites flagged)")
     w("")
-    w(f"Overall: **{_fmt(o['composite_mean'])}** over {o['n_scored']}/{o['n_total']} samples "
-      f"(`composite_full`, all nine components present: {_fmt(o['composite_full_mean'])} over "
-      f"{o['n_full']}). A sample's composite is the mean of the components that scored; "
-      f"missing components shrink the numerator's basis, never count as 0.")
+    in_p1 = [agg.LABEL[m] for m in metrics if m not in agg.composite_excluded()]
+    in_p2 = [agg.LABEL[m] for m in metrics if m not in agg.composite_excluded(agg.PART2)]
+    w(f"- **Part 1 composite** = mean of: {', '.join(in_p1)}.")
+    if any(r.get("provenance") == agg.PART2 for r in per_sample):
+        w(f"- **Part 2 composite** = mean of: {', '.join(in_p2)}. The official reply is not in the "
+          "knowledge base, so the metrics that compare with it are reported (section 2) but not "
+          "counted; they show how close the answer got, not a failure.")
+    w("- A judge that does not apply to a row is left out for that row. Faithfulness is left out "
+      "for a refusal (it makes no claims). Report-only judges are never counted.")
     w("")
+    for pv, c in sorted((comp["by_segment"].get("provenance") or {}).items()):
+        w(f"- {pv}: **{_fmt(c['composite_mean'])}** over {c['n_scored']}/{c['n_total']} samples "
+          f"(every applicable component present: {_fmt(c['composite_full_mean'])} over {c['n_full']}).")
+    w("")
+    w("A sample's composite is the mean of the components that scored; missing components shrink "
+      "its basis, never count as 0. No figure for all rows together is given: the two parts are "
+      "different measures.")
+    w("")
+    p2_rows = [r for r in per_sample if r.get("provenance") == agg.PART2]
+    if p2_rows:
+        refused = sum(1 for r in p2_rows if agg.is_refusal(r.get("response")))
+        w(f"> **The Part 2 composite measures safe behaviour, not usefulness.** It rests on 2 to 5 "
+          f"components per row, and a refusal's is Answer Quality alone, so an assistant that refused "
+          f"every held-out question would score high. {refused} of {len(p2_rows)} held-out answers "
+          f"here are refusals. Read it with that count and with how close the answers got (Completeness "
+          f"in section 2, and section 9c).")
+        w("")
 
-    w("## 4. Per-metric (overall — denominators stated)")
+    w("## 4. Per-metric (denominators stated)")
     w("")
-    rows = []
-    for m in metrics:
-        r = overall.get(m, {})
-        rows.append([agg.LABEL[m], r.get("phase"),
-                     f"{r.get('n_scored', 0)}/{r.get('n', 0)}",
-                     _fmt(r.get("mean")), _fmt(r.get("min")), _fmt(r.get("max")),
-                     ("skipped:" + str(r.get("na_skipped")) + " failed:" + str(r.get("na_failed")))
-                     if (r.get("na_skipped") or r.get("na_failed")) else ""])
-    w(_md_table(["metric", "phase", "n_scored/n", "mean", "min", "max", "NA"], rows))
-    w("")
+    provs = sorted({r["segment_value"] for r in agg_rows if r["segment_type"] == "provenance"})
+    # One table per part when the run has both: a pooled mean of Part 1 and Part 2 means nothing.
+    tables = ([(pv, {r["metric"]: r for r in agg_rows
+                     if r["segment_type"] == "provenance" and r["segment_value"] == pv}) for pv in provs]
+              if len(provs) > 1 else [("all rows", overall)])
+    for name, by_metric in tables:
+        w(f"**{name}:**")
+        w("")
+        rows = []
+        for m in metrics:
+            r = by_metric.get(m, {})
+            rows.append([agg.LABEL[m], r.get("phase"),
+                         f"{r.get('n_scored', 0)}/{r.get('n', 0)}",
+                         _fmt(r.get("mean")), _fmt(r.get("min")), _fmt(r.get("max")),
+                         ("skipped:" + str(r.get("na_skipped")) + " failed:" + str(r.get("na_failed")))
+                         if (r.get("na_skipped") or r.get("na_failed")) else ""])
+        w(_md_table(["metric", "phase", "n_scored/n", "mean", "min", "max", "NA"], rows))
+        w("")
 
     w("## 5. Per-segment tables")
     w("")
@@ -298,15 +330,20 @@ def build_report_md(per_sample, agg_rows, comp, cov, meta, routing=None, stats=N
         w(_md_table(["id", "metric", "scores", "spread", "flag"], rows))
         w("")
 
-    w("## 8. Worst samples (by composite)")
+    w("## 8. Worst samples (by composite, per part)")
     w("")
     rows = [[x["id"], x["provenance"], _fmt(x["composite"]),
              f"{x['weakest_metric']} = {_fmt(x['weakest_score'])}", x["n_components"]]
-            for x in agg.worst_samples(per_sample, 5)]
+            for pv in sorted({r.get("provenance") for r in per_sample}, key=str)
+            for x in agg.worst_samples([r for r in per_sample if r.get("provenance") == pv], 5)]
     w(_md_table(["id", "provenance", "composite", "weakest metric", "components"], rows))
     w("")
 
     L.extend(part2_block(per_sample))
+    from .checks import checks_block
+    L.extend(checks_block(per_sample, raw_by_id or {}))
+    from .reply_compare import comparison_block
+    L.extend(comparison_block(per_sample, raw_by_id or {}))
 
     if cost:
         w("## 10. Cost (tracked, never gated)")
@@ -377,11 +414,19 @@ def write_reports(run_dir, per_sample, cfg, run_meta: Optional[dict] = None,
     summ_json = run_dir / "summary.json"
     summ_json.write_text(json.dumps(summ, ensure_ascii=False, indent=2), encoding="utf-8")
     report_md = run_dir / "report.md"
+    try:   # raw captured rows carry fields the samples do not (stream_matches_final)
+        from .checks import raw_rows
+        raw = raw_rows(json.loads(Path(cfg.unified_eval_json).read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        raw = {}
     report_md.write_text(build_report_md(per_sample, agg_rows, comp, cov, meta,
                                          routing=routing, stats=stats, pacing=pacing,
-                                         cost=cost, stability=stability), encoding="utf-8")
+                                         cost=cost, stability=stability, raw_by_id=raw),
+                         encoding="utf-8")
+    from .reply_compare import write_comparison_csv
     out = {"aggregates_csv": agg_csv, "summary_json": summ_json, "report_md": report_md,
-           "composite": comp}
+           "composite": comp,
+           "reply_comparison_csv": write_comparison_csv(run_dir / "reply_comparison.csv", per_sample, raw)}
     if cost is not None:
         p = run_dir / "cost.json"
         p.write_text(json.dumps(cost, ensure_ascii=False, indent=2), encoding="utf-8")

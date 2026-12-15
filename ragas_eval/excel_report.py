@@ -62,7 +62,7 @@ def write_excel_report(run_dir, per_sample, samples, cfg, run_meta=None, cost=No
                               f"{routing['counts']['partial_ragas']} partial-RAGAS / "
                               f"{routing['counts']['judge_only']} judge-only"])
     o = comp["overall"]
-    ws.append(["composite (equal-weight, 9 metrics)",
+    ws.append(["composite (equal-weight; report section 3)",
                o["composite_mean"], f"over {o['n_scored']}/{o['n_total']}"])
     ws.append([])
     _header(ws, ws.max_row + 1, ["metric", "phase", "mean", "n_scored", "n",

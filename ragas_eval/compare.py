@@ -28,9 +28,16 @@ def _load(run_dir):
 def _key(snap: dict) -> dict:
     return {k: snap.get(k) for k in
             ("unified_file_sha256", "judge_prompts_sha256", "kb_union_fingerprint",
-             "judge_model_id", "ctx_precision_judge", "ctx_recall_judge")} | {
+             "judge_model_id", "ctx_precision_judge", "ctx_recall_judge",
+             "gap_policy", "reply_comparison_scope")} | {
             "thinking": (snap.get("thinking") or {}).get("effort"),
-            "metrics": json.dumps(snap.get("metrics", {}), sort_keys=True)}
+            "metrics": json.dumps(snap.get("metrics", {}), sort_keys=True),
+            # The rules a score was produced under, and which questions it covers. NOT the dataset
+            # hash: a new capture is what one compares, but the question set must be the same.
+            "rubrics": json.dumps(snap.get("rubrics_sha256", {}), sort_keys=True),
+            "composite_exclude": json.dumps([snap.get("composite_exclude"), snap.get("part2_composite_exclude")]),
+            "answer_correctness_weighting": json.dumps(snap.get("answer_correctness_weighting"), sort_keys=True),
+            "questions_scored": json.dumps(sorted(snap.get("sample_ids") or []))}
 
 
 def _delta(a, b) -> Optional[float]:
@@ -65,9 +72,21 @@ def compare_runs(dir_a, dir_b) -> dict:
                       "delta": _delta(ma.get("mean"), mb.get("mean")),
                       "a_n": ma.get("n_scored"), "b_n": mb.get("n_scored")}
 
+    # Part 1 and Part 2 are different measures: the per-part deltas are the ones to read.
+    parts = {}
+    pa, pb = a.get("per_metric_by_provenance") or {}, b.get("per_metric_by_provenance") or {}
+    for pv in sorted(set(pa) | set(pb)):
+        parts[pv] = {m: {"a": (pa.get(pv, {}).get(m) or {}).get("mean"), "b": (pb.get(pv, {}).get(m) or {}).get("mean"),
+                         "delta": _delta((pa.get(pv, {}).get(m) or {}).get("mean"), (pb.get(pv, {}).get(m) or {}).get("mean"))}
+                     for m in ALL_METRICS if m in pa.get(pv, {}) or m in pb.get(pv, {})}
+    for pv in parts:
+        ca_, cb_ = (((x.get("composite") or {}).get("by_segment") or {}).get("provenance", {}).get(pv, {}) for x in (a, b))
+        parts[pv]["composite"] = {"a": ca_.get("composite_mean"), "b": cb_.get("composite_mean"),
+                                  "delta": _delta(ca_.get("composite_mean"), cb_.get("composite_mean"))}
+
     return {"run_a": a.get("run_id"), "run_b": b.get("run_id"),
             "comparable": comparable, "warnings": warnings,
-            "composite": composite, "metrics": metrics}
+            "composite": composite, "metrics": metrics, "by_provenance": parts}
 
 
 def format_compare(diff: dict) -> str:
@@ -79,8 +98,8 @@ def format_compare(diff: dict) -> str:
             L.append(f">   - {w}")
         L.append("")
     else:
-        L.append("Runs share the unified-file sha, judge-prompts sha, KB fingerprint, "
-                 "model id, prompt modes and thinking effort (comparable).")
+        L.append("Runs share the questions scored, rubrics, judge model, prompt modes, thinking effort, "
+                 "gap policy and composite rules (comparable).")
         L.append("")
     c = diff["composite"]
     L += ["## Composite",
@@ -93,4 +112,9 @@ def format_compare(diff: dict) -> str:
         d = diff["metrics"][m]
         L.append(f"| {m} | {_fmt(d['a'])} ({d['a_n']}) | {_fmt(d['b'])} ({d['b_n']}) "
                  f"| {_fmt(d['delta'])} |")
+    if len(diff.get("by_provenance") or {}) > 1:
+        L += ["", "The tables above pool Part 1 with Part 2; read the per-part ones below instead."]
+    for pv, ms in (diff.get("by_provenance") or {}).items():
+        L += ["", f"## {pv} — Δ = B−A", "| metric | A | B | Δ |", "|---|---|---|---|"]
+        L += [f"| {m} | {_fmt(d['a'])} | {_fmt(d['b'])} | {_fmt(d['delta'])} |" for m, d in ms.items()]
     return "\n".join(L)

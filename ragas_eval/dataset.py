@@ -1,7 +1,7 @@
 """Load, validate and route this project's unified evaluation dataset. No API calls.
 
 The run universe is EXACTLY `config.py`'s `unified_eval_json` (currently
-`meity-pq-SHORT-2part-v1`, 66 rows - built by `tools/build_unified_eval.py` from
+`meity-pq-SHORT-2part-v2`, 87 rows - built by `tools/build_unified_eval.py` from
 capture_new_chatbot.py's output; see golden_dataset_README.md). The unified file is
 self-contained: every row carries BOTH the golden scoring key (reference,
 reference_contexts, must_include_facts, expected_sources, expected_behavior, stratum,
@@ -111,6 +111,13 @@ class Sample:
     # same chat right after its -F1, so it is only meaningful with that earlier turn.
     follow_up_of: Optional[str] = None
     prior_turn: Optional[dict] = None     # {"id", "user_input", "response"} of the -F1 row
+    # Every earlier turn of the same chat, oldest first (a follow-up of a follow-up keeps the
+    # original question in view); None for a standalone row.
+    conversation: Optional[list] = None
+    # The sources the chatbot returned, each with its document, house, session date and
+    # question number and its text (from cited_sources_raw), so a judge can say WHICH earlier
+    # reply a figure came from. Empty for captures without raw source objects.
+    sources: list = field(default_factory=list)
     query_style: Optional[str] = None     # provenance.query_style: Verbatim / Natural / ...
 
     @property
@@ -180,8 +187,26 @@ class Sample:
             "expected_sources": list(self.expected_sources),
             "reference_contexts": list(self.reference_contexts),
             "prior_turn": self.prior_turn,
+            "conversation": self.conversation,
+            "sources": list(self.sources),
             "part": self.part,
         }
+
+
+# ---------------------------------------------------------------------------
+def source_meta(raw) -> list:
+    """[{document, house, session_date, question_number, question_type, text}] from the
+    chatbot's raw source objects; [] when the capture kept none (or only a string)."""
+    out = []
+    for src in raw if isinstance(raw, list) else []:
+        if not isinstance(src, dict):
+            continue
+        out.append({"document": src.get("filename") or src.get("document_id") or "",
+                    "house": src.get("assembly") or "", "session_date": src.get("session_date") or "",
+                    "question_number": src.get("question_number") or "",
+                    "question_type": src.get("question_type") or "",
+                    "text": src.get("full_text") or src.get("text_preview") or ""})
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -301,6 +326,7 @@ def load_samples(path=None, golden_path=None) -> list:
             legacy_source=r.get("legacy_source"), erratum=r.get("erratum"),
             part=(r.get("provenance") or {}).get("part"),
             follow_up_of=(r.get("provenance") or {}).get("follow_up_of"),
+            sources=source_meta(r.get("cited_sources_raw")),
             query_style=(r.get("provenance") or {}).get("query_style")))
 
     by_id = {s.id: s for s in samples}
@@ -314,6 +340,12 @@ def load_samples(path=None, golden_path=None) -> list:
                 raise ValueError(f"{s.id}: follow_up_of={s.follow_up_of} is not in the dataset")
             changes["prior_turn"] = {"id": first.id, "user_input": first.user_input,
                                      "response": first.response}
+            chain, cur, seen = [], first, {s.id}
+            while cur is not None and cur.id not in seen:   # walk back to the chat's first turn
+                seen.add(cur.id)
+                chain.insert(0, {"id": cur.id, "user_input": cur.user_input, "response": cur.response})
+                cur = by_id.get(cur.follow_up_of) if cur.follow_up_of else None
+            changes["conversation"] = chain
         if idx is not None:
             resolved = []
             for e in s.expected_sources:

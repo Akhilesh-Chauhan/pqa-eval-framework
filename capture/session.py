@@ -4,7 +4,7 @@ This is the ONLY supported way this project obtains a session, assuming - like t
 previous project this was copied from - there's no standalone login API to call directly
 and sign-in is only ever exercised through the browser (see ../auth-capture/pages/LoginPage.ts
 and ../auth-capture/scripts/capture-auth.ts). A real session is captured there, by a human
-relaying a real emailed OTP, via `npm run auth:capture` (from auth-capture/), which writes
+signing in with Parichay in a browser window, via `npm run login` (from auth-capture/), which writes
 a Playwright storageState file to auth-capture/.auth/*.json. This module reads that SAME
 file format (it is not a new or guessed format - it is the file Playwright itself writes
 and this project's own auth scripts already produce) and turns its cookies into a

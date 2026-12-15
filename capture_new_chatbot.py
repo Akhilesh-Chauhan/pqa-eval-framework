@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Capture the MeitY PQA chatbot's responses for the golden evaluation dataset
-(meity-pq-SHORT-2part-v1, 66 rows - see golden_dataset_README.md).
+(meity-pq-SHORT-2part-v2, 87 rows - see golden_dataset_README.md).
 
 This script ONLY captures: it calls the live chatbot for each row's `user_input` and
 records what it says. It does NOT run any RAGAS metric or LLM judge, and does NOT need
@@ -41,7 +41,7 @@ Configuration is read from environment variables (see .env.example and README.md
     CAPTURED_DATASET_PATH        optional - default ./data/artifacts/golden_dataset_new_chatbot_captured.json
     GOLDEN_EXPECTED_TOTAL_ROWS / GOLDEN_EXPECTED_RAGAS_ELIGIBLE / GOLDEN_EXPECTED_JUDGE_ONLY_IDS
                                   optional - see capture/dataset_io.py; already set in
-                                  .env for this dataset's actual shape (66/66/none)
+                                  .env for this dataset's actual shape (87/87/none)
 
 Cookie values are never logged or printed by this script - only safe metadata (paths,
 cookie counts/names) ever appears in log output.
@@ -94,9 +94,11 @@ _load_dotenv(ROOT / ".env")
 from capture.client import (  # noqa: E402
     CaptureAuthError,
     CaptureConfigError,
+    CaptureRateLimitError,
     CaptureRequestError,
     ChatbotClientConfig,
     call_chatbot,
+    stream_matches_final,
 )
 from capture.dataset_io import (  # noqa: E402
     DatasetIntegrityError,
@@ -256,6 +258,12 @@ def main(argv: Optional[list] = None) -> int:
     auth_failed = False
     query_field = endpoint_config["request"]["query_field"]
     log_entries: list = []
+    recaptured: set = set()
+    rate_limited = False
+    # Seconds between the starts of two requests (0 = as fast as the answers come). The portal
+    # limits assistant requests; pace a long run and never run two captures at once.
+    min_interval = float(os.environ.get("PQA_CHATBOT_MIN_INTERVAL", "0") or 0)
+    last_call = 0.0
 
     def _log_entry(rid: str, query: str, t0: float, *, http_status, complete_event,
                     answer, source_filenames, success: bool, error,
@@ -301,29 +309,47 @@ def main(argv: Optional[list] = None) -> int:
                 f"without conversation history; per golden_dataset_README.md 3.2, treat "
                 f"this row's score as invalid")
         # No wrapper prompt for this project (see module docstring) - the prior turn's
-        # "prompt" is simply its own verbatim user_input.
-        return [
-            {"role": "user", "content": prior["user_input"]},
-            {"role": "assistant", "content": prior["response"]},
-        ], None
+        # "prompt" is simply its own verbatim user_input. A follow-up of a follow-up replays
+        # the WHOLE chat, oldest first, so "parts e and f in 200 words" still sees the
+        # original question (the dev-feature part-wise cases are three turns long).
+        chain, cur, seen = [], prior, {row["id"]}
+        while cur is not None and cur["id"] not in seen:
+            seen.add(cur["id"])
+            if cur.get("capture_status") not in _SUCCESSFUL_STATUSES or not cur.get("response"):
+                return None, (f"follow-up chain broken at {cur['id']!r} (no successful capture) - "
+                              f"sent standalone; treat this row's score as invalid")
+            chain[:0] = [{"role": "user", "content": cur["user_input"]},
+                         {"role": "assistant", "content": cur["response"]}]
+            up = (cur.get("provenance") or {}).get("follow_up_of")
+            cur = rows_by_id.get(up) if up else None
+        return chain, None
 
     try:
         for row in rows:
             rid = row["id"]
-            if wanted_ids is not None and rid not in wanted_ids:
+            # Its earlier turn was captured again in this run: this answer belongs to the old one.
+            stale = (row.get("provenance") or {}).get("follow_up_of") in recaptured
+            if wanted_ids is not None and rid not in wanted_ids and not stale:
                 continue
-            if not args.force and row_already_captured(row):
+            if not args.force and not stale and row_already_captured(row):
                 n_skipped += 1
                 logger.info("[%s] SKIP (already captured)", rid)
                 continue
 
+            if min_interval and time.time() - last_call < min_interval:
+                time.sleep(min_interval - (time.time() - last_call))
+            last_call = time.time()
             logger.info("[%s] capturing...", rid)
             t0 = time.time()
             # No wrapper prompt for this project - row["user_input"] goes straight to
             # the chatbot verbatim, confirmed against the real app's own request. See
             # chatbot_endpoint_config.json and this module's docstring.
             query = row["user_input"]
-            session_id = str(uuid.uuid4())  # fresh per row; see _build_history_for's note
+            # One session id per chat, as the portal does it (seen live on 21 Nov 2026: turns 2
+            # and 3 of a chat carry the id of turn 1). A new question gets a new id.
+            prior = rows_by_id.get((row.get("provenance") or {}).get("follow_up_of") or "")
+            session_id = (prior or {}).get("chat_session_id") or str(uuid.uuid4())
+            row["chat_session_id"] = session_id
             history, continuity_warning = _build_history_for(row)
             if continuity_warning:
                 logger.warning("[%s] %s", rid, continuity_warning)
@@ -333,10 +359,12 @@ def main(argv: Optional[list] = None) -> int:
                 result = call_chatbot(
                     client_cfg, query, endpoint_config,
                     user_id=user_id, session_id=session_id, history=history)
-            except CaptureAuthError as exc:
-                # Not a per-row failure: the same rejected session will fail every
-                # remaining row identically, so record this one and stop the run
-                # rather than burning through guaranteed failures.
+            except (CaptureAuthError, CaptureRateLimitError) as exc:
+                # Not a per-row failure: a rejected session, or the portal's request limit,
+                # will refuse every remaining row identically, so record this one and stop
+                # the run rather than burning through guaranteed failures (and, for the
+                # limit, keeping it tripped).
+                rate_limited = isinstance(exc, CaptureRateLimitError)
                 n_failed += 1
                 row["response"] = ""
                 row["retrieved_contexts"] = []
@@ -344,7 +372,9 @@ def main(argv: Optional[list] = None) -> int:
                 row["cited_sources_raw"] = []
                 row["capture_status"] = "failed"
                 row["capture_error"] = str(exc)
-                logger.error("[%s] AUTH FAILED after %.1fs: %s", rid, time.time() - t0, exc)
+                logger.error("[%s] %s after %.1fs: %s", rid,
+                             "REQUEST LIMIT REACHED" if rate_limited else "AUTH FAILED",
+                             time.time() - t0, exc)
                 _log_entry(rid, query, t0,
                            http_status=getattr(exc, "status_code", None), complete_event=None,
                            answer=None, source_filenames=[], success=False, error=str(exc),
@@ -370,6 +400,11 @@ def main(argv: Optional[list] = None) -> int:
                 row["retrieved_contexts"] = result.retrieved_contexts
                 row["cited_sources"] = result.cited_sources
                 row["cited_sources_raw"] = result.sources_raw
+                row["stream_matches_final"] = stream_matches_final(result.stream_text, result.answer)
+                # Keep the streamed text when it differs, so the difference can be looked at
+                # afterwards (21 Nov 2026: 8 of the first 60 differed and nothing was kept).
+                row["stream_text"] = result.stream_text if row["stream_matches_final"] is False else None
+                row["capture_seconds"] = round(time.time() - t0, 1)   # request sent -> full answer, incl. retries
                 status = "captured" if result.had_full_context else "captured_preview_only"
                 if continuity_warning:
                     # Still a successful call, but a follow-up row sent without its
@@ -378,6 +413,7 @@ def main(argv: Optional[list] = None) -> int:
                     status += "_no_continuity"
                 row["capture_status"] = status
                 row["capture_error"] = None
+                recaptured.add(rid)
                 n_done += 1
                 logger.info(
                     "[%s] OK in %.1fs (%d source(s), full_context=%s, history_turns=%d)",
@@ -415,6 +451,12 @@ def main(argv: Optional[list] = None) -> int:
     assert saved is not None
     validate_row_counts(saved, where=f"{out_path.name} (after capture)")
 
+    if auth_failed and rate_limited:
+        logger.error(
+            "stopped: the portal's request limit was reached - the remaining row(s) were not "
+            "attempted. Wait for the limit to reset, then re-run the same command (captured "
+            "rows are skipped). PQA_CHATBOT_MIN_INTERVAL=<seconds> spaces the requests out.")
+        return 4
     if auth_failed:
         logger.error(
             "aborted: authentication failed - the remaining row(s) were not attempted, "

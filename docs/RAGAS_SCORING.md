@@ -1,12 +1,17 @@
 # How we score the MeitY PQA chatbot with RAGAS
 
+> **Updated 21 Nov 2026:** this page describes the six RAGAS metrics and the three original judges. The MeitY
+> judges, what is in each part's composite, and the rules added since are in `MEITY_JUDGES.md`, which wins
+> where the two differ (the composite is no longer "9 metrics").
+
+
 This document explains what we measure, how each score is produced, what the scoring
 strategy does well and badly, and the checks that tell us a run can be trusted.
 
 ## 1. What is being evaluated
 
 - **Chatbot:** MeitY Parliament AI Platform, `https://pqa.myscheme.in/meityy`.
-- **Dataset:** `meity-pq-SHORT-2part-v1`, 66 real parliamentary questions
+- **Dataset:** `meity-pq-SHORT-2part-v2`, 87 real parliamentary questions
   (`golden_dataset.json`; see `golden_dataset_README.md`).
   - **Part 1, ingested (44 rows):** the answer documents are in the chatbot's knowledge
     base. This measures answer quality.
@@ -47,7 +52,7 @@ At load time the scorer also does two things in memory (the files are never rewr
 ## 3. The nine metrics
 
 All scores are on a 0–1 scale. The judge LLM is Claude Sonnet 5 on AWS Bedrock
-(`global.anthropic.claude-sonnet-5`, extended thinking on, effort medium). Embeddings use
+(`in.anthropic.claude-sonnet-5`, the India profile; extended thinking on, effort medium). Embeddings use
 Amazon Titan Text Embeddings v2.
 
 ### RAGAS (6)
@@ -120,7 +125,7 @@ one headline number.
 |---|---|---|
 | **The equal-weight composite mixes different things.** Retrieval, grounding and answer metrics are averaged together, and semantic similarity is counted twice (on its own, and as half of Answer Correctness). | The composite is a rough ranking aid, not a quality score. | Read the per-metric table by part. Optionally, report four group scores instead: Retrieval (CP, CR), Grounding (Faithfulness), Answer (AC, Completeness, Relevancy, RQ), Citations (SV). |
 | **Correct behaviour on Part 2 is penalised.** For example *"I could not find an answer to that question."* scores low on Answer Correctness, Relevancy and Completeness, although the dataset README counts it as acceptable. | Part 2 answer metrics look worse than the behaviour deserves. | Use report section 9: faithfulness for Part 1 vs Part 2, rows flagged for unsupported claims, and refusal count. Don't apply a pass mark to Part 2 answer metrics. |
-| **One model family scores everything.** Claude Sonnet 5 is the judge for both RAGAS and the LLM judges, with no second opinion. | Possible systematic bias. | Human spot-check (§6, check 6). |
+| **One model family scores everything.** Claude Sonnet 5 is the judge for both RAGAS and the LLM judges, with no second opinion. It is also the model the chatbot answers with (`llmModel` in its replies, 21 Nov 2026). | Possible systematic bias, including leniency towards its own style. | Human spot-check (§6, check 6). |
 | **Semantic similarity saturates.** Titan embeddings put most on-topic answers in a narrow high band. | It barely separates good answers from mediocre ones. | Give more weight to Completeness and Answer Correctness when comparing. |
 | **The sample is small.** 44 Part 1 rows, and some segments have only 5–15. | A difference under about 0.05 between runs or segments may be noise. | Compare only beyond the stability tolerance (0.05), and check the low-n flags. |
 | **Answer Correctness weights came from the previous project**, not from MeitY data. | Reasonable, but not calibrated. | Hand-grade about 10 answers and tune `AC_FACTUALITY_WEIGHT` / `AC_RECALL_WEIGHT` to match. |
@@ -130,15 +135,15 @@ one headline number.
 **Before running (free except the last check):**
 
 1. `.venv/Scripts/python.exe -m pytest tests/ -q`: all pass.
-2. `cli.py --validate`: passes with 0 warnings; shows 44 Part 1 + 22 Part 2 and
-   66 / 0 / 0 routing.
+2. `cli.py --validate`: passes with 0 warnings; shows 65 Part 1 + 22 Part 2 and
+   87 / 0 / 0 routing.
 3. `cli.py --estimate-cost`: about $19.60.
 4. `cli.py --connectivity`: one paid call; confirms credentials, the model and
    `thinking active: True`.
 
 **After the run, in `report.md`:**
 
-5. **Coverage:** close to 66/66 scored per metric. Read every NA reason in the NA manifest;
+5. **Coverage:** close to 87/87 scored per metric. Read every NA reason in the NA manifest;
    truncations should be 0.
 6. **Human spot-check (the real test).** Read the 5 worst rows (section 8) and 5 random rows.
    For each, ask whether you agree with the scores. If the judges disagree with you on 2 or

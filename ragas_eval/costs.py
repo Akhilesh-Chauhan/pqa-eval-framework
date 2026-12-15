@@ -13,6 +13,7 @@ seeded from A's measured shapes at effort=medium, and clearly labelled ROUGH.
 """
 from __future__ import annotations
 
+import hashlib
 from . import judge_runner as J
 from . import ragas_runner as R
 
@@ -37,7 +38,7 @@ def _tok(text: str) -> float:
 def estimate(cfg, samples, ragas_metrics=None, judge_metrics=None) -> dict:
     """Rough, no-API pre-run estimate with a RAGAS/judge phase split."""
     ragas_metrics = ragas_metrics if ragas_metrics is not None else list(R.RAGAS_METRICS)
-    judge_metrics = judge_metrics if judge_metrics is not None else list(J.JUDGE_METRICS)
+    judge_metrics = judge_metrics if judge_metrics is not None else list(J.DEFAULT_JUDGES)
 
     # --- RAGAS phase (routing-aware: context metrics skip empty-retrieval rows) ---
     r_calls = r_in = r_out = 0.0
@@ -65,13 +66,16 @@ def estimate(cfg, samples, ragas_metrics=None, judge_metrics=None) -> dict:
             r_in += base * max(1, mult) * 0.6   # each call re-reads a subset of the fields
         r_out += calls * _OUT_TOK[m]
 
-    # --- judge phase (all 45 rows x 3 judges, 1 call each) ---
+    # --- judge phase (every row x each judge that applies to it, 1 call each) ---
     j_calls = j_in = j_out = 0.0
     for s in samples:
         item_tok = (_tok(s.user_input) + _tok(s.response) + _tok(s.reference)
                     + sum(_tok(c) for c in s.retrieved_contexts)
                     + _tok(str(s.must_include_facts)) + _tok(str(s.expected_sources)))
+        item = {**s.judge_item(), "reply_comparison_scope": getattr(cfg, "reply_comparison_scope", "part2")}
         for m in judge_metrics:
+            if not J.applicable(m, item)[0]:   # not called: NA not_applicable, no cost
+                continue
             j_calls += 1
             j_in += item_tok * 0.7 + 900       # rubric + schema + hint overhead
             j_out += _JUDGE_OUT_TOK
@@ -146,6 +150,15 @@ def config_snapshot(cfg, run_id: str, dhash: str, ids, ragas_metrics, judge_metr
         "kb_union_fingerprint": parity.get("KB union fingerprint", {}).get("sha"),
         "judge_model_id": cfg.bedrock_model_id,
         "embeddings_model_id": cfg.bedrock_embed_model_id,
+        # Everything else that shapes a score, so two runs can be told apart (compare.py).
+        "rubrics_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                           for p in (getattr(cfg, "judge_prompts_md", None), getattr(cfg, "judge_prompts_meity_md", None))
+                           if p is not None and p.exists()},
+        "gap_policy": getattr(cfg, "gap_policy", None),
+        "reply_comparison_scope": getattr(cfg, "reply_comparison_scope", None),
+        "composite_exclude": sorted(getattr(cfg, "composite_exclude", ())),
+        "part2_composite_exclude": sorted(getattr(cfg, "part2_composite_exclude", ())),
+        "not_scored_ids": [x.get("id") for x in payload.get("not_scored") or []],
         "thinking": {"mode": cfg.thinking_mode, "effort": cfg.thinking_effort,
                      "additional_model_request_fields": cfg.additional_model_request_fields()},
         # OWNER OVERRIDE of ragas defaults ([0.75,0.25], beta=1.0) — recorded so a finished

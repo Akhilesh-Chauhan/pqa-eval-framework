@@ -2,61 +2,32 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test as setup } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
-import { getWorkspaces, requireEnv } from '../fixtures/workspaces';
+import { getWorkspaces } from '../fixtures/workspaces';
 
-const identityEmail = requireEnv('PQA_IDENTITY_EMAIL');
 const workspaces = getWorkspaces();
 
 /**
- * One-time, human-assisted session capture, producing a Playwright storageState JSON per
- * workspace in fixtures/workspaces.ts - for capture_new_chatbot.py's PQA_CHATBOT_SESSION_FILE.
+ * Human-assisted session capture (`npm run login`), producing a Playwright storageState
+ * JSON per workspace in fixtures/workspaces.ts - for capture_new_chatbot.py's
+ * PQA_CHATBOT_SESSION_FILE.
  *
- * The portal logs in with an emailed 6-digit code, so this cannot run unattended: it
- * requests a code, then polls OTP_RELAY_PATH for up to OTP_WAIT_MS. `npm run login`
- * (scripts/login.mjs) asks for your email and the code in the terminal and writes the
- * code to that file for you; if you run `npm run auth:capture` directly, write the code
- * into the file yourself.
+ * The portal signs in through Parichay, so this cannot run unattended: it opens a
+ * browser window on Parichay, the person signs in there themselves, and once the portal
+ * shows them signed in, the session is saved. Nothing here types into Parichay.
  *
- * Run whenever the saved session expires (about 30 minutes after login).
- *
- * One login is shared across every workspace: after verifying the OTP once, the script
- * walks each configured workspace (running its selectInApp, a no-op by default) and saves
- * a separate storageState snapshot per workspace. If your app keeps its active
- * role/division selection in localStorage rather than purely server-side, Playwright's
- * storageState() captures that natively too - no extra handling needed either way.
+ * One sign-in is shared across every workspace: the script walks each configured
+ * workspace (running its selectInApp, a no-op by default) and saves a separate
+ * storageState snapshot per workspace.
  */
-const OTP_RELAY_PATH = path.join(__dirname, '..', '.auth', '.otp-relay.txt');
-const OTP_WAIT_MS = 180_000;
-
-async function waitForOtp(): Promise<string> {
-  const deadline = Date.now() + OTP_WAIT_MS;
-  while (Date.now() < deadline) {
-    if (fs.existsSync(OTP_RELAY_PATH)) {
-      const otp = fs.readFileSync(OTP_RELAY_PATH, 'utf-8').trim();
-      if (otp) {
-        fs.unlinkSync(OTP_RELAY_PATH);
-        return otp;
-      }
-    }
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-  }
-  throw new Error(
-    `Timed out after ${OTP_WAIT_MS}ms waiting for an OTP. Write the 6-digit code to ` +
-      `${OTP_RELAY_PATH} (plain text) and re-run \`npm run auth:capture\`.`,
-  );
-}
+const SIGN_IN_WAIT_MS = 10 * 60_000;
 
 setup('capture a shared session, then one storageState per workspace', async ({ page }) => {
   const loginPage = new LoginPage(page);
-  await loginPage.requestCode(identityEmail);
+  await loginPage.openParichay();
 
   // eslint-disable-next-line no-console
-  console.log(`[auth-capture] OTP requested for ${identityEmail}.`);
-  // eslint-disable-next-line no-console
-  console.log(`[auth-capture] Write the 6-digit code to: ${OTP_RELAY_PATH}`);
-
-  const otp = await waitForOtp();
-  await loginPage.enterCode(otp);
+  console.log('[auth-capture] Sign in with Parichay in the browser window. Waiting up to 10 minutes.');
+  await loginPage.waitForSignedIn(SIGN_IN_WAIT_MS);
 
   for (const workspace of Object.values(workspaces)) {
     await workspace.selectInApp(page);

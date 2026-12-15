@@ -3,6 +3,7 @@ from ragas_eval import aggregate as agg
 from ragas_eval import costs as C
 from ragas_eval import ragas_runner as R
 from ragas_eval.cache import CellCache
+from ragas_eval import judge_runner as J
 from tests.fixtures import FakeCfg, make_sample
 
 
@@ -65,8 +66,9 @@ def _per_sample(tmp_path):
 def test_partial_composite_never_counts_na_as_zero(tmp_path):
     per = _per_sample(tmp_path)
     empty = next(r for r in per if r["id"] == "GD-0083")
-    assert empty["composite"] == 0.6               # mean over the 6 scored, not 9
-    assert empty["n_components"] == 6
+    assert empty["composite"] == 0.6               # mean over the scored ones, NA never 0
+    in_composite = [m for m in agg.ALL_METRICS if m not in agg.composite_excluded()]
+    assert empty["n_components"] == len(in_composite) - len(R.CONTEXT_METRICS)
     assert empty["composite_partial"] is True
     assert set(empty["composite_missing"]) == set(R.CONTEXT_METRICS)
     full = next(r for r in per if r["id"] == "GD-0001")
@@ -105,8 +107,9 @@ def test_estimate_is_routing_aware_and_per_phase():
     assert est["ragas"]["calls_by_metric"]["context_precision"] == 5
     # answer_correctness runs on full + empty (not the abstain)
     assert est["ragas"]["calls_by_metric"]["answer_correctness"] == 6
-    # judges cover ALL rows
-    assert est["judge"]["llm_calls"] == 9
+    # judges cover ALL rows, each judge only where it applies (MeitY judges, 20 Nov 2026)
+    assert est["judge"]["llm_calls"] == sum(
+        J.applicable(m, s.judge_item())[0] for s in (full, empty, abstain) for m in J.DEFAULT_JUDGES)
     assert est["total_usd"] > 0
     assert set(est) >= {"ragas", "judge", "total_usd", "basis"}
 
@@ -121,8 +124,9 @@ def test_judge_only_rows_get_structural_skip_not_not_computed(tmp_path):
     for m in R.RAGAS_METRICS:
         assert rec["metrics"][m]["na_reason"] == "skipped: judge_only_row (abstain)"
         assert rec["metrics"][m]["failure_class"] == "skipped"
-    # composite is over the three judge scores only, flagged partial
-    assert rec["composite"] == 1.0 and rec["n_components"] == 3
+    # composite is over the judge scores only (report-only judges excluded)
+    judges_in = [m for m in agg.JUDGE_METRICS if m not in agg.composite_excluded()]
+    assert rec["composite"] == 1.0 and rec["n_components"] == len(judges_in)
 
 
 # --- Answer Correctness weighting: OWNER OVERRIDE of the ragas defaults (2026-08-20) --------

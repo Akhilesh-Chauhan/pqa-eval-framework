@@ -229,6 +229,22 @@ def test_timeout_is_retried_then_succeeds(monkeypatch):
     assert calls["n"] == 2
 
 
+def test_stream_cut_mid_reply_is_retried_then_succeeds(monkeypatch):
+    import http.client
+    calls = {"n": 0}
+
+    def fake_post(req, timeout):
+        calls["n"] += 1
+        if calls["n"] < 2:
+            raise http.client.IncompleteRead(b"event: token")  # the portal cut the chunked stream (26 Nov 2026)
+        return _sse("recovered after a cut stream")
+
+    monkeypatch.setattr(client_mod, "_http_post", fake_post)
+    result = call_chatbot(_cfg(max_retries=3, retry_backoff_seconds=0.0), "q", ENDPOINT_CONFIG)
+    assert result.answer == "recovered after a cut stream"
+    assert calls["n"] == 2
+
+
 def test_connection_error_exhausts_retries_and_raises(monkeypatch):
     def fake_post(req, timeout):
         raise ConnectionError("refused")

@@ -24,15 +24,6 @@ export interface WorkspaceConfig {
   selectInApp: (page: Page) => Promise<void>;
 }
 
-export function requireEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(
-      `Missing required environment variable: ${name}. Run \`npm run login\`, which asks for it.`);
-  }
-  return value;
-}
-
 export function getWorkspaces(): Record<WorkspaceName, WorkspaceConfig> {
   return {
     default: {

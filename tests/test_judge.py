@@ -12,7 +12,7 @@ def test_rubrics_parse_verbatim_from_the_frozen_file():
     cfg = load_config()
     md = cfg.judge_prompts_md.read_text(encoding="utf-8")
     rubrics = J.parse_judge_prompts(md)
-    assert set(rubrics) == set(J.JUDGE_METRICS)
+    assert set(rubrics) == set(J.V1_JUDGES)   # the MeitY judges live in judge_prompts_meity_v1.md
     # verbatim: the extracted text must be a substring of the file, byte-for-byte
     for canon, text in rubrics.items():
         assert text in md, f"{canon} rubric is not verbatim"

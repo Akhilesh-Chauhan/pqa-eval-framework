@@ -10,13 +10,15 @@ monkeypatching `_http_post`.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import logging
 import os
+import re
 import time
 import urllib.error
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Optional
 
@@ -57,6 +59,15 @@ class CaptureAuthError(CaptureRequestError):
     remaining row identically, so capture_new_chatbot.py aborts the whole run on this
     error rather than ploughing through 44 more guaranteed failures. Never retried.
     """
+
+
+class CaptureRateLimitError(CaptureRequestError):
+    """HTTP 429: the portal's limit on assistant requests was reached. Like a rejected
+    session it is NOT a per-row problem: every further request is refused until the limit
+    resets, and sending them only keeps it tripped. capture_new_chatbot.py stops the run at
+    once. Never retried. (Seen live on 21 Nov 2026: the 61st request in 8.5 minutes was
+    refused with "Too many assistant requests", and the old code then fired the remaining
+    55 questions into the limit in ten seconds.)"""
 
 
 _REDACTED = "***redacted***"
@@ -171,6 +182,35 @@ class CaptureResult:
     http_status: int = 200  # _http_post only returns on a 2xx response; see its docstring
     raw_payload: Optional[dict] = None  # the literal 'complete' event JSON body, for the
     # optional capture log (capture/capture_log.py) - never written to the dataset itself
+    stream_text: Optional[str] = None  # the streamed 'token' events joined, None if none came
+
+
+def stream_matches_final(stream_text: Optional[str], answer: str) -> Optional[bool]:
+    """Developer change 4 (20 Nov 2026): the streamed answer must equal the final one.
+    None when the stream carried no tokens (nothing to compare), never a guess."""
+    if not stream_text:
+        return None
+
+    # Seen live on 21 Nov 2026: the final answer is the streamed text plus a closing "******" line
+    # (the official end mark, added once the stream ends), with markdown escapes ("\*", "ANSWER\")
+    # and blank lines between list items. None of that is content, so it is set aside.
+    # A starred reply's separator line is "*****" in the stream and "******" in the final (seen live
+    # the same day): the length of a row of asterisks is not content either.
+    def norm(t):
+        t = re.sub(r"\*{3,}", "***", (t or "").replace("\\", "").strip())
+        return " ".join(re.sub(r"\*{3}\s*$", "", t).split())
+    return norm(stream_text) == norm(answer)
+
+
+def _headers(cfg: "ChatbotClientConfig", accept: str) -> dict:
+    """JSON request headers with whichever credentials the config carries."""
+    headers = {"Content-Type": "application/json", "Accept": accept}
+    if cfg.api_key:
+        headers["Authorization"] = f"Bearer {cfg.api_key}"
+    if cfg.cookie_header:
+        headers["Cookie"] = cfg.cookie_header
+    headers.update(cfg.extra_headers)
+    return headers
 
 
 def _build_request(
@@ -212,16 +252,7 @@ def _build_request(
     if session_id is not None:
         body_dict["session_id"] = session_id
     body = json.dumps(body_dict).encode("utf-8")
-    headers = {
-        "Content-Type": "application/json",
-        "Accept": "text/event-stream",
-    }
-    if cfg.api_key:
-        headers["Authorization"] = f"Bearer {cfg.api_key}"
-    if cfg.cookie_header:
-        headers["Cookie"] = cfg.cookie_header
-    headers.update(cfg.extra_headers)
-    return urllib.request.Request(cfg.url, data=body, headers=headers, method="POST")
+    return urllib.request.Request(cfg.url, data=body, headers=_headers(cfg, "text/event-stream"), method="POST")
 
 
 def _http_post(req: urllib.request.Request, timeout: float) -> str:
@@ -229,6 +260,57 @@ def _http_post(req: urllib.request.Request, timeout: float) -> str:
     can monkeypatch it instead of running a real HTTP stack."""
     with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 (internal tool, trusted config)
         return resp.read().decode("utf-8", errors="replace")
+
+
+def _send(cfg: ChatbotClientConfig, make_request, parse):
+    """POST what `make_request()` builds and return `parse(response text)`, under this client's retry and
+    error rules (see call_chatbot's docstring): transient failures are retried, HTTP 401/403 raise
+    CaptureAuthError, 429 raises CaptureRateLimitError, other 4xx and unreadable replies are raised at once."""
+    last_exc: Optional[Exception] = None
+
+    for attempt in range(1, cfg.max_retries + 1):
+        try:
+            return parse(_http_post(make_request(), cfg.timeout_seconds))
+        except urllib.error.HTTPError as exc:
+            if exc.code in (401, 403):
+                raise CaptureAuthError(
+                    f"HTTP {exc.code} - session rejected by {cfg.url}. The configured "
+                    f"session cookie is missing, invalid or expired (response body "
+                    f"omitted deliberately). Sign in again (`npm run login` in auth-capture/) and "
+                    f"refresh PQA_CHATBOT_SESSION_FILE / PQA_CHATBOT_COOKIE_HEADER - "
+                    f"see README.md's 'Supplying a session cookie' section.",
+                    status_code=exc.code,
+                ) from exc
+            body = ""
+            try:
+                body = exc.read().decode("utf-8", errors="replace")
+            except Exception:  # pragma: no cover - best-effort error body read
+                pass
+            if exc.code == 429:
+                wait = exc.headers.get("Retry-After") if getattr(exc, "headers", None) else None
+                raise CaptureRateLimitError(
+                    f"HTTP 429 - the portal's request limit was reached ({body[:200]}); "
+                    + (f"Retry-After: {wait}" if wait else "the reply gave no Retry-After"),
+                    status_code=429) from exc
+            if exc.code < 500:
+                raise CaptureRequestError(
+                    f"HTTP {exc.code} (client error) from {cfg.url}: {body[:500]}",
+                    status_code=exc.code) from exc
+            last_exc = CaptureRequestError(
+                f"HTTP {exc.code} (server error): {body[:500]}", status_code=exc.code)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as exc:
+            last_exc = CaptureRequestError(f"transport error calling {cfg.url}: {exc}")
+        except CaptureRequestError:
+            raise  # malformed-response errors from `parse` are never retried
+
+        if attempt < cfg.max_retries:
+            sleep_s = cfg.retry_backoff_seconds * (2 ** (attempt - 1))
+            logger.warning("attempt %d/%d failed (%s) - retrying in %.1fs",
+                           attempt, cfg.max_retries, last_exc, sleep_s)
+            time.sleep(sleep_s)
+
+    assert last_exc is not None
+    raise last_exc
 
 
 def call_chatbot(
@@ -255,49 +337,41 @@ def call_chatbot(
     caller treats this as a whole-run abort signal, not a per-row failure.
     """
     query_field = endpoint_config["request"]["query_field"]
-    last_exc: Optional[Exception] = None
+    return _send(
+        cfg,
+        lambda: _build_request(cfg, query, query_field, user_id=user_id, session_id=session_id, history=history),
+        lambda raw: _parse_response(raw, endpoint_config))
 
-    for attempt in range(1, cfg.max_retries + 1):
+
+SEARCH_PATH = "/search"
+
+
+def call_search(cfg: ChatbotClientConfig, query: str, *, session_id: Optional[str] = None,
+                max_results: int = 10) -> dict:
+    """POST one query to the assistant's Search mode and return its JSON reply.
+
+    Confirmed 2026-11-23 on the live portal (mode menu "Search", one query): Search is not the chat stream.
+    It is `POST <base>/search` with `{query, max_results, session_id}` and answers with plain JSON,
+    `{query, documents, total, embeddingModel}`; `documents` is in rank order and no answer is generated.
+    The portal keeps one `session_id` for every search typed in the same chat, so a follow-up passes the
+    session id of the turn before it. Same credentials, retries and errors as call_chatbot.
+    """
+    scfg = replace(cfg, endpoint_path=SEARCH_PATH)
+    payload: dict = {"query": query, "max_results": max_results}
+    if session_id is not None:
+        payload["session_id"] = session_id
+
+    def parse(raw: str) -> dict:
         try:
-            req = _build_request(
-                cfg, query, query_field, user_id=user_id, session_id=session_id,
-                history=history)
-            raw = _http_post(req, cfg.timeout_seconds)
-            return _parse_response(raw, endpoint_config)
-        except urllib.error.HTTPError as exc:
-            if exc.code in (401, 403):
-                raise CaptureAuthError(
-                    f"HTTP {exc.code} - session rejected by {cfg.url}. The configured "
-                    f"session cookie is missing, invalid or expired (response body "
-                    f"omitted deliberately). Re-run the PQA OTP auth capture and "
-                    f"refresh PQA_CHATBOT_SESSION_FILE / PQA_CHATBOT_COOKIE_HEADER - "
-                    f"see README.md's 'Supplying a session cookie' section.",
-                    status_code=exc.code,
-                ) from exc
-            body = ""
-            try:
-                body = exc.read().decode("utf-8", errors="replace")
-            except Exception:  # pragma: no cover - best-effort error body read
-                pass
-            if exc.code < 500:
-                raise CaptureRequestError(
-                    f"HTTP {exc.code} (client error) from {cfg.url}: {body[:500]}",
-                    status_code=exc.code) from exc
-            last_exc = CaptureRequestError(
-                f"HTTP {exc.code} (server error): {body[:500]}", status_code=exc.code)
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
-            last_exc = CaptureRequestError(f"transport error calling {cfg.url}: {exc}")
-        except CaptureRequestError:
-            raise  # malformed-response errors from _parse_response are never retried
+            data = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise CaptureRequestError(f"search reply from {scfg.url} is not JSON: {raw[:200]!r}") from exc
+        if not isinstance(data, dict) or not isinstance(data.get("documents"), list):
+            raise CaptureRequestError(f"search reply from {scfg.url} has no `documents` list: {raw[:200]!r}")
+        return data
 
-        if attempt < cfg.max_retries:
-            sleep_s = cfg.retry_backoff_seconds * (2 ** (attempt - 1))
-            logger.warning("attempt %d/%d failed (%s) - retrying in %.1fs",
-                           attempt, cfg.max_retries, last_exc, sleep_s)
-            time.sleep(sleep_s)
-
-    assert last_exc is not None
-    raise last_exc
+    return _send(scfg, lambda: urllib.request.Request(scfg.url, data=json.dumps(payload).encode("utf-8"),
+                                                      headers=_headers(scfg, "application/json"), method="POST"), parse)
 
 
 def _parse_response(raw: str, endpoint_config: dict) -> CaptureResult:
@@ -368,6 +442,19 @@ def _parse_response(raw: str, endpoint_config: dict) -> CaptureResult:
             "Context Recall will be NA for this row",
             len(sources_raw))
 
+    stream_event = endpoint_config["response"].get("stream_event", "token")
+    stream_field = endpoint_config["response"].get("stream_field", "token")
+    pieces = []
+    for e in events:
+        if e.event != stream_event:
+            continue
+        try:
+            body = e.json()
+        except (json.JSONDecodeError, ValueError):
+            continue
+        if isinstance(body, dict) and isinstance(body.get(stream_field), str):
+            pieces.append(body[stream_field])
+
     return CaptureResult(
         answer=answer,
         sources_raw=sources_raw,
@@ -376,4 +463,5 @@ def _parse_response(raw: str, endpoint_config: dict) -> CaptureResult:
         had_full_context=had_full_context,
         http_status=200,
         raw_payload=payload,
+        stream_text="".join(pieces) or None,
     )

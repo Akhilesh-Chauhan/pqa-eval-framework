@@ -2,7 +2,7 @@
 
 This project captures and scores the **MeitY (Ministry of Electronics and Information
 Technology) Parliament AI Platform** chatbot at `https://pqa.myscheme.in/meityy`, against a
-66-row golden dataset of real parliamentary questions (see `golden_dataset_README.md`).
+87-row golden dataset of real parliamentary questions (see `golden_dataset_README.md`).
 
 Built from an earlier Commerce-ministry evaluation project's framework as reference (shared
 `myscheme.in` platform pattern, same RAGAS + LLM-judge pipeline shape) — but this project's
@@ -13,20 +13,22 @@ explicitly labeled as carried-over context, not as this project's own findings.
 
 It has three stages:
 
-1. **Auth capture** (`auth-capture/`) — logs into the portal via email-OTP and saves a
-   Playwright browser session. Status: not yet run through `npm run auth:capture` end to
-   end — the live session used so far (`auth-capture/.auth/default.json`) was captured
-   manually via browser automation during setup. Before relying on `npm run auth:capture`
-   for a future refresh, verify `pages/LoginPage.ts`'s selectors against the real login page
-   (`npx playwright codegen https://pqa.myscheme.in/meityy`).
+1. **Auth capture** (`auth-capture/`) — opens the portal's Parichay sign-in in a browser
+   window, where you sign in yourself, then saves the Playwright browser session.
 2. **Chatbot capture** (`capture_new_chatbot.py` + `capture/`) — calls the confirmed
    `POST /meityy/api/assistant/chat/stream` endpoint for every golden dataset row (bare
    question, no wrapper prompt; see `chatbot_endpoint_config.json`'s `known_from_live_probe`
    for how the contract was confirmed) and records the response, including real session
    continuity for the dataset's follow-up (`-F1`/`-F2`) pairs. Status: done — all 66 rows
    captured into `data/artifacts/golden_dataset_new_chatbot_captured.json`.
-3. **Scoring** (`cli.py` + `ragas_eval/`) — RAGAS 6 metrics + 3 LLM judges on AWS Bedrock.
-   Status: `--validate` and `--estimate-cost` pass clean (~$19.60 estimated); the paid
+3. **Scoring** (`cli.py` + `ragas_eval/`) — RAGAS 6 metrics + LLM judges on AWS Bedrock: Completeness and
+   Sources Validation, plus five MeitY judges added 20 Nov 2026 (Answer Quality, Temporal Accuracy, Gap Handling,
+   Instruction Following, Format Compliance and Parliament Reply vs Chatbot, the last two report-only) and four
+   deterministic checks. For questions whose reply is not ingested, the report lists what Parliament was told
+   that the chatbot missed and where its own figures came from (section 9c, `reply_comparison.csv`). Answer
+   format is under consideration, so quality is scored and format only reported: see
+   [docs/MEITY_JUDGES.md](docs/MEITY_JUDGES.md).
+   Status: `--validate` and `--estimate-cost` pass clean (see `--estimate-cost` for the current figure); the paid
    `--all` run has not been launched yet.
 
 ## Quickstart
@@ -68,13 +70,13 @@ cd auth-capture
 npm install
 npx playwright install chromium
 cp .env.example .env          # nothing to fill in; the portal address is preset
-npm run login                 # asks for YOUR portal email, then the emailed 6-digit code
+npm run login                 # opens a browser window on Parichay: sign in there yourself
 ```
 
-You have about 3 minutes to enter the code. The session is saved to
+You have 10 minutes to sign in. Once the portal shows you signed in, the session is saved to
 `auth-capture/.auth/default.json` (git-ignored), which `PQA_CHATBOT_SESSION_FILE` points at.
-Start the capture straight away: the session expires about 30 minutes after login.
-Verified end to end against the MeitY portal on 20 Nov 2026.
+Start the capture straight away: with the earlier email sign-in, the session expired about
+30 minutes after login. The portal moved from email codes to Parichay on 2 Dec 2026.
 
 ### 2. Capture
 

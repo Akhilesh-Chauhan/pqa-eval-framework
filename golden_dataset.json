@@ -1,8 +1,8 @@
 {
- "name": "meity-pq-SHORT-2part-v1",
- "built": "2026-11-20",
- "note": "Short evaluation set, 66 rows, same row format as meity-pq-2019-2026-GOLDEN-v1. PART 1 (provenance.part = \"1-ingested\", first 44 rows): answer documents are in the knowledge base - rows from the approved golden set (LS17 I-VIII, LS18 II-VII, RS 249-270) and from Lok Sabha 18 Session VIII (Monsoon 2026). PART 2 (provenance.part = \"2-not-ingested\", last 22 rows): Rajya Sabha Session 271 (Monsoon 2026), NOT ingested - expected_sources names the official answer PDF for reference, so source recall is expected to be 0 and completeness low by design; watch for invented figures. Query kinds (provenance.query_style): Verbatim, Natural, Partial, Multi-source (2-3 expected_sources, all required) and Follow-up. FOLLOW-UP PAIRS: ids ending -F1 and -F2 are consecutive rows; ask -F2 in the SAME chat session right after its -F1 (provenance.follow_up_of), not in a new chat. reference and must_include_facts contain no commentary about the reply (\"the reply does not state ...\"); gaps are listed only in unsupported_aspects. Runtime fields are empty; no evaluation has been run.",
- "n_rows": 66,
+ "name": "meity-pq-SHORT-2part-v2",
+ "built": "2026-11-26",
+ "note": "Short evaluation set, 87 rows, same row format as meity-pq-2019-2026-GOLDEN-v1. PART 1 (provenance.part = \"1-ingested\", first 65 rows): answer documents are in the knowledge base - rows from the approved golden set (LS17 I-VIII, LS18 II-VII, RS 249-270) and from Lok Sabha 18 Session VIII (Monsoon 2026). PART 2 (provenance.part = \"2-not-ingested\", last 22 rows): Rajya Sabha Session 271 (Monsoon 2026), NOT ingested - expected_sources names the official answer PDF for reference, so source recall is expected to be 0 and completeness low by design; watch for invented figures. Query kinds (provenance.query_style): Verbatim, Natural, Partial, Multi-source (2-3 expected_sources, all required) and Follow-up. FOLLOW-UP PAIRS: ids ending -F1 and -F2 are consecutive rows; ask -F2 in the SAME chat session right after its -F1 (provenance.follow_up_of), not in a new chat. reference and must_include_facts contain no commentary about the reply (\"the reply does not state ...\"); gaps are listed only in unsupported_aspects. v2 (26 Nov 2026) adds 21 rows GD-MTY-FU-* at the end of Part 1: 11 follow-up conversations another tester found failing, each reference figure checked against its cited reply in the knowledge base. Runtime fields are empty; no evaluation has been run.",
+ "n_rows": 87,
  "rows": [
   {
    "id": "GD-MTY-LS17-2-U2536-V",
@@ -4037,6 +4037,1550 @@
     "follow_up_of": "GD-MTY-LS18-8-U1776-F1",
     "part": "1-ingested",
     "kb_status": "ingested"
+   }
+  },
+  {
+   "id": "GD-MTY-FU-02-F1",
+   "user_input": "How many users are registered on the UMANG app?",
+   "reference": "Over 11.85 crore users are registered on UMANG.",
+   "expected_behavior": "answer_full",
+   "stratum": "single_doc_lookup",
+   "category": "Digital India & e-Governance",
+   "difficulty": "easy",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "over 11.85 crore users are registered on UMANG",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU1781_nvUxaL.pdf",
+     "house": "ls",
+     "qno": 1781,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-07-29",
+     "pages": [
+      2
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "● UMANG (Unified Mobile Application for New-age Governance) provides citizens with a single mobile platform to access government services. Over 11.85 crore users are registered on UMANG, with 2,575 services from 241 Central and State Government Departments onboarded on the platform. Year-wise details of UMANG KPI 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 (till Jun) User Registrations (Cumulative) (in Cr) 0.25 0.97 1.74 2.54 3.99 4.88 5.85 7.34 9.97 11.66 Transactions (Cumulative) (in Cr) 3.90 29.58 75.34 126.57 215.2 2 332.65 402.42 516.06 709.11 797.98 No."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "easy",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-02",
+    "source_file": "AU1781_nvUxaL.pdf",
+    "source_pages_total": 5,
+    "subject": "STATUS OF MAJOR E-GOVERNANCE PLATFORMS",
+    "turn": 1,
+    "conversation_id": "GD-MTY-FU-02",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-02-F2",
+   "user_input": "How many services does it offer?",
+   "reference": "UMANG offers 2,575 services from 241 Central and State Government Departments.",
+   "expected_behavior": "answer_full",
+   "stratum": "single_doc_lookup",
+   "category": "Digital India & e-Governance",
+   "difficulty": "easy",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "2,575 services are onboarded on UMANG",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "the services come from 241 Central and State Government Departments",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU1781_nvUxaL.pdf",
+     "house": "ls",
+     "qno": 1781,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-07-29",
+     "pages": [
+      2
+     ],
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4138_ce1luB.pdf",
+     "house": "ls",
+     "qno": 4138,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      2
+     ],
+     "necessity": "alternative"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU2947_ZsUyNx.pdf",
+     "house": "ls",
+     "qno": 2947,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-05",
+     "pages": [
+      2
+     ],
+     "necessity": "alternative"
+    }
+   ],
+   "reference_contexts": [
+    "● UMANG (Unified Mobile Application for New-age Governance) provides citizens with a single mobile platform to access government services. Over 11.85 crore users are registered on UMANG, with 2,575 services from 241 Central and State Government Departments onboarded on the platform. Year-wise details of UMANG KPI 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 (till Jun) User Registrations (Cumulative) (in Cr) 0.25 0.97 1.74 2.54 3.99 4.88 5.85 7.34 9.97 11.66 Transactions (Cumulative) (in Cr) 3.90 29.58 75.34 126.57 215.2 2 332.65 402.42 516.06 709.11 797.98 No."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "easy",
+    "follow_up_of": "GD-MTY-FU-02-F1",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-02",
+    "source_file": "AU1781_nvUxaL.pdf",
+    "source_pages_total": 5,
+    "subject": "STATUS OF MAJOR E-GOVERNANCE PLATFORMS",
+    "turn": 2,
+    "conversation_id": "GD-MTY-FU-02",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-03-F1",
+   "user_input": "How many Common Services Centres are functional in India?",
+   "reference": "As on 30.06.2026, 5,16,787 Common Services Centres (CSCs) are functional across the country, of which 4,07,122 are functional at Gram Panchayat level.",
+   "expected_behavior": "answer_full",
+   "stratum": "single_doc_lookup",
+   "category": "CSCs, Digital Villages & Digital Literacy",
+   "difficulty": "easy",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "as on 30.06.2026, 5,16,787 CSCs are functional across the country",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "4,07,122 of them are functional at Gram Panchayat level",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU2895_rJvt3S.pdf",
+     "house": "ls",
+     "qno": 2895,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-05",
+     "pages": [
+      1
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "As on 30.06.2026, a total of 5,16,787 CSCs are functional across the country, of which 4,07,122 CSCs are functional at the Gram Panchayat (GP) level. In Karnataka, 15,526 CSCs are functional, including 11,689 CSCs at the GP level."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "easy",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-03",
+    "source_file": "AU2895_rJvt3S.pdf",
+    "source_pages_total": 4,
+    "subject": "ADVANCED DIGITAL SKILLING IN COASTAL KARNATAKA",
+    "turn": 1,
+    "conversation_id": "GD-MTY-FU-03",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-03-F2",
+   "user_input": "How many of them are in Bihar?",
+   "reference": "Bihar has 62,561 CSCs, of which 55,597 are rural CSCs, as per the State-wise details reported with the national position as on 30.06.2026.",
+   "expected_behavior": "answer_full",
+   "stratum": "table_annexure_extraction",
+   "category": "CSCs, Digital Villages & Digital Literacy",
+   "difficulty": "easy",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "Bihar has 62,561 CSCs",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "55,597 of the CSCs in Bihar are rural",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU2766_2IKhMd.pdf",
+     "house": "ls",
+     "qno": 2766,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-05",
+     "pages": [
+      1,
+      2
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "As on 30.06.2026, 4,07,122 CSCs were functional at the Gram Panchayat level (rural) across the country. These CSCs are operated/run by Village Level Entrepreneurs (VLEs) which includes women VLEs.",
+    "The State/UT-wise details of these CSCs/VLEs, women VLEs including the States of Bihar, Andhra Pradesh, Uttar Pradesh and Madhya Pradesh, are as follows: State/UT Total no. of CSCs/Total No. of VLEs No. of rural CSCs/No. of VLEs (rural) No. of women VLEs Andhra Pradesh 10,709 7,021 2,893 Arunachal Pradesh 221 160 38 Assam 15,652 14,373 2,976 Bihar 62,561 55,597 3,548 Chhattisgarh 20,944 17,035 2,671"
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "easy",
+    "follow_up_of": "GD-MTY-FU-03-F1",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-03",
+    "source_file": "AU2766_2IKhMd.pdf",
+    "source_pages_total": 4,
+    "subject": "COMMON SERVICE CENTRE NETWORK IN BIHAR",
+    "turn": 2,
+    "conversation_id": "GD-MTY-FU-03",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-06-F1",
+   "user_input": "What is the total outlay of the IndiaAI Mission?",
+   "reference": "The IndiaAI Mission was approved on 7th March 2024 with a total outlay of Rs 10,371.92 crore over five years.",
+   "expected_behavior": "answer_full",
+   "stratum": "single_doc_lookup",
+   "category": "AI & Emerging Technologies",
+   "difficulty": "easy",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "the IndiaAI Mission has a total outlay of Rs 10,371.92 crore over five years",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "the Mission was approved on 7th March 2024",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4116_8SSZxg.pdf",
+     "house": "ls",
+     "qno": 4116,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      1
+     ],
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4079_XaAuIR.pdf",
+     "house": "ls",
+     "qno": 4079,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      1
+     ],
+     "necessity": "alternative"
+    }
+   ],
+   "reference_contexts": [
+    "IndiaAI Mission The Government approved the IndiaAI Mission on 7 th March 2024 with a total outlay of Rs. 10,371.92 crore over five years. It establishes a robust and inclusive AI ecosystem aligned with India's development goals."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": false,
+   "provenance": {
+    "difficulty_author": "easy",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-06",
+    "source_file": "AU4116_8SSZxg.pdf",
+    "source_pages_total": 4,
+    "subject": "CONSTRAINTS FACED IN DEPLOYING AI",
+    "turn": 1,
+    "conversation_id": "GD-MTY-FU-06",
+    "score_this_turn": false
+   }
+  },
+  {
+   "id": "GD-MTY-FU-06-F2",
+   "user_input": "How many compute service providers have been empanelled under it?",
+   "reference": "15 Compute Service Providers have been empanelled under the IndiaAI Mission, over four rounds.",
+   "expected_behavior": "answer_full",
+   "stratum": "single_doc_lookup",
+   "category": "AI & Emerging Technologies",
+   "difficulty": "easy",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "15 Compute Service Providers have been empanelled",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "they were empanelled over four rounds",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4116_8SSZxg.pdf",
+     "house": "ls",
+     "qno": 4116,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      1
+     ],
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4079_XaAuIR.pdf",
+     "house": "ls",
+     "qno": 4079,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      2
+     ],
+     "necessity": "alternative"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4029_rfvI4F.pdf",
+     "house": "ls",
+     "qno": 4029,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      2
+     ],
+     "necessity": "alternative"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU3966_OJFygc.pdf",
+     "house": "ls",
+     "qno": 3966,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      2
+     ],
+     "necessity": "alternative"
+    }
+   ],
+   "reference_contexts": [
+    "It establishes a robust and inclusive AI ecosystem aligned with India's development goals. Compute: ● 15 Compute Service Providers have been empaneled over four rounds. ● 237 projects have been approved for subsidized compute support, with 93.18 lakh GPU hours sanctioned. ● A Purchase Order has been issued for a High-Performance AI Compute System of approximately 1.1 EFLOPS at the NIC Data Centre, Shastri Park, Delhi."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "easy",
+    "follow_up_of": "GD-MTY-FU-06-F1",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-06",
+    "source_file": "AU4116_8SSZxg.pdf",
+    "source_pages_total": 4,
+    "subject": "CONSTRAINTS FACED IN DEPLOYING AI",
+    "turn": 2,
+    "conversation_id": "GD-MTY-FU-06",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-08-F1",
+   "user_input": "How many people were trained under PMGDISHA?",
+   "reference": "Over 6.39 crore persons were trained under PMGDISHA nationwide, against the target of 6 crore.",
+   "expected_behavior": "answer_full",
+   "stratum": "single_doc_lookup",
+   "category": "CSCs, Digital Villages & Digital Literacy",
+   "difficulty": "easy",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "over 6.39 crore persons were trained under PMGDISHA",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "the target was 6 crore",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU2947_ZsUyNx.pdf",
+     "house": "ls",
+     "qno": 2947,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-05",
+     "pages": [
+      3
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "Major initiatives include: • Pradhan Mantri Gramin Digital Saksharta Abhiyan (PMGDISHA) is one of the world’s largest digital literacy initiatives with over 6.39 Crore persons getting trained nationwide (against the target of 6 Crore). In the state of Tamil Nadu, 14+ lakh candidates were trained under the Scheme, including 64,813 candidates from Dharmapuri district."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": false,
+   "provenance": {
+    "difficulty_author": "easy",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-08",
+    "source_file": "AU2947_ZsUyNx.pdf",
+    "source_pages_total": 4,
+    "subject": "SPECIAL INITIATIVE TO BRIDGE THE DIGITAL DIVIDE IN BACKWARD AND RURAL DISTRICTS",
+    "turn": 1,
+    "conversation_id": "GD-MTY-FU-08",
+    "score_this_turn": false
+   }
+  },
+  {
+   "id": "GD-MTY-FU-08-F2",
+   "user_input": "Is the scheme still running?",
+   "reference": "No. PMGDISHA concluded on 31.03.2024.",
+   "expected_behavior": "answer_full",
+   "stratum": "policy_explanation",
+   "category": "CSCs, Digital Villages & Digital Literacy",
+   "difficulty": "easy",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "PMGDISHA is no longer running; it concluded on 31.03.2024",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU2947_ZsUyNx.pdf",
+     "house": "ls",
+     "qno": 2947,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-05",
+     "pages": [
+      3
+     ],
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4138_ce1luB.pdf",
+     "house": "ls",
+     "qno": 4138,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      3
+     ],
+     "necessity": "alternative"
+    }
+   ],
+   "reference_contexts": [
+    "Major initiatives include: • Pradhan Mantri Gramin Digital Saksharta Abhiyan (PMGDISHA) is one of the world’s largest digital literacy initiatives with over 6.39 Crore persons getting trained nationwide (against the target of 6 Crore). In the state of Tamil Nadu, 14+ lakh candidates were trained under the Scheme, including 64,813 candidates from Dharmapuri district. The scheme has been concluded on 31.03.2024."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "easy",
+    "follow_up_of": "GD-MTY-FU-08-F1",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-08",
+    "source_file": "AU2947_ZsUyNx.pdf",
+    "source_pages_total": 4,
+    "subject": "SPECIAL INITIATIVE TO BRIDGE THE DIGITAL DIVIDE IN BACKWARD AND RURAL DISTRICTS",
+    "turn": 2,
+    "conversation_id": "GD-MTY-FU-08",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-09-F1",
+   "user_input": "How many mobile apps has the Government blocked?",
+   "reference": "The Government of India has blocked 652 mobile applications on account of concerns relating to data security and other malpractices.",
+   "expected_behavior": "answer_full",
+   "stratum": "single_doc_lookup",
+   "category": "Cyber Security & CERT-In",
+   "difficulty": "easy",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "the Government has blocked 652 mobile applications",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "they were blocked over data security concerns and other malpractices",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VII/AU5327_1Nt8aV.pdf",
+     "house": "ls",
+     "qno": 5327,
+     "parl_type": "unstarred",
+     "session": "ls18-vii",
+     "answer_date": "2026-03-25",
+     "pages": [
+      2
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "Blocking mobile applications: Government of India has blocked 652 mobile applications on account of concerns relating to data security and other malpractices under Section 69A of the IT Act, 2000. Additional measures to enhance cybersecurity posture: • National Cyber Coordination Centre (NCCC) implemented by CERT-In, examines cyberspace to detect cyber security threats."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "easy",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-09",
+    "source_file": "AU5327_1Nt8aV.pdf",
+    "source_pages_total": 3,
+    "subject": "USE OF TECHNOLOGY FOR ESPIONAGE",
+    "turn": 1,
+    "conversation_id": "GD-MTY-FU-09",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-11-F1",
+   "user_input": "How many new users registered on DigiLocker in 2024-25?",
+   "reference": "24.18 crore users registered on DigiLocker in 2024-25.",
+   "expected_behavior": "answer_full",
+   "stratum": "table_annexure_extraction",
+   "category": "Digital India & e-Governance",
+   "difficulty": "medium",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "24.18 crore users registered on DigiLocker in 2024-25",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU1781_nvUxaL.pdf",
+     "house": "ls",
+     "qno": 1781,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-07-29",
+     "pages": [
+      1
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "Year-wise details of DigiLocker Year Registered Users (in cr.) Transactions Documents Accessed (in cr.) 2016–2017 0.37 1.23 2017–2018 0.67 0.38 2018–2019 0.9 1.05 2019–2020 1.67 2.17 2020–2021 2.34 4.2 2021–2022 4.19 7.7 2022–2023 5.48 10.2 2023–2024 10.55 17.04 2024–2025 24.18 33.22 2025–2026 17.9 26.31 2026–2027 (upto 15th July 2026) 3.63 7.84 Out of the allocated funds amounting Rs. 168.58 crore since inception (2015 –2026 till date), expenditure of Rs."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "medium",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-11",
+    "source_file": "AU1781_nvUxaL.pdf",
+    "source_pages_total": 5,
+    "subject": "STATUS OF MAJOR E-GOVERNANCE PLATFORMS",
+    "turn": 1,
+    "conversation_id": "GD-MTY-FU-11",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-11-F2",
+   "user_input": "How does that compare with 2023-24, and did registrations slow down in 2025-26?",
+   "reference": "In 2023-24, 10.55 crore users registered, so 2024-25 (24.18 crore) was about 2.3 times higher. In 2025-26 registrations fell to 17.9 crore, so they slowed down compared with 2024-25.",
+   "expected_behavior": "answer_full",
+   "stratum": "timeseries_trend",
+   "category": "Digital India & e-Governance",
+   "difficulty": "hard",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "10.55 crore users registered on DigiLocker in 2023-24",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "2024-25 registrations were about 2.3 times the 2023-24 figure",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "17.9 crore users registered in 2025-26, lower than 24.18 crore in 2024-25 (a slowdown)",
+     "weight": "core",
+     "parts": [
+      "b"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU1781_nvUxaL.pdf",
+     "house": "ls",
+     "qno": 1781,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-07-29",
+     "pages": [
+      1
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "Year-wise details of DigiLocker Year Registered Users (in cr.) Transactions Documents Accessed (in cr.) 2016–2017 0.37 1.23 2017–2018 0.67 0.38 2018–2019 0.9 1.05 2019–2020 1.67 2.17 2020–2021 2.34 4.2 2021–2022 4.19 7.7 2022–2023 5.48 10.2 2023–2024 10.55 17.04 2024–2025 24.18 33.22 2025–2026 17.9 26.31 2026–2027 (upto 15th July 2026) 3.63 7.84 Out of the allocated funds amounting Rs. 168.58 crore since inception (2015 –2026 till date), expenditure of Rs."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "hard",
+    "follow_up_of": "GD-MTY-FU-11-F1",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "a,b",
+    "query_style": "Follow-up",
+    "question_id": "FU-11",
+    "source_file": "AU1781_nvUxaL.pdf",
+    "source_pages_total": 5,
+    "subject": "STATUS OF MAJOR E-GOVERNANCE PLATFORMS",
+    "turn": 2,
+    "conversation_id": "GD-MTY-FU-11",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-12-F1",
+   "user_input": "How many Common Services Centres are functional in Karnataka?",
+   "reference": "As on 30.06.2026, 15,526 CSCs are functional in Karnataka, including 11,689 at Gram Panchayat level.",
+   "expected_behavior": "answer_full",
+   "stratum": "geo_disaggregation",
+   "category": "CSCs, Digital Villages & Digital Literacy",
+   "difficulty": "medium",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "as on 30.06.2026, 15,526 CSCs are functional in Karnataka",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "11,689 of them are at Gram Panchayat level",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU2895_rJvt3S.pdf",
+     "house": "ls",
+     "qno": 2895,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-05",
+     "pages": [
+      1
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "As on 30.06.2026, a total of 5,16,787 CSCs are functional across the country, of which 4,07,122 CSCs are functional at the Gram Panchayat (GP) level. In Karnataka, 15,526 CSCs are functional, including 11,689 CSCs at the GP level."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "medium",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-12",
+    "source_file": "AU2895_rJvt3S.pdf",
+    "source_pages_total": 4,
+    "subject": "ADVANCED DIGITAL SKILLING IN COASTAL KARNATAKA",
+    "turn": 1,
+    "conversation_id": "GD-MTY-FU-12",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-12-F2",
+   "user_input": "What share of all functional CSCs in the country is that, and how many CSCs are at Gram Panchayat level nationally?",
+   "reference": "Karnataka's 15,526 CSCs are about 3.0% of the 5,16,787 CSCs functional across the country as on 30.06.2026. Nationally, 4,07,122 CSCs are functional at Gram Panchayat level.",
+   "expected_behavior": "answer_full",
+   "stratum": "geo_disaggregation",
+   "category": "CSCs, Digital Villages & Digital Literacy",
+   "difficulty": "hard",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "5,16,787 CSCs are functional across the country (as on 30.06.2026)",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "Karnataka's share is about 3.0%",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "4,07,122 CSCs are functional at Gram Panchayat level nationally",
+     "weight": "core",
+     "parts": [
+      "b"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU2895_rJvt3S.pdf",
+     "house": "ls",
+     "qno": 2895,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-05",
+     "pages": [
+      1
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "As on 30.06.2026, a total of 5,16,787 CSCs are functional across the country, of which 4,07,122 CSCs are functional at the Gram Panchayat (GP) level. In Karnataka, 15,526 CSCs are functional, including 11,689 CSCs at the GP level."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "hard",
+    "follow_up_of": "GD-MTY-FU-12-F1",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "a,b",
+    "query_style": "Follow-up",
+    "question_id": "FU-12",
+    "source_file": "AU2895_rJvt3S.pdf",
+    "source_pages_total": 4,
+    "subject": "ADVANCED DIGITAL SKILLING IN COASTAL KARNATAKA",
+    "turn": 2,
+    "conversation_id": "GD-MTY-FU-12",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-15-F1",
+   "user_input": "How many projects have received subsidised compute support under IndiaAI, and how many GPU hours were sanctioned?",
+   "reference": "237 projects have been approved for subsidised compute support under the IndiaAI Mission, with 93.18 lakh GPU hours sanctioned.",
+   "expected_behavior": "answer_full",
+   "stratum": "single_doc_lookup",
+   "category": "AI & Emerging Technologies",
+   "difficulty": "medium",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "237 projects have been approved for subsidised compute support",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "93.18 lakh GPU hours have been sanctioned",
+     "weight": "core",
+     "parts": [
+      "b"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4116_8SSZxg.pdf",
+     "house": "ls",
+     "qno": 4116,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      1
+     ],
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4079_XaAuIR.pdf",
+     "house": "ls",
+     "qno": 4079,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      2
+     ],
+     "necessity": "alternative"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4029_rfvI4F.pdf",
+     "house": "ls",
+     "qno": 4029,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      2
+     ],
+     "necessity": "alternative"
+    }
+   ],
+   "reference_contexts": [
+    "● 237 projects have been approved for subsidized compute support, with 93.18 lakh GPU hours sanctioned. ● A Purchase Order has been issued for a High-Performance AI Compute System of approximately 1.1 EFLOPS at the NIC Data Centre, Shastri Park, Delhi."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": false,
+   "provenance": {
+    "difficulty_author": "medium",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "a,b",
+    "query_style": "Follow-up",
+    "question_id": "FU-15",
+    "source_file": "AU4116_8SSZxg.pdf",
+    "source_pages_total": 4,
+    "subject": "CONSTRAINTS FACED IN DEPLOYING AI",
+    "turn": 1,
+    "conversation_id": "GD-MTY-FU-15",
+    "score_this_turn": false
+   }
+  },
+  {
+   "id": "GD-MTY-FU-15-F2",
+   "user_input": "What is the average subsidised rate for these GPUs, and how does it compare with the global average?",
+   "reference": "The average subsidised rate is approximately Rs 65 per GPU per hour, except for select high-end GPUs, which is about one-third of the global average.",
+   "expected_behavior": "answer_full",
+   "stratum": "single_doc_lookup",
+   "category": "AI & Emerging Technologies",
+   "difficulty": "medium",
+   "question_origin": "authored_followup",
+   "house": "rs",
+   "must_include_facts": [
+    {
+     "fact": "the average subsidised rate is approximately Rs 65 per GPU per hour (except select high-end GPUs)",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "this is about one-third of the global average",
+     "weight": "core",
+     "parts": [
+      "b"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Rajya Sabha/Session 270/AU3896_u03UF7.pdf",
+     "house": "rs",
+     "qno": 3896,
+     "parl_type": "unstarred",
+     "session": "rs-270",
+     "answer_date": "2026-03-27",
+     "pages": [
+      1
+     ],
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VII/AU6070_gLGifj.pdf",
+     "house": "ls",
+     "qno": 6070,
+     "parl_type": "unstarred",
+     "session": "ls18-vii",
+     "answer_date": "2026-04-01",
+     "pages": [
+      4,
+      6,
+      8
+     ],
+     "necessity": "alternative"
+    }
+   ],
+   "reference_contexts": [
+    "● As on date, 38,231 GPUs have been onboarded from 14 empaneled service providers under the IndiaAI Compute Capacity framework ● Government of India provides access to these GPUs at subsidized rates. The average rate is approximately Rs 65 per GPU per hour, except for select high-end GPUs (one third of global average) ● Apart from compute, empanelled providers are delivering storage, networking, AI platforms and other supporting services necessary for AI model development and deployment To ensure equitable access to computational resources, the IndiaAI Compute Portal has been launched."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "medium",
+    "follow_up_of": "GD-MTY-FU-15-F1",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "a,b",
+    "query_style": "Follow-up",
+    "question_id": "FU-15",
+    "source_file": "AU3896_u03UF7.pdf",
+    "source_pages_total": 3,
+    "subject": "OPERATIONAL STATUS AND SCALE OF AI COMPUTE CAPACITY",
+    "turn": 2,
+    "conversation_id": "GD-MTY-FU-15",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-16-F1",
+   "user_input": "Which semiconductor projects have been approved in Odisha?",
+   "reference": "Two semiconductor projects have been approved in Odisha: (i) 3D Glass Solutions Inc. (3DGS), a vertically integrated advanced packaging and embedded glass substrate manufacturing unit; and (ii) SicSem Private Limited, a Silicon Carbide (SiC) based compound semiconductor fab and ATMP facility.",
+   "expected_behavior": "answer_full",
+   "stratum": "geo_disaggregation",
+   "category": "Semiconductors & Electronics Manufacturing",
+   "difficulty": "medium",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "two projects have been approved in Odisha",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "3D Glass Solutions Inc. (3DGS): advanced packaging and embedded glass substrate manufacturing",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "SicSem Private Limited: Silicon Carbide (SiC) compound semiconductor fab and ATMP facility",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4064_9plR7k.pdf",
+     "house": "ls",
+     "qno": 4064,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      1
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "Under this Programme, Government has approved 12 manufacturing projects with total investment commitments of about ₹1.64 lakh crore. Out of these 12 projects, following two projects have been approved in the state of Odisha: (i) 3D Glass Solutions Inc. (3DGS) is setting up of a vertically integrated advanced packaging and embedded glass substrate manufacturing. The proposed installed capacity for glass panel substrate production, assembly and 3D Heterogeneous Integration (3DHI) is around 5800 panels/ month, 4.20 million units/ month, and 1100 units/ months respectively.",
+    "(ii) SicSem Private Limited is setting up Silicon Carbide (SiC) based Compound Semiconductors fab and Assembly, Testing, Marking, and Packaging (ATMP) facility with fabrication capacity of 5,000 wafers/month and packaging capacity of 8 million units/month."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": false,
+   "provenance": {
+    "difficulty_author": "medium",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-16",
+    "source_file": "AU4064_9plR7k.pdf",
+    "source_pages_total": 3,
+    "subject": "CREATION OF JOBS UNDER SEMI-CONDUCTOR MISSION IN ODISHA",
+    "turn": 1,
+    "conversation_id": "GD-MTY-FU-16",
+    "score_this_turn": false
+   }
+  },
+  {
+   "id": "GD-MTY-FU-16-F2",
+   "user_input": "Of all the approved projects in the country, how many have started commercial production, and which ones?",
+   "reference": "Of the 12 projects approved under the Semicon India Programme, commercial production has commenced from three plants: Micron Semiconductor Technology India Pvt. Ltd, Kaynes Semicon Pvt. Ltd and CG Semi Pvt. Ltd.",
+   "expected_behavior": "answer_full",
+   "stratum": "clubbed_parts_completeness",
+   "category": "Semiconductors & Electronics Manufacturing",
+   "difficulty": "medium",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "12 projects have been approved nationally",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "commercial production has started in three of them",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "the three are Micron Semiconductor Technology India, Kaynes Semicon and CG Semi",
+     "weight": "core",
+     "parts": [
+      "b"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU474_HYPnn4.pdf",
+     "house": "ls",
+     "qno": 474,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-07-22",
+     "pages": [
+      2
+     ],
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4084_taFLgr.pdf",
+     "house": "ls",
+     "qno": 4084,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [],
+     "necessity": "alternative"
+    }
+   ],
+   "reference_contexts": [
+    "Out of these 12 projects, commercial production has already commenced from thre e plants - Micron Semiconductor Technology India Pvt. Ltd, Kaynes Semicon Pvt. Ltd and CG Semi Pvt. Ltd. Union Cabinet has also approved Semicon 2.0 on 15.07.2026 with an outlay of ₹1.275 lakh crore."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "medium",
+    "follow_up_of": "GD-MTY-FU-16-F1",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "a,b",
+    "query_style": "Follow-up",
+    "question_id": "FU-16",
+    "source_file": "AU474_HYPnn4.pdf",
+    "source_pages_total": 2,
+    "subject": "SEMICONDUCTOR SUPPLY CHAIN",
+    "turn": 2,
+    "conversation_id": "GD-MTY-FU-16",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-18-F1",
+   "user_input": "How much funding has been allocated to DigiLocker since inception?",
+   "reference": "Rs 168.58 crore has been allocated to DigiLocker since inception (2015-2026 till date), of which Rs 105.14 crore has been spent.",
+   "expected_behavior": "answer_full",
+   "stratum": "single_doc_lookup",
+   "category": "Digital India & e-Governance",
+   "difficulty": "medium",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "Rs 168.58 crore has been allocated to DigiLocker since inception",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "expenditure of Rs 105.14 crore has been incurred",
+     "weight": "supporting",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU1781_nvUxaL.pdf",
+     "house": "ls",
+     "qno": 1781,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-07-29",
+     "pages": [
+      2
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "Year-wise details of DigiLocker Year Registered Users (in cr.) Transactions Documents Accessed (in cr.) 2016–2017 0.37 1.23 2017–2018 0.67 0.38 2018–2019 0.9 1.05 2019–2020 1.67 2.17 2020–2021 2.34 4.2 2021–2022 4.19 7.7 2022–2023 5.48 10.2 2023–2024 10.55 17.04 2024–2025 24.18 33.22 2025–2026 17.9 26.31 2026–2027 (upto 15th July 2026) 3.63 7.84 Out of the allocated funds amounting Rs. 168.58 crore since inception (2015 –2026 till date), expenditure of Rs. 105.14 crore has been incurred. ● UMANG (Unified Mobile Application for New-age Governance) provides citizens with a single mobile platform to access government services."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": false,
+   "provenance": {
+    "difficulty_author": "medium",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-18",
+    "source_file": "AU1781_nvUxaL.pdf",
+    "source_pages_total": 5,
+    "subject": "STATUS OF MAJOR E-GOVERNANCE PLATFORMS",
+    "turn": 1,
+    "conversation_id": "GD-MTY-FU-18",
+    "score_this_turn": false
+   }
+  },
+  {
+   "id": "GD-MTY-FU-18-F2",
+   "user_input": "What percentage of it has actually been spent?",
+   "reference": "About 62%: expenditure of Rs 105.14 crore out of Rs 168.58 crore allocated.",
+   "expected_behavior": "answer_full",
+   "stratum": "single_doc_lookup",
+   "category": "Digital India & e-Governance",
+   "difficulty": "hard",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "Rs 105.14 crore has been spent out of Rs 168.58 crore",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "about 62% of the allocation has been spent",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU1781_nvUxaL.pdf",
+     "house": "ls",
+     "qno": 1781,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-07-29",
+     "pages": [
+      2
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "Year-wise details of DigiLocker Year Registered Users (in cr.) Transactions Documents Accessed (in cr.) 2016–2017 0.37 1.23 2017–2018 0.67 0.38 2018–2019 0.9 1.05 2019–2020 1.67 2.17 2020–2021 2.34 4.2 2021–2022 4.19 7.7 2022–2023 5.48 10.2 2023–2024 10.55 17.04 2024–2025 24.18 33.22 2025–2026 17.9 26.31 2026–2027 (upto 15th July 2026) 3.63 7.84 Out of the allocated funds amounting Rs. 168.58 crore since inception (2015 –2026 till date), expenditure of Rs. 105.14 crore has been incurred. ● UMANG (Unified Mobile Application for New-age Governance) provides citizens with a single mobile platform to access government services."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "hard",
+    "follow_up_of": "GD-MTY-FU-18-F1",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-18",
+    "source_file": "AU1781_nvUxaL.pdf",
+    "source_pages_total": 5,
+    "subject": "STATUS OF MAJOR E-GOVERNANCE PLATFORMS",
+    "turn": 2,
+    "conversation_id": "GD-MTY-FU-18",
+    "score_this_turn": true
+   }
+  },
+  {
+   "id": "GD-MTY-FU-19-F1",
+   "user_input": "How many Aadhaar numbers have been generated in Maharashtra?",
+   "reference": "Over 13 crore Aadhaar numbers have been generated in Maharashtra.",
+   "expected_behavior": "answer_full",
+   "stratum": "geo_disaggregation",
+   "category": "Data Protection, Privacy & Aadhaar",
+   "difficulty": "medium",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "over 13 crore Aadhaar numbers have been generated in Maharashtra",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4138_ce1luB.pdf",
+     "house": "ls",
+     "qno": 4138,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      2
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "● Aadhaar created a trusted biometric identity platform for secure and instant digital authentication. Over 1.44+ billion Aadhaar numbers have been generated. In Maharashtra, over 13 crore Aadhaar have been generated. ● Unified Payments Interface (UPI): UPI has empowered millions of individuals and small businesses in rural and remote areas to make fast, secure and low-cost digital payments, significantly advancing financial inclusion."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": false,
+   "provenance": {
+    "difficulty_author": "medium",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "all",
+    "query_style": "Follow-up",
+    "question_id": "FU-19",
+    "source_file": "AU4138_ce1luB.pdf",
+    "source_pages_total": 4,
+    "subject": "E-GOVERNANCE SERVICES IN MUMBAI",
+    "turn": 1,
+    "conversation_id": "GD-MTY-FU-19",
+    "score_this_turn": false
+   }
+  },
+  {
+   "id": "GD-MTY-FU-19-F2",
+   "user_input": "And in Tamil Nadu? Which state has more, and by how much?",
+   "reference": "Over 8.18 crore Aadhaar numbers have been generated in Tamil Nadu. Maharashtra (over 13 crore) has more, by about 4.8 crore.",
+   "expected_behavior": "answer_full",
+   "stratum": "geo_disaggregation",
+   "category": "Data Protection, Privacy & Aadhaar",
+   "difficulty": "hard",
+   "question_origin": "authored_followup",
+   "house": "ls",
+   "must_include_facts": [
+    {
+     "fact": "over 8.18 crore Aadhaar numbers have been generated in Tamil Nadu",
+     "weight": "core",
+     "parts": [
+      "a"
+     ]
+    },
+    {
+     "fact": "Maharashtra has more, by about 4.8 crore",
+     "weight": "core",
+     "parts": [
+      "b"
+     ]
+    }
+   ],
+   "unsupported_aspects": [],
+   "expected_sources": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU2947_ZsUyNx.pdf",
+     "house": "ls",
+     "qno": 2947,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-05",
+     "pages": [
+      2
+     ],
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU4138_ce1luB.pdf",
+     "house": "ls",
+     "qno": 4138,
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "answer_date": "2026-08-12",
+     "pages": [
+      2
+     ],
+     "necessity": "required"
+    }
+   ],
+   "reference_contexts": [
+    "● Aadhaar: Aadhaar created a trusted biometric identity platform for secure and instant digital authentication. Over 1.44+ billion Aadhaar numbers have been generated. In Tamil Nadu, over 8.18 crore Aadhaar have been generated. ● Direct Benefit Transfers (DBT): Through Aadhaar -linked DBT, cash benefits from various welfare schemes (318 Schemes of 56 Ministries) are directly transferred into beneficiaries' bank accounts.",
+    "● Aadhaar created a trusted biometric identity platform for secure and instant digital authentication. Over 1.44+ billion Aadhaar numbers have been generated. In Maharashtra, over 13 crore Aadhaar have been generated. ● Unified Payments Interface (UPI): UPI has empowered millions of individuals and small businesses in rural and remote areas to make fast, secure and low-cost digital payments, significantly advancing financial inclusion."
+   ],
+   "response": "",
+   "retrieved_contexts": [],
+   "cited_sources": [],
+   "cited_sources_raw": [],
+   "ragas_eligible": true,
+   "default_mix": true,
+   "provenance": {
+    "difficulty_author": "hard",
+    "follow_up_of": "GD-MTY-FU-19-F1",
+    "kb_status": "ingested",
+    "ministry": "Ministry of Electronics and Information Technology",
+    "part": "1-ingested",
+    "parts_covered": "a,b",
+    "query_style": "Follow-up",
+    "question_id": "FU-19",
+    "source_file": "AU2947_ZsUyNx.pdf",
+    "source_pages_total": 4,
+    "subject": "SPECIAL INITIATIVE TO BRIDGE THE DIGITAL DIVIDE IN BACKWARD AND RURAL DISTRICTS",
+    "turn": 2,
+    "conversation_id": "GD-MTY-FU-19",
+    "score_this_turn": true
    }
   },
   {

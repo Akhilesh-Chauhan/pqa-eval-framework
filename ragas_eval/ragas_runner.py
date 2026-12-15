@@ -149,7 +149,7 @@ def resolve(names) -> list:
 # ---------------------------------------------------------------------------
 # NA classification (A's ISSUE-P4: every failure carries its family and reason)
 # ---------------------------------------------------------------------------
-TERMINAL_NA_PREFIXES = ("skipped:",)
+TERMINAL_NA_PREFIXES = ("skipped:", "not_applicable")   # --clear-na never re-asks these
 
 
 def is_retryable_na(na_reason) -> bool:

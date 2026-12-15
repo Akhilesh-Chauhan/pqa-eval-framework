@@ -96,6 +96,16 @@ answer. **Use `--force` to re-ask every question**, and `--out` to keep the old 
 the file `cli.py` scores. Scores are cached per dataset content, so a new capture is always
 scored fresh.
 
+### 3. Search mode
+
+Search returns documents and writes no answer, so it is scored by counting, with no judge model
+(details in [docs/MEITY_JUDGES.md](docs/MEITY_JUDGES.md)). The queries are in `golden/meity-search-v1/`:
+
+```bash
+.venv/bin/python capture_search.py --cases golden/meity-search-v1/search_trial_40.json --out data/artifacts/search_trial_captured_<date>.json
+.venv/bin/python tools/score_search.py data/artifacts/search_trial_captured_<date>.json
+```
+
 ### Using a new dataset
 
 1. Give each row the fields listed under [Golden dataset schema](#golden-dataset-schema).

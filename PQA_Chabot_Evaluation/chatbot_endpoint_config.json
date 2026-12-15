@@ -18,7 +18,7 @@
     "note": "Confirmed live: no draft_context/sub_question/part_label here - that was the previous project's different, per-sub-question 'Draft with AI' contract. This is MeitY's general-purpose chat contract. `type` is always the literal string \"generate\" (confirmed from a real request, not a guess)."
   },
   "auth": {
-    "status": "CONFIRMED as session-cookie based, same mechanism and same email-OTP login flow as the previous project's portal (same myscheme.in platform family, different ministry slug: /meityy vs /comind).",
+    "status": "CONFIRMED as session-cookie based, the same mechanism as the previous project's portal (same myscheme.in platform family, different ministry slug: /meityy vs /comind). Sign-in: email codes until 1 Dec 2026, Parichay since 2 Dec 2026.",
     "mechanism": "cookie",
     "session_file_env": "PQA_CHATBOT_SESSION_FILE",
     "session_file_usage": "Path to a Playwright storageState JSON. capture/session.py extracts every cookie whose domain matches PQA_CHATBOT_BASE_URL's host and sends them as a single 'Cookie:' header. No cookie value is ever logged, printed, or written anywhere by this script.",

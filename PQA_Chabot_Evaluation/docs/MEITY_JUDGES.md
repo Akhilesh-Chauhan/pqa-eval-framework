@@ -213,14 +213,14 @@ run as partial-RAGAS: the answer-side metrics and the judges, no Faithfulness or
   and `tools/score_search.py` (first result, first 3, first 10, reciprocal rank, documents found in the first 10,
   withheld document never returned; out-of-scope queries and follow-ups are reported, never passed or failed).
   A result matches an expected document on house, question number and session date, not on its file name:
-  AU1847 exists in many sessions. The 86 golden queries are in `PQA Builder/qa/golden/assistant/meity-search-v1`;
+  AU1847 exists in many sessions. The 86 golden queries are in `golden/meity-search-v1/search_golden.json`;
   `search_trial_40.json` there is a first run of 40 (28 ingested, 10 not ingested, 2 out of scope, five two-turn
   chats among them). Scoring is counting only: no judge model, no AWS cost. Whether Search uses the earlier
   query of a chat at all is not known; the follow-up cases are there to show it.
 
   ```bash
   PQA_CHATBOT_MIN_INTERVAL=12 .venv/bin/python capture_search.py \
-      --cases "../../qa/golden/assistant/meity-search-v1/search_trial_40.json" --out data/artifacts/search_trial_captured.json
+      --cases golden/meity-search-v1/search_trial_40.json --out data/artifacts/search_trial_captured.json
   .venv/bin/python tools/score_search.py data/artifacts/search_trial_captured.json
   ```
 - **The developer's Word-download, upload and screen changes** (items 6 to 10 of the note). They are not chat

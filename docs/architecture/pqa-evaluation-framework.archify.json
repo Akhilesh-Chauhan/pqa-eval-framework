@@ -2,8 +2,8 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "PQA Evaluation Framework v0.2 — test suites, AI Assistant evaluation and the live platform (23 Nov 2026)",
-    "output": ".archify/architecture-pqa-eval-framework-20261215-132029/pqa-evaluation-framework.html",
+    "title": "PQA Evaluation Framework v0.3 — test suites, AI Assistant evaluation and the live platform (15 Dec 2026)",
+    "output": ".archify/architecture-pqa-eval-framework-20261215-141504/pqa-evaluation-framework.html",
     "quality_profile": "showcase"
   },
   "components": [
@@ -267,7 +267,7 @@
       "id": "assistant-golden",
       "type": "database",
       "label": "Assistant golden sets",
-      "sublabel": "115 questions · 86 searches",
+      "sublabel": "136 questions · 86 searches",
       "pos": [
         350,
         1080
@@ -375,6 +375,21 @@
         180,
         64
       ]
+    },
+    {
+      "id": "chatbot-session",
+      "type": "security",
+      "label": "Saved session",
+      "sublabel": "auth-capture · npm run login",
+      "tag": "Parichay sign-in by owner",
+      "pos": [
+        60,
+        1210
+      ],
+      "size": [
+        180,
+        64
+      ]
     }
   ],
   "boundaries": [
@@ -399,6 +414,8 @@
       "kind": "region",
       "label": "pqa-chatbot-eval — AI Assistant evaluation",
       "wraps": [
+        "assistant-golden",
+        "chatbot-session",
         "capture",
         "captured",
         "scorer",
@@ -571,6 +588,13 @@
       "to": "judge",
       "label": "judges",
       "variant": "dashed"
+    },
+    {
+      "id": "chatbot-session-cookies",
+      "from": "chatbot-session",
+      "to": "capture",
+      "label": "cookies",
+      "variant": "security"
     }
   ],
   "cards": [
@@ -582,7 +606,7 @@
         "Ingestion: qa:ingest:provision → qa:ingest → qa:ingest:retire (disposable tenant)",
         "Design: qa:design:login -- executive|parliament|division → qa:design; qa:pipeline = typecheck + unit + design",
         "Document Intelligence: qa:di:record -- parliament|division → extract_outputs.py → score_di.py",
-        "AI Assistant: capture_new_chatbot.py / capture_search.py → cli.py → build_combined_report.py"
+        "AI Assistant: npm run login (Parichay) → capture_new_chatbot.py / capture_search.py → cli.py → build_combined_report.py"
       ]
     },
     {
@@ -591,25 +615,25 @@
       "items": [
         "Super Admin: 398 pass, 20 fail, 16 skip (final run, 22–26 Oct)",
         "Ingestion golden run: type accuracy 0.907, metadata 0.665 across 13 types",
-        "Generate reply, 115 questions: overall 0.75 with the reply ingested, 0.71 without; faithfulness 0.99 / 0.98",
-        "Search, 40 queries: 18 of 25 ingested queries passed; the withheld reply was never returned (0 of 8)"
+        "Generate reply, 136 questions (2 Dec): overall 0.84 with the reply ingested, 0.84 without; faithfulness 0.98 / 0.96",
+        "Search, 40 queries (2 Dec): 23 of 25 ingested queries passed; the withheld reply was never returned (0 of 8)"
       ]
     },
     {
       "dot": "violet",
-      "title": "Changed since v0.1 (29 Oct)",
+      "title": "Changed since v0.2 (23 Nov)",
       "items": [
-        "The vendored Ragas scorer and MLflow plan are replaced by pqa-chatbot-eval: RAGAS + MeitY judges on Claude Sonnet 5",
-        "AI Assistant Search mode is evaluated next to Generate reply, in one combined report",
-        "New: design conformance suite (DS-* cases) and the Document Intelligence recorder",
-        "score_di.py can export DI drafts as pqa-chatbot-eval rows, so the same judges score drafting"
+        "The AI Assistant evaluation moved into this repo as pqa-chatbot-eval/, with its history",
+        "The portal signs in through Parichay since 2 Dec, instead of email codes",
+        "136 Generate reply questions: the 87-question main set, with another tester’s 21 follow-ups, and 49 developer-change checks",
+        "The Search queries are kept in the repo; Search is scored by counting, with no judge model"
       ]
     },
     {
       "dot": "amber",
       "title": "Shared inputs",
       "items": [
-        "Golden sets and test catalogues live in PQA Builder/qa/, outside this repo",
+        "Golden sets and test catalogues live in PQA Builder/qa/, outside this repo; the AI Assistant’s question and Search sets are in pqa-chatbot-eval/",
         "Design AI-quality cases read the assistant golden sets (PQA_DESIGN_GOLDEN_ROOT)",
         "The DI recorder reuses the design-suite sessions; sign-in responses are never recorded",
         "Rajya Sabha session 271 is held out of the knowledge base to test answers without the document"

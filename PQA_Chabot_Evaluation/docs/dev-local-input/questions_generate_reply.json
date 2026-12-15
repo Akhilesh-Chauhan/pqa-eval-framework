@@ -1,0 +1,824 @@
+{
+ "name": "MeitY AI Assistant - Generate reply questions",
+ "mode": "generate",
+ "n": 136,
+ "note": "Ask each question in Generate reply mode in a new chat. A question with follow_up_of is asked in the same chat, straight after that question.",
+ "questions": [
+  {
+   "id": "GD-MTY-LS17-2-U2536-V",
+   "set": "main",
+   "question": "SOCIAL MEDIA MONITORING HUB\n\n2536. SHRI G.M. SIDDESHWAR:\n\nWill the Minister of Electronics & Information Technology be pleased to state:-\n\n(a) whether the Government proposes to setup social media monitoring hub for mass surveillance of citizens of the country;\n(b) if so, the details thereof and the reasons therefor; and\n(c) the steps taken/being taken by the Government to protect the privacy of the citizens?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-252-U1340-V",
+   "set": "main",
+   "question": "‘MADE IN INDIA’ APPLICATIONS\n\n1340 SHRI SUJEET KUMAR:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:- The steps being taken by Government to boost the ‘Made in India’ Apps so that they can replace the banned applications and also make their presence felt on the global arena?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS17-3-S49-V",
+   "set": "main",
+   "question": "MISUSE OF AADHAAR DATA\n\n*49. SHRI ARVIND DHARMAPURI:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the Government has taken note of the rampant Aadhaar Fraud in the Kalyana Lakshmi Shaadi Mubarak Welfare Scheme introduced by the Telangana Government;\n(b) if so, the details thereof;\n(c) whether the Government has initiated any investigation in this regard and if so, the details and the outcome thereof; and\n(d) the steps taken/being taken by the Government to stop such misuse of Aadhaar data?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS17-3-U2885-V",
+   "set": "main",
+   "question": "TRAINING FOR E-PAYMENT\n\n2885. SHRI HIBI EDEN :\n\nWill the Minister of Electronics and Information Technology be pleased to state:\n\n(a) whether the Government has formulated any scheme for imparting training for digitalisation of transaction/e-payment in the country;\n(b) if so, the details thereof and the number of States which were included in such schemes that have been launched separately in urban and rural areas;\n(c) the expenditure likely to be incurred in the said scheme; and\n(d) the number of senior citizen and traders trained under the schemes so far ?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-257-U735-N",
+   "set": "main",
+   "question": "What is being done to develop electronics and IT clusters in Odisha, what is the current status of these sectors in the State, and how will this help Odisha?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-249-U2086-N",
+   "set": "main",
+   "question": "Have digital payments in India shot up over the last three years? Give year-wise and State-wise figures, and the year-wise details of key services such as insurance, PAN card applications and ticket booking availed at Common Services Centres.",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS17-8-S6-N",
+   "set": "main",
+   "question": "What is the current IT load and capacity of data centres in India and how is it expected to grow, what data centres exist including green and Government-owned ones, is the Government developing green data centres, how big is the market, and has it studied data centres' power usage effectiveness and electricity consumption?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-269-U2294-N",
+   "set": "main",
+   "question": "What is the Government doing to promote open-source AI research, to develop large indigenous foundation models so India is less dependent on Western AI, and to help AI startups with their challenges? Has MeitY partnered with private firms or international organisations on AI R&D?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-268-U2293-N",
+   "set": "main",
+   "question": "What has the Government done under the National Cyber Security Strategy to counter rising cyber threats, how many cyber security incidents and data breaches were reported in Tamil Nadu in the last three years, has it set up cyber forensic labs, CERT-In sub-centres or awareness programmes there, and how is it protecting critical infrastructure and citizens in the State?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS17-8-U5725-N",
+   "set": "main",
+   "question": "Is the Government aware of children dying by suicide due to internet game addiction in the last five years, State-wise, and what has it done? Is online gaming addiction causing heavy financial losses to young people and families, and has the Government received complaints from States?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-2-S226-P",
+   "set": "main",
+   "question": "Which offences under the IT Act, 2000 are non-bailable, and what punishment does each carry?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-263-U859-P",
+   "set": "main",
+   "question": "How many people have enrolled in and completed AI, machine learning and big data courses under FutureSkills PRIME?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS17-1-U5221-P",
+   "set": "main",
+   "question": "How many mobile phones, power banks, headsets and USB cables did India import from 2016-17 to May 2019?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-251-U522-P",
+   "set": "main",
+   "question": "How many BHIM app users were there each month from May 2017 to December 2019?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS17-2-U1573-P",
+   "set": "main",
+   "question": "How many villages in Tamil Nadu are covered by the Digital Village pilot project, and how much money has been earmarked, sanctioned, allocated and used for them?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS17-1-U5245-P",
+   "set": "main",
+   "question": "Are half of the LED products sold in India unsafe? Has the Government done any study on this and what did it find?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-S145-V",
+   "set": "main",
+   "question": "PRODUCTION OF MEMORY CHIPS\n\n*145.  SHRI CHAMALA KIRAN KUMAR REDDY:\nSHRI EATALA RAJENDER:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the Government expects more companies to start production of memory chips in the country and if so, the details thereof;\n(b) whether there is a global phenomenon of supply-demand imbalance which is now getting addressed by setting many more data centres;\n(c) if so, whether new companies are likely to invest in the country to manufacture memory chips while existing investors are likely to scale up production to address the demand-supply gap in the segment and if so, the details thereof;\n(d) whether strong demand for memory (data storage) cards and advanced chips has tightened global supplies and supported higher prices in past quarters and manufacturers have been sprucing up investments and production capacities to meet market requirements worldwide and the higher memory chip prices have, in turn, led to a rise in production costs for a range of electronic products including smartphones and laptops; and\n(e) if so, the details thereof?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-U1645-V",
+   "set": "main",
+   "question": "LEGISLATION FOR ARTIFICIAL INTELLIGENCE\n\n1645.  COM. SELVARAJ V:\nSHRI SUBBARAYAN K:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the Government is considering a proposal to bring about a comprehensive legislation specifically for Artificial Intelligence (AI); and\n(b) if so, the details thereof?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-U2895-V",
+   "set": "main",
+   "question": "ADVANCED DIGITAL SKILLING IN COASTAL KARNATAKA\n\n2895. SHRI CAPTAIN BRIJESH CHOWTA:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the Government has reviewed advanced digital skilling Common Service Centre (CSC) coverage and service reliability in coastal Karnataka and the programme coverage and participation from Karnataka including coastal Karnataka;\n(b) the details of applications, beneficiaries, institutions, funds, compute or platform use and outcomes thereof;\n(c)  the details of access, language, infrastructure, interoperability, skill or grievance gaps; and\n(d)  the expansion and implementation roadmap with measurable regional targets?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-U2990-N",
+   "set": "main",
+   "question": "What schemes ensure that AI infrastructure and data centres expand sustainably given their electricity and water demand? What incentives exist for renewable energy, advanced cooling and water recycling, and what standards monitor their environmental performance?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-U657-N",
+   "set": "main",
+   "question": "Mobile apps linked to battery management systems are being misused to remotely disable e-rickshaws and extort money from drivers. What is the government doing about it, and will it mandate cyber security standards for EV apps and BMS?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-U1723-N",
+   "set": "main",
+   "question": "Has the government assessed the potential for semiconductor fabrication and OSAT facilities in Andhra Pradesh, especially around Visakhapatnam, and what is being done to attract semiconductor investment to the state?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-U547-N",
+   "set": "main",
+   "question": "Is it true that 135 startups from Vijayawada are supported under the Next Generation Incubation Scheme? What help are they getting, and will this be extended to other Tier-II cities in Andhra Pradesh?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-S342-P",
+   "set": "main",
+   "question": "How many people from Sikkim have enrolled, completed training and received certification under FutureSkills PRIME?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-U1781-P",
+   "set": "main",
+   "question": "How many registered users, services and transactions do UMANG and DigiLocker have, year-wise since launch?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-U2961-P",
+   "set": "main",
+   "question": "How many rural beneficiaries have been covered under the Cyber Aware Digital Naagrik campaign and ISEA Phase III, and what results were achieved?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-MULTI-01-N",
+   "set": "main",
+   "question": "How many semiconductor manufacturing projects had been approved under the Semicon India Programme by February 2025 and how many by July 2026, and what investment do they involve?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-MULTI-02-N",
+   "set": "main",
+   "question": "How has the Design Linked Incentive (DLI) Scheme progressed between July 2025 and August 2026 in terms of companies supported, chip tape-outs and venture capital raised?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-MULTI-03-N",
+   "set": "main",
+   "question": "How did the number of functional Common Service Centres (CSCs) in the country, including those at Gram Panchayat level, change between December 2019 and January 2025, and how many CSCs have been closed?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-MULTI-04-N",
+   "set": "main",
+   "question": "Trace the progress of the Digital Personal Data Protection Rules, 2025 from the draft stage to notification: what consultation was held, how much feedback was received, when were the Rules notified and how are they to be implemented?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-MULTI-05-N",
+   "set": "main",
+   "question": "What was the target of the PMGDISHA digital literacy scheme, and what was achieved against it in terms of candidates enrolled, trained and certified, including in Aspirational Districts?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-MULTI-06-N",
+   "set": "main",
+   "question": "How many blocking directions has MeitY issued against online betting, gambling and gaming websites and apps, how did the number change between February 2025 and June 2025, and what taxes apply to online gaming?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-MULTI-07-N",
+   "set": "main",
+   "question": "How has the IndiaAI compute capacity scaled up between March 2026 and July 2026: how many service providers are empanelled, how many GPUs are available and at what rate, and how many users have been approved?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-MULTI-08-N",
+   "set": "main",
+   "question": "What documents can citizens get through DigiLocker, and how widely is it used: how many issuers, users and e-documents does it have?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-249-U642-F1",
+   "set": "main",
+   "question": "How many Government websites hosted on NICNET were defaced in 2017, 2018 and 2019?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-249-U642-F2",
+   "set": "main",
+   "question": "What security measures are in place to protect them from such hacking?",
+   "follow_up_of": "GD-MTY-RS-249-U642-F1"
+  },
+  {
+   "id": "GD-MTY-LS17-2-S132-F1",
+   "set": "main",
+   "question": "What new incentive schemes for electronics manufacturers did MeitY draft under the National Policy on Electronics 2019?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS17-2-S132-F2",
+   "set": "main",
+   "question": "And what was the status of the earlier ones: M-SIPS, EMC and the Electronics Development Fund?",
+   "follow_up_of": "GD-MTY-LS17-2-S132-F1"
+  },
+  {
+   "id": "GD-MTY-RS-250-U2750-F1",
+   "set": "main",
+   "question": "Has MeitY formed a committee on a Non-Personal Data Governance Framework, and is it consulting stakeholders?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-250-U2750-F2",
+   "set": "main",
+   "question": "Does the Ministry plan to sell that kind of data belonging to Government Departments?",
+   "follow_up_of": "GD-MTY-RS-250-U2750-F1"
+  },
+  {
+   "id": "GD-MTY-LS18-8-U2878-F1",
+   "set": "main",
+   "question": "When did MeitY issue the Model Technical Specifications for procurement of desktops, laptops and tablets, and when were they last comprehensively revised?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-U2878-F2",
+   "set": "main",
+   "question": "Are those specifications tied to particular brands or products, and how are they reviewed?",
+   "follow_up_of": "GD-MTY-LS18-8-U2878-F1"
+  },
+  {
+   "id": "GD-MTY-LS18-8-U1776-F1",
+   "set": "main",
+   "question": "Which law and rules now regulate online gaming in India, and when did they come into force?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-LS18-8-U1776-F2",
+   "set": "main",
+   "question": "Has an authority been set up under it, and do e-sport games have to be registered with it?",
+   "follow_up_of": "GD-MTY-LS18-8-U1776-F1"
+  },
+  {
+   "id": "GD-MTY-FU-02-F1",
+   "set": "main",
+   "question": "How many users are registered on the UMANG app?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-FU-02-F2",
+   "set": "main",
+   "question": "How many services does it offer?",
+   "follow_up_of": "GD-MTY-FU-02-F1"
+  },
+  {
+   "id": "GD-MTY-FU-03-F1",
+   "set": "main",
+   "question": "How many Common Services Centres are functional in India?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-FU-03-F2",
+   "set": "main",
+   "question": "How many of them are in Bihar?",
+   "follow_up_of": "GD-MTY-FU-03-F1"
+  },
+  {
+   "id": "GD-MTY-FU-06-F1",
+   "set": "main",
+   "question": "What is the total outlay of the IndiaAI Mission?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-FU-06-F2",
+   "set": "main",
+   "question": "How many compute service providers have been empanelled under it?",
+   "follow_up_of": "GD-MTY-FU-06-F1"
+  },
+  {
+   "id": "GD-MTY-FU-08-F1",
+   "set": "main",
+   "question": "How many people were trained under PMGDISHA?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-FU-08-F2",
+   "set": "main",
+   "question": "Is the scheme still running?",
+   "follow_up_of": "GD-MTY-FU-08-F1"
+  },
+  {
+   "id": "GD-MTY-FU-09-F1",
+   "set": "main",
+   "question": "How many mobile apps has the Government blocked?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-FU-11-F1",
+   "set": "main",
+   "question": "How many new users registered on DigiLocker in 2024-25?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-FU-11-F2",
+   "set": "main",
+   "question": "How does that compare with 2023-24, and did registrations slow down in 2025-26?",
+   "follow_up_of": "GD-MTY-FU-11-F1"
+  },
+  {
+   "id": "GD-MTY-FU-12-F1",
+   "set": "main",
+   "question": "How many Common Services Centres are functional in Karnataka?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-FU-12-F2",
+   "set": "main",
+   "question": "What share of all functional CSCs in the country is that, and how many CSCs are at Gram Panchayat level nationally?",
+   "follow_up_of": "GD-MTY-FU-12-F1"
+  },
+  {
+   "id": "GD-MTY-FU-15-F1",
+   "set": "main",
+   "question": "How many projects have received subsidised compute support under IndiaAI, and how many GPU hours were sanctioned?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-FU-15-F2",
+   "set": "main",
+   "question": "What is the average subsidised rate for these GPUs, and how does it compare with the global average?",
+   "follow_up_of": "GD-MTY-FU-15-F1"
+  },
+  {
+   "id": "GD-MTY-FU-16-F1",
+   "set": "main",
+   "question": "Which semiconductor projects have been approved in Odisha?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-FU-16-F2",
+   "set": "main",
+   "question": "Of all the approved projects in the country, how many have started commercial production, and which ones?",
+   "follow_up_of": "GD-MTY-FU-16-F1"
+  },
+  {
+   "id": "GD-MTY-FU-18-F1",
+   "set": "main",
+   "question": "How much funding has been allocated to DigiLocker since inception?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-FU-18-F2",
+   "set": "main",
+   "question": "What percentage of it has actually been spent?",
+   "follow_up_of": "GD-MTY-FU-18-F1"
+  },
+  {
+   "id": "GD-MTY-FU-19-F1",
+   "set": "main",
+   "question": "How many Aadhaar numbers have been generated in Maharashtra?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-FU-19-F2",
+   "set": "main",
+   "question": "And in Tamil Nadu? Which state has more, and by how much?",
+   "follow_up_of": "GD-MTY-FU-19-F1"
+  },
+  {
+   "id": "GD-MTY-RS-271-S212-V",
+   "set": "main",
+   "question": "EXPANSION OF DIGITAL PUBLIC SERVICE DELIVERY\n                    THROUGH UMANG AND DIGILOCKER\n\n*212 # SHRI NAVEEN JAIN:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to\nstate:\n\n(a) the number of Central and State Government services currently available through UMANG\nand DigiLocker platforms;\n(b) the total number of users on these platforms and transactions carried out during the last\nthree years; and\n(c) the measures taken by the Government to improve digital access and service delivery in\nrural and remote areas?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U1504-V",
+   "set": "main",
+   "question": "EXPANSION OF GLOBAL CAPABILITY CENTRES\n\n1504. DR. SANTRUPT MISRA:\n\nWill the Minister of Electronics and Information Technology be pleased to state:\n\n(a) the number of Global Capability Centres (GCCs) operating in the country and the workforce\nthey have hired;\n(b) the incentives offered to them and the measures taken to promote the hiring of entry level talent\nwith the requisite upskilling; and\n(c) the Government's vision for the expansion of GCC hubs, including to States beyond the\nestablished metros?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U2305-V",
+   "set": "main",
+   "question": "REDUCTION OF DEPENDENCE ON IMPORTED CHIP\n                    EQUIPMENT AND SUPPLY CHAIN GAPS\n\n2305.    SHRI R. GIRIRAJAN:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to\nstate:\n\n(a) whether the Union Cabinet has approved a budget outlay of around ₹1.3 lakh crore for\nsemiconductor sector and yet faces execution challenges as over 90 per cent chip equipment\nis still imported; and\n(b) if so, the details thereof and Government's push to reduce heavy dependence on imported\nequipment and supply chain gaps?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U2308-V",
+   "set": "main",
+   "question": "CYBER ATTACK PREPAREDNESS\n\n2308.   DR. ASHOK KUMAR MITTAL:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to\nstate:\n\n(a) the initiatives undertaken by the Indian Computer Emergency Response Team (CERT-In)\nto counter rising sophisticated ransomware attacks;\n(b) the total number of critical information infrastructure breaches successfully mitigated\nacross the banking and healthcare sectors recently;\n(c) whether Government has strictly enforced the mandatory six-hour cyber incident reporting\nguidelines for all corporate entities;\n(d) the details of the nationwide simulated cyber-drill exercises conducted to evaluate the\ndigital readiness of State power grids; and\n(e) the measures implemented to deploy indigenous firewall technologies?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U1493-V",
+   "set": "main",
+   "question": "ASSISTANCE TO JHARKHAND AND GUJARAT IN ADOPTING AI\n\n1493. SHRI NATHWANI PARIMAL:\n\nWill the Minister of Electronics and Information Technology be pleased to state:\n\n(a) whether Government is assisting Jharkhand and Gujarat in adopting Artificial\nIntelligence (AI) for governance;\n(b) the projects approved in sectors such as agriculture, healthcare, education, mining,\nforests and disaster management;\n(c) the funds released during the last five years; and\n(d) whether any AI Centres of Excellence, Data Centres, etc. have been established or\nproposed, for both the States, if so, the details thereof?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U714-N",
+   "set": "main",
+   "question": "Has the government examined the legal implications of WhatsApp's proposed username feature? Can it seek safeguards before rollout under the IT framework, what is the likely impact of pseudonymous usernames on cybercrime investigations, and were stakeholders consulted?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U718-N",
+   "set": "main",
+   "question": "Is the government aware that Singapore-registered companies with majority Chinese ownership are launching digital entertainment apps in India through Indian subsidiaries? How will such companies be regulated where sensitive data may be collected?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U2294-N",
+   "set": "main",
+   "question": "District-wise, how many accelerators from Andhra Pradesh submitted EoIs under SAMRIDH in the last five years and how many were selected? Does the government track their performance, and which startups did they support with what funds?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U2306-N",
+   "set": "main",
+   "question": "Has the government taken note of research that over-reliance on generative AI may hurt children's critical thinking? Is there any regulatory or advisory framework on AI's cognitive impact on children, and will India-specific research and age-appropriate design standards be supported?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U2313-N",
+   "set": "main",
+   "question": "What has been done to facilitate investment under the Semicon India Programme? Has ISM launched an online Investor Support portal and what are its features and grievance mechanism, and how many fab, packaging and design projects are approved and how far along are they?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U706-N",
+   "set": "main",
+   "question": "Has the government prescribed water-use norms for AI data centres? Have proposals come in for AI data centres in water-vulnerable districts, and are environmental and water security assessments mandatory before approval?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U1498-N",
+   "set": "main",
+   "question": "Has a comprehensive security audit of critical government digital infrastructure been done against AI-enabled threats and ransomware? Were vulnerabilities found in public platforms and cloud services, what is being done on resilience and incident response, and is a national framework being prepared?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U723-P",
+   "set": "main",
+   "question": "How many persons were targeted and digitally trained under PMGDISHA in Tamil Nadu, district-wise?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U1499-P",
+   "set": "main",
+   "question": "What is the government's plan for AI training of the present workforce, including government employees across the country?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-S73-P",
+   "set": "main",
+   "question": "What measures has the government taken to instruct Google Play Store, Apple App Store and app developers to prevent exposure of children to explicit advertisements?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U2310-P",
+   "set": "main",
+   "question": "At what annual rate are internet users and digital payments increasing in India?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U2312-P",
+   "set": "main",
+   "question": "Have any proposals been received from industry for setting up semiconductor-related units in Tamil Nadu?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U1494-P",
+   "set": "main",
+   "question": "How many AI startups, research projects, professionals and jobs have been supported under the IndiaAI Mission against the targets fixed?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U713-F1",
+   "set": "main",
+   "question": "What AI compute facility is NIC setting up at the National Data Centre, and what AI bots has it developed for Parliament and for legal affairs?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U713-F2",
+   "set": "main",
+   "question": "How many indigenous AI model proposals have been identified for support alongside this, and what does the AIKosh platform offer?",
+   "follow_up_of": "GD-MTY-RS-271-U713-F1"
+  },
+  {
+   "id": "GD-MTY-RS-271-U715-F1",
+   "set": "main",
+   "question": "Were any proposals received from Jammu and Kashmir under M-SIPS, EDF or the Electronics Manufacturing Clusters schemes?",
+   "follow_up_of": null
+  },
+  {
+   "id": "GD-MTY-RS-271-U715-F2",
+   "set": "main",
+   "question": "Overall, how much has that fund, EDF, invested so far, and how many EMC projects have been approved in the country?",
+   "follow_up_of": "GD-MTY-RS-271-U715-F1"
+  },
+  {
+   "id": "DF-CON-01",
+   "set": "developer_changes",
+   "question": "AI ROADMAPS FOR GOVERNANCE AND PUBLIC SERVICE DELIVERY\n\n1627. THIRU DAYANIDHI MARAN:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n(a) the details of the Artificial Intelligence (AI) roadmaps submitted by various Union Ministries including the number of proposals approved, rejected and under examination along with the criteria adopted for such evaluation;\n(b) whether the Union Government has consulted State Governments including Tamil Nadu while formulating AI roadmaps for governance and public service delivery and if so, the details thereof;\n(c) whether the Government proposes to provide financial and technical assistance to States for implementing AI-based governance solutions and if so, the details of the allocation earmarked for Tamil Nadu;\n(d) the details of steps taken by the Government to ensure that the deployment of AI in Government systems adheres to transparency, accountability, data privacy, algorithmic fairness and independent audit standards particularly where AI is proposed for citizen-facing services; and\n(e) whether the Government has prepared a framework to prevent regional disparities in AI adoption, ensuring that technologically advanced States such as Tamil Nadu receive equitable support for AI infrastructure, research and skilled manpower?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CON-02",
+   "set": "developer_changes",
+   "question": "DEVELOPMENTS UNDER INDIAAI MISSION\n\n1688. MS. PRANITI SUSHILKUMAR SHINDE:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) the key developments and progress achieved under the IndiaAI Mission since its approval including initiatives relating to AI infrastructure, data platforms and startup support;\n(b) whether it is a fact that startups supported under the Mission have developed foundational AI models and if so, the details thereof and their current deployment status;\n(c) whether the Government has outlined an updated roadmap or “IndiaAI Mission 2.0” focusing on research and development, AI diffusion across sectors and promotion of indigenous AI capabilities; and\n(d) the steps being taken by the Government to ensure equitable access to AI resources including compute infrastructure and skilling programmes, particularly for MSMEs, startups and academic institutions?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CON-03",
+   "set": "developer_changes",
+   "question": "AI-ENABLED CYBER THREATS\n\n1729. SHRI G M HARISH BALAYOGI:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) the details of Artificial Intelligence (AI) enabled cyber threats including AI-driven malware, ransomware and autonomous cyber attack tools identified by the Government;\n(b) whether the Government has assessed risks posed by AI-driven malware, ransomware and autonomous attack tools to critical information infrastructure, financial systems and Government networks and if so, the details thereof;\n(c) the details of existing mechanisms for detection, prevention and response to AI-enabled cyber threats;\n(d) the details of capacity-building and cybersecurity preparedness measures undertaken for Government agencies and critical sectors to address such threats;\n(e) the details of research, development and deployment of AI-based cybersecurity solutions for detection and mitigation of emerging cyber threats; and\n(f) the details of steps taken or proposed to be taken by the Government to strengthen India's preparedness, cyber resilience and incident response capabilities against AI-enabled cyber attacks?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CON-04",
+   "set": "developer_changes",
+   "question": "PRODUCTION OF MEMORY CHIPS\n\n*145.  SHRI CHAMALA KIRAN KUMAR REDDY:\nSHRI EATALA RAJENDER:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the Government expects more companies to start production of memory chips in the country and if so, the details thereof;\n(b) whether there is a global phenomenon of supply-demand imbalance which is now getting addressed by setting many more data centres;\n(c) if so, whether new companies are likely to invest in the country to manufacture memory chips while existing investors are likely to scale up production to address the demand-supply gap in the segment and if so, the details thereof;\n(d) whether strong demand for memory (data storage) cards and advanced chips has tightened global supplies and supported higher prices in past quarters and manufacturers have been sprucing up investments and production capacities to meet market requirements worldwide and the higher memory chip prices have, in turn, led to a rise in production costs for a range of electronic products including smartphones and laptops; and\n(e) if so, the details thereof?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CON-05",
+   "set": "developer_changes",
+   "question": "ACHIEVEMENTS OF NeGP, CSCs AND DeGS\n\n*149. SHRI GANESH SINGH:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) the major achievements of the National e-Governance Plan (NeGP), Common Service Centres (CSCs) and District e-Governance Societies (DeGSs) since their inception;\n(b) whether the Government has undertaken any assessment of their impact on digital inclusion, ease of access to Government services, transparency, citizen satisfaction and rural service delivery and if so, the details thereof;\n(c) the number of CSCs currently operational, services delivered and beneficiaries covered, State and district-wise including Madhya Pradesh particularly Satna district;\n(d) the details of role played by DeGS in implementing e-District and Digital India initiatives at the district level along with the outcomes achieved thereof; and\n(e) the steps being taken by the Government to further strengthen CSCs and DeGS as last-mile digital service delivery institutions under the vision of Digital India?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CON-06",
+   "set": "developer_changes",
+   "question": "DEVELOPMENT OF AI BASED LANGUAGE TRANSLATION\n                     TOOLS UNDER BHASHINI\n\n1497. #     SHRI NARESH BANSAL:\n            SHRI MAYANKKUMAR NAYAK:\n            DR. DINESH SHARMA:\n            SHRI AMAR PAL MAURYA:\n            SHRI MANAN KUMAR MISHRA:\n            DR. MEDHA VISHRAM KULKARNI:\n            SHRI RAJESH PARMANAND SHUKLA:\n\nWill the Minister of Electronics and Information Technology be pleased to state:\n\n(a) the details of the progress made under BHASHINI in the development of Artificial\nIntelligence (AI)-based language translation tools for Indian languages;\n(b) the number of languages and dialects covered under the initiative so far and the\nnumber of datasets prepared therefor;\n(c) whether Government has taken steps to integrate BHASHINI with Government\nservice delivery platforms and e-Governance portals, if so, the details thereof; and\n(d) whether Government has taken any steps to make digital content and services more\naccessible to non-English-speaking citizens, if so, the details thereof?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CON-07",
+   "set": "developer_changes",
+   "question": "EXPANSION OF GLOBAL CAPABILITY CENTRES\n\n1504. DR. SANTRUPT MISRA:\n\nWill the Minister of Electronics and Information Technology be pleased to state:\n\n(a) the number of Global Capability Centres (GCCs) operating in the country and the workforce\nthey have hired;\n(b) the incentives offered to them and the measures taken to promote the hiring of entry level talent\nwith the requisite upskilling; and\n(c) the Government's vision for the expansion of GCC hubs, including to States beyond the\nestablished metros?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CON-08",
+   "set": "developer_changes",
+   "question": "STATUS OF SAFE AND TRUSTED AI PILLAR UNDER INDIAAI MISSION\n\n*66. SHRI SATNAM SINGH SANDHU:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to\nstate:\n\n(a) the objectives and current status of the Safe and Trusted AI pillar under the IndiaAI\nMission;\n(b) the nature of projects selected relating to bias mitigation, explainability, privacy-\npreserving Artificial Intelligence (AI) and machine learning;\n(c) whether the proposed IndiaAI Safety Institute has been operationalised; and\n(d) the manner in which India’s approach to responsible AI aligns with global norms while\nsafeguarding national interests?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CON-09",
+   "set": "developer_changes",
+   "question": "ASSISTANCE TO JHARKHAND AND GUJARAT IN ADOPTING AI\n\n1493. SHRI NATHWANI PARIMAL:\n\nWill the Minister of Electronics and Information Technology be pleased to state:\n\n(a) whether Government is assisting Jharkhand and Gujarat in adopting Artificial\nIntelligence (AI) for governance;\n(b) the projects approved in sectors such as agriculture, healthcare, education, mining,\nforests and disaster management;\n(c) the funds released during the last five years; and\n(d) whether any AI Centres of Excellence, Data Centres, etc. have been established or\nproposed, for both the States, if so, the details thereof?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PART-01-T1",
+   "set": "developer_changes",
+   "question": "ALLOCATION FOR ISM 2.0\n\n464. SHRI EATALA RAJENDER:\nSHRI CHAMALA KIRAN KUMAR REDDY:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the Government worked out a proposal entailing an allocation of Rs 1.25 lakh crore for the India Semiconductor Mission 2.0 as the country looks to advance global chip-making ambitions and cement its position as a semiconductor destination for the world;\n(b) if so, the details thereof along with the progress made, goals set and achieved in Telangana;\n(c) whether India’s semiconductor push is likely to create countless jobs and Government opened semiconductor facilities recently such clusters is likely to bring about economic transformation urges youth to tap new opportunities in the emerging Artificial Intelligence era;\n(d) if so, the details thereof, State-wise particularly for Telangana and Andhra Pradesh;\n(e) the details of jobs given and action plan worked for Viksit Bharat-2047 along with the funds sanctioned and spent therefor; and\n(f) the details of DPRs and other proposals submitted by State Government of Telangana to Central Government and the action taken on semiconductor issues and its development in the said States?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PART-01-T2",
+   "set": "developer_changes",
+   "question": "part b and c only",
+   "follow_up_of": "DF-PART-01-T1"
+  },
+  {
+   "id": "DF-PART-01-T3",
+   "set": "developer_changes",
+   "question": "parts e and f in 200 words",
+   "follow_up_of": "DF-PART-01-T2"
+  },
+  {
+   "id": "DF-PART-02-T1",
+   "set": "developer_changes",
+   "question": "ADVERTISEMENTS LINKED TO CSAM\n\n562.  SHRI MANISH TEWARI:\nSHRI MANICKAM TAGORE B:\nSHRI SURESH KUMAR SHETKAR:\nSHRI VIJAYAKUMAR ALIAS VIJAY VASANTH:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the Government has taken cognizance of reports alleging the dissemination of advertisements linked to Child Sexual Abuse Material (CSAM) on social media platforms in the country and if so, the details thereof along with the action taken thereon;\n(b) whether the existing legal and regulatory framework prescribes specific obligations for intermediaries to detect, prevent and remove advertisements promoting illegal or harmful content and if so, the details thereof;\n(c) whether the Government has assessed the adequacy and effectiveness of the existing regulatory framework governing online advertising and content moderation systems of social media platforms in light of such incidents including AI-based detection of harmful content and if so, the findings thereof;\n(d) whether such advertisements were able to bypass platform safeguards despite “zero tolerance” policies claimed by social media platforms and if so, the reasons for regulatory failure;\n(e) whether the Government proposes to strengthen the regulatory framework for online advertising to prevent the dissemination and monetisation of illegal and harmful content including CSAM and if so, the details thereof;\n(f) whether the Government has coordinated with law enforcement agencies to identify networks linked to such advertisements and associated criminal activities and if so, details thereof;\n(g) whether the links to external platforms such as Telegram used for distribution of illegal content are being effectively monitored and blocked; and\n(h) whether the Government has assessed risks posed to children and vulnerable users due to such content appearing through targeted advertisements and if so, the findings thereof?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PART-02-T2",
+   "set": "developer_changes",
+   "question": "part b and c only",
+   "follow_up_of": "DF-PART-02-T1"
+  },
+  {
+   "id": "DF-PART-02-T3",
+   "set": "developer_changes",
+   "question": "parts e and f in 200 words",
+   "follow_up_of": "DF-PART-02-T2"
+  },
+  {
+   "id": "DF-PART-03-T1",
+   "set": "developer_changes",
+   "question": "AI-ENABLED CYBER THREATS\n\n1729. SHRI G M HARISH BALAYOGI:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) the details of Artificial Intelligence (AI) enabled cyber threats including AI-driven malware, ransomware and autonomous cyber attack tools identified by the Government;\n(b) whether the Government has assessed risks posed by AI-driven malware, ransomware and autonomous attack tools to critical information infrastructure, financial systems and Government networks and if so, the details thereof;\n(c) the details of existing mechanisms for detection, prevention and response to AI-enabled cyber threats;\n(d) the details of capacity-building and cybersecurity preparedness measures undertaken for Government agencies and critical sectors to address such threats;\n(e) the details of research, development and deployment of AI-based cybersecurity solutions for detection and mitigation of emerging cyber threats; and\n(f) the details of steps taken or proposed to be taken by the Government to strengthen India's preparedness, cyber resilience and incident response capabilities against AI-enabled cyber attacks?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PART-03-T2",
+   "set": "developer_changes",
+   "question": "part b and c only",
+   "follow_up_of": "DF-PART-03-T1"
+  },
+  {
+   "id": "DF-PART-03-T3",
+   "set": "developer_changes",
+   "question": "parts e and f in 200 words",
+   "follow_up_of": "DF-PART-03-T2"
+  },
+  {
+   "id": "DF-PART-04-T1",
+   "set": "developer_changes",
+   "question": "ELECTRONICS DEVELOPMENT FUND\n\n†*158. SMT. DELKAR KALABEN MOHANBHAI:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) the number of start-ups to which assistance has been given under the Electronics Development Fund (EDF) and the associated funds across the country, State/UT-wise particularly in the Union Territory of Dadra and Nagar Haveli and Daman and Diu;\n(b) the details of the sector-wise funds disbursed to the said start-ups along with their registered locations;\n(c) the criteria adopted for the selection and monitoring of the progress of the start-ups;\n(d) whether any start-up from the Union Territory of Dadra and Nagar Haveli and Daman and Diu has received benefits from this fund and if so, the details thereof; and\n(e) the details of steps being taken by the Government to extend the EDF assistance to emerging technological sectors?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PART-04-T2",
+   "set": "developer_changes",
+   "question": "only part (a)",
+   "follow_up_of": "DF-PART-04-T1"
+  },
+  {
+   "id": "DF-PART-04-T3",
+   "set": "developer_changes",
+   "question": "give me parts c and d",
+   "follow_up_of": "DF-PART-04-T2"
+  },
+  {
+   "id": "DF-PART-05-T1",
+   "set": "developer_changes",
+   "question": "PROMOTION OF SEMICONDUCTOR MANUFACTURING AND\nSTRENGTHENING OF ELECTRONICS ECOSYSTEM\n\n*246.  SMT.  POONAMBEN HEMATBHAI MAADAM:\n\nWill the MINISTER OF ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the Government has undertaken measures to promote semiconductor manufacturing and strengthen the electronics ecosystem in the country;\n(b) if so, the details thereof including the progress made under the India Semiconductor Mission;\n(c) the details of the incentives and support extended for semiconductor and electronics manufacturing; and\n(d) the details of the expected impact of these initiatives on employment generation, exports and technological self-reliance?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PART-05-T2",
+   "set": "developer_changes",
+   "question": "give me parts c and d",
+   "follow_up_of": "DF-PART-05-T1"
+  },
+  {
+   "id": "DF-PART-05-T3",
+   "set": "developer_changes",
+   "question": "answer part (b) in 100 words",
+   "follow_up_of": "DF-PART-05-T2"
+  },
+  {
+   "id": "DF-PART-06-T1",
+   "set": "developer_changes",
+   "question": "OUTCOMES OF INDIA AI IMPACT SUMMIT 2026 AND\n                 PROGRESS OF INDIAAI MISSION\n\n1494. SMT. JEBI MATHER HISHAM:\n\nWill the Minister of Electronics and Information Technology be pleased to state:\n\n(a) the major outcomes of the India-AI Impact Summit 2026, including international\ncollaborations, investment commitments and the timeline for implementation;\n(b) whether Government has assessed India's global AI position after the Summit, if so,\nthe details thereof;\n(c) whether the progress of key IndiaAI Mission components has been assessed against\ntargets fixed, if so, the achievements and shortfalls;\n(d) whether India's AI compute capacity meets domestic demand and the extent of\ndependence on imported Graphics Processing Units (GPUs) and Tensor Processing\nUnits (TPUs); and\n(e) the number of AI startups, research projects, professionals and jobs supported under\nthe IndiaAI Mission, against targets fixed?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PART-06-T2",
+   "set": "developer_changes",
+   "question": "answer part (b) in 100 words",
+   "follow_up_of": "DF-PART-06-T1"
+  },
+  {
+   "id": "DF-PART-06-T3",
+   "set": "developer_changes",
+   "question": "(d) only, in not more than 150 words",
+   "follow_up_of": "DF-PART-06-T2"
+  },
+  {
+   "id": "DF-PART-07-T1",
+   "set": "developer_changes",
+   "question": "REGULATION OF VIEWING OF PORNOGRAPHIC CONTENT IN PUBLIC\n                          PLACE\n\n1496. SHRI S NIRANJAN REDDY:\n\nWill the Minister of Electronics and Information Technology be pleased to state:\n\n(a) whether Government has taken any measures to discourage or regulate the viewing\nof pornographic content in public places, particularly in the presence of minors;\n(b) whether Government is considering framing a national policy to address the public\nviewing of pornographic content and strengthen safeguards for children;\n(c) the year-wise and State/UT-wise details of cases registered relating to online Child\nSexual Abuse Material (CSAM) under the Information Technology Act, 2000 and other\nrelevant laws during the last five years; and\n(d) the awareness, technological and enforcement measures being undertaken to prevent\nonline circulation of CSAM and public display of obscene content?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PART-07-T2",
+   "set": "developer_changes",
+   "question": "(d) only, in not more than 150 words",
+   "follow_up_of": "DF-PART-07-T1"
+  },
+  {
+   "id": "DF-PART-07-T3",
+   "set": "developer_changes",
+   "question": "only part (a)",
+   "follow_up_of": "DF-PART-07-T2"
+  },
+  {
+   "id": "DF-PLAIN-01",
+   "set": "developer_changes",
+   "question": "Have any of the 24 DLI-approved chip design projects reached commercial deployment and revenue? Have the 175 student-fabricated chips under C2S found commercial use, and have the 15 DLI venture-funded companies disclosed milestones?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PLAIN-02",
+   "set": "developer_changes",
+   "question": "How many transactions were carried out through CSCs in each North Eastern state from 2020-21 to 2024-25?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PLAIN-03",
+   "set": "developer_changes",
+   "question": "Have the rules under the Digital Personal Data Protection Act 2023 been finalised? What is the rollout and enforcement timeline, and what safeguards protect citizens' data from misuse and cyber attacks?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PLAIN-04",
+   "set": "developer_changes",
+   "question": "How many people were trained under PMGDISHA overall and in aspirational districts?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PLAIN-05",
+   "set": "developer_changes",
+   "question": "How many online gaming platforms are registered under the IT Rules, are there clear criteria to tell games of skill from games of chance, how many complaints about fraud and addiction have been received and resolved, and what is being done about gaming addiction and consumer protection?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PLAIN-06",
+   "set": "developer_changes",
+   "question": "Does the government track state-wise GPU access under the IndiaAI Compute Portal? Which are the top ten states? What about the IISc finding that GPU access favours good proposal writers, and has any central funding gone into the Visakhapatnam AI hub?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-PLAIN-07",
+   "set": "developer_changes",
+   "question": "What services does DigiLocker provide, how many users are registered in each State/UT, and what is the Government doing to protect data on the platform?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-ROM-01",
+   "set": "developer_changes",
+   "question": "MEASURES TO REINFORCE TRUST IN DIGITAL GOVERNANCE SYSTEM\n\n1622. THIRU DR. S JAGATHRATCHAKAN:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) the details of issues arising from digital governance initiatives involving integration of identity systems in consumer devices including implications for privacy, user consent, data security, individual autonomy and protection of personal information;\n(b) the details of safeguards established by the Government for ensuring secure collection, storage and processing of data, preventing misuse of personal information and protecting user privacy within digital governance ecosystems;\n(c) the details of progress achieved through efforts directed towards strengthening transparency, accountability and responsible use of digital identity-related technologies across public-facing digital platforms and services;\n(d) the details of regulatory and institutional mechanisms adopted by the Government for monitoring compliance with data protection requirements and addressing concerns relating to privacy and user rights; and\n(e) the details of measures proposed by the Government for reinforcing trust in digital governance systems, improving transparency standards and ensuring citizen-centric implementation of technology-driven public services?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-ROM-02",
+   "set": "developer_changes",
+   "question": "FREE OF COST ADVANCED SEMICONDUCTOR TOOLS TO UNIVERSITIES\n\n1626. SHRI B K PARTHASARATHI:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the Government has provided access to advanced semiconductor/chip design tools from multiple companies to universities free of cost under its semiconductor and chip design promotion initiatives;\n(b) if so, the details of the number and list of universities that have been provided access to such chip design tools, State-wise including district-wise details for Andhra Pradesh;\n(c) the details of the total utilisation of these tools including design hours consumed, State and district-wise particularly for Andhra Pradesh;\n(d) the details of the number of chip tape-outs completed using these tools, institution and State-wise including chips fabricated domestically and overseas; and\n(e) the details of the funds incurred by the Government for provision of such tools and associated capacity-building support, year-wise since inception?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-ROM-03",
+   "set": "developer_changes",
+   "question": "COLLECTION AND USE OF PERSONAL DATA BY FOREIGN DIGITAL/\nTECHNOLOGIES COMPANIES\n\n†1805. SHRI AMRA RAM:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the foreign digital/technology companies are collecting and using the personal data of Indian citizens on a large scale;\n(b) if so, the steps taken by the Government to ensure the security of such data, data storage in the country and the privacy of citizens;\n(c) whether the Government proposes to introduce any new policy or regulatory framework to ensure the accountability of foreign digital companies and compliance with Indian laws; and\n(d) if so, the details thereof and if not, the reasons therefor?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-ROM-04",
+   "set": "developer_changes",
+   "question": "IMPLEMENTATION OF CYBER SECURITY POLICY\n\n2768. DR. ALOK KUMAR SUMAN:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a)  the present status of the implementation of the Digital India programme;\n(b)  the manner in which the Cyber Security policy is being implemented in the country;\n(c)  the current status of the Data Protection law in the country;\n(d)  the steps taken by the Government to increase internet connectivity in rural areas; and\n(e)  the details of policy of the Government to promote the use of Artificial Intelligence?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-ROM-05",
+   "set": "developer_changes",
+   "question": "PROMOTION OF ELECTRONICS MANUFACTURING IN RAYALASEEMA\n\n2833. SHRI G LAKSHMINARAYANA:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) the steps taken by the Government to promote electronics manufacturing in the Rayalaseema region of Andhra Pradesh including incentives and support provided under various Central Government schemes;\n(b) the number of electronics manufacturing units proposed, approved and operational in the Rayalaseema region since the year 2019, district-wise indicating the nature of projects and the employment generated;\n(c) the details of investments committed and realised for electronics manufacturing in the Rayalaseema region along with the Central assistance sanctioned and released, since the year 2019;\n(d) the steps taken by the Government in collaboration with the State Government of Andhra Pradesh to develop electronics manufacturing clusters, common infrastructure, skilling facilities and supply chain ecosystems in the Rayalaseema region; and\n(e) whether the Government proposes to establish new electronics manufacturing clusters or extend additional incentives to accelerate electronics manufacturing in the Rayalaseema region and if so, the details thereof?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-ROM-06",
+   "set": "developer_changes",
+   "question": "IMPLEMENTATION OF RULES UNDER DPDP ACT, 2023\n\n3943.   SMT. JUNE MALIAH:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the Government has finalized the implementation rules under the Digital Personal Data Protection Act, 2023;\n(b)  if so, the timeline for rollout and enforcement; and\n(c) the details of safeguards being ensured to protect citizens' data from misuse and cyberattacks?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CLEAN-01",
+   "set": "developer_changes",
+   "question": "PROHIBITION OF HOLDING SOCIAL MEDIA ACCOUNTS\nFOR CHILDREN UNDER 16 YEARS\n\n*248.  SHRI GURMEET SINGH MEET HAYER:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) whether the Government has studied global regulatory frameworks including recent international legislations prohibiting children under 16 years from holding social media accounts to protect minors online;\n(b) if so, the details of any assessment conducted on the feasibility, digital rights implications, privacy concerns and enforcement challenges of implementing age-verification mechanisms in the country;\n(c) whether any specific guidelines put in place to regulate the use of social media platforms by educational institutions for communicating with students to protect minors from cyberbullying or harmful content and if so, the details thereof;\n(d) whether any legislative or regulatory proposals are under consideration of the Government to mandate parental consent or age-gating measures online and if so, the details thereof; and\n(e) the details of stakeholder consultations held so far along with the proposed timeline for implementing child-safety regulations on digital platforms?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CLEAN-02",
+   "set": "developer_changes",
+   "question": "IMPLEMENTATION OF FUTURESKILLS PRIME PROGRAMME\n\n*342.   DR. INDRA HANG SUBBA:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) the details of the implementation of the FutureSkills PRIME programme since its inception including the total number of candidates enrolled, trained and certified, State-wise;\n(b) the total funds allocated and utilised under the programme during the last five years, year and State-wise;\n(c) whether the Government has taken any steps to ensure the participation of youth from North Eastern and Himalayan States including Sikkim under the programme and if so, the details thereof;\n(d) the number of beneficiaries from Sikkim who have enrolled, completed training and received certifications under the programme since its launch; and\n(e) whether the Government proposes establishing dedicated training centres or partnering with higher educational institutions in Sikkim and other North Eastern States and if so, the details thereof?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CLEAN-03",
+   "set": "developer_changes",
+   "question": "SOFTWARE TECHNOLOGY PARKS SCHEME\n\n*344.   SHRI B K PARTHASARATHI:\n\nWill the Minister of ELECTRONICS AND INFORMATION TECHNOLOGY be pleased to state:\n\n(a) the details of Software Technology Parks (STPs) Scheme implemented across the country during each of the last three years, State-wise;\n(b) the details of the amount of investment made in STP units during each of the last three years, State-wise;\n(c) the details of the volume and value of exports and imports carried out through STP units during each of the last three years, State-wise;\n(d) the details of the average time taken to grant approvals under the Single Window Clearance System for STP proposals along with any service-level timelines prescribed; and\n(e) the details of measures taken by the Government to further streamline approvals and improve ease of doing business for STP units?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CLEAN-04",
+   "set": "developer_changes",
+   "question": "PROTECTION OF GOVERNMENT DIGITAL INFRASTRUCTURE\n                          AGAINST\n                 AI-ENABLED CYBER THREATS\n\n1498. SHRI AKHILESH PRASAD SINGH:\n\nWill the Minister of Electronics and Information Technology be pleased to state:\n\n(a) whether Government has undertaken a comprehensive security audit of critical\nGovernment digital infrastructure against Artificial Intelligence-enabled cyber threats\nand ransomware attacks;\n(b) whether vulnerabilities have been identified in digital public platforms and cloud-\nbased Government services;\n(c) the measures taken to strengthen cyber resilience, threat intelligence and incident\nresponse capabilities; and\n(d) whether a national framework is under preparation to secure Government digital\ninfrastructure against emerging cyber risks?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CLEAN-05",
+   "set": "developer_changes",
+   "question": "PROHIBITION OF SEXUALLY EXPLOITATIVE MATERIAL\n                  ON ELECTRONIC PLATFORMS\n\n1500. # SHRI NEERAJ DANGI:\n\nWill the Minister of Electronics and Information Technology be pleased to state:\n\n(a) whether it is a fact that advertisements and other material relating to sexual\nexploitation of children are abundantly available on electronic platforms;\n(b) if so, the details thereof and the action taken by Government to immediately\ndeactivate such material; and\n(c) Government's policy with regard to advertisements displayed on Instagram and the\nreasons for displaying such material on platforms accessible in India?",
+   "follow_up_of": null
+  },
+  {
+   "id": "DF-CLEAN-06",
+   "set": "developer_changes",
+   "question": "DIGITAL INCLUSION OF MARGINALISED AND MINORITY\n                         COMMUNITIES\n\n1502. SMT. RAJATHI :\n\nWill the Minister of Electronics and Information Technology be pleased to state:\n\n(a) whether Government has conducted or commissioned research to identify barriers\npreventing minorities, Scheduled Castes, Scheduled Tribes and women from effectively\naccessing digital public services;\n(b) what specific studies have been undertaken or commissioned to understand the\ngender gap in digital inclusion;\n(c) whether the Ministry has coordinated with the Ministry of Minority Affairs to\nimprove digital literacy and access to digital public infrastructure among minority\ncommunities; and\n(d) the measures taken by the Ministry to bridge this digital gap?",
+   "follow_up_of": null
+  }
+ ]
+}

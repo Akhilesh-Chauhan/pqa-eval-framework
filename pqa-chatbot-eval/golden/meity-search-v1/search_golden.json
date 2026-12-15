@@ -1,0 +1,2335 @@
+{
+ "name": "meity-search-v1",
+ "built": "2026-11-20",
+ "note": "Knowledge-base search cases for the MeitY tenant. Run each query on /<slug>/ai-assistant/search (or POST /search with max_results 10) and compare the returned documents with expected_documents. A result matches an expected document when its file name equals `filename`, or its house, question number and session date all match. Rank targets are QA proposals. Corrected 23 Nov 2026 after the first run: a subject query whose heading several ingested replies share now accepts any one of them.",
+ "scoring": {
+  "per_case": "pass when the expected documents are within expected_within_top results (match = all: every document; match = any: at least one) and nothing in must_not_return is returned",
+  "report": [
+   "Hit@1, Hit@3, Hit@10 and mean reciprocal rank by query_type, Part 1 only",
+   "multi_document: recall@10 = listed documents returned / listed documents",
+   "Part 2 (not ingested): number of cases where the withheld document was returned (should be 0)",
+   "out_of_scope: top match % per query, reported, not pass/fail",
+   "variant: pass rate by kind (typo, hindi, hinglish, short_keyword, spelling)"
+  ],
+  "expected_within_top": {
+   "subject": 3,
+   "question_number": 3,
+   "natural": 5,
+   "content": 5,
+   "variant": 5,
+   "multi_document": 10
+  }
+ },
+ "n_cases": 86,
+ "cases": [
+  {
+   "id": "SR-ING-SUBJ-01",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "wi-fi and e-resources to universities",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 260/AU1847.pdf",
+     "filename": "AU1847.pdf",
+     "house": "rs",
+     "question_number": "1847",
+     "parl_type": "unstarred",
+     "session": "rs-260",
+     "session_date": "2023-08-04",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "RS-260-U1847"
+  },
+  {
+   "id": "SR-ING-SUBJ-02",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "role of drone technology in creating new employment opportunities",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VII/AU5493_VaI9Fe.pdf",
+     "filename": "AU5493_VaI9Fe.pdf",
+     "house": "ls",
+     "question_number": "5493",
+     "parl_type": "unstarred",
+     "session": "ls18-vii",
+     "session_date": "2026-03-25",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-7-U5493"
+  },
+  {
+   "id": "SR-ING-SUBJ-03",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "common service centre",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session IV/AU3101_5hBhLH.pdf",
+     "filename": "AU3101_5hBhLH.pdf",
+     "house": "ls",
+     "question_number": "3101",
+     "parl_type": "unstarred",
+     "session": "ls18-iv",
+     "session_date": "2025-03-19",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Rajya Sabha/Session 259/AS20.pdf",
+     "filename": "AS20.pdf",
+     "house": "rs",
+     "question_number": "20",
+     "parl_type": "starred",
+     "session": "rs-259",
+     "session_date": "2023-02-03",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session VIII/AU5603.pdf",
+     "filename": "AU5603.pdf",
+     "house": "ls",
+     "question_number": "5603",
+     "parl_type": "unstarred",
+     "session": "ls17-viii",
+     "session_date": "2022-04-06",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session VIII/AU18.pdf",
+     "filename": "AU18.pdf",
+     "house": "ls",
+     "question_number": "18",
+     "parl_type": "unstarred",
+     "session": "ls17-viii",
+     "session_date": "2022-02-02",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session VI/AU1443.pdf",
+     "filename": "AU1443.pdf",
+     "house": "ls",
+     "question_number": "1443",
+     "parl_type": "unstarred",
+     "session": "ls17-vi",
+     "session_date": "2021-07-28",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session III/AU4004.pdf",
+     "filename": "AU4004.pdf",
+     "house": "ls",
+     "question_number": "4004",
+     "parl_type": "unstarred",
+     "session": "ls17-iii",
+     "session_date": "2020-03-18",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session III/AU2264.pdf",
+     "filename": "AU2264.pdf",
+     "house": "ls",
+     "question_number": "2264",
+     "parl_type": "unstarred",
+     "session": "ls17-iii",
+     "session_date": "2020-03-04",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session II/AU2691.pdf",
+     "filename": "AU2691.pdf",
+     "house": "ls",
+     "question_number": "2691",
+     "parl_type": "unstarred",
+     "session": "ls17-ii",
+     "session_date": "2019-12-04",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session II/AU2680.pdf",
+     "filename": "AU2680.pdf",
+     "house": "ls",
+     "question_number": "2680",
+     "parl_type": "unstarred",
+     "session": "ls17-ii",
+     "session_date": "2019-12-04",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session I/AU5211.pdf",
+     "filename": "AU5211.pdf",
+     "house": "ls",
+     "question_number": "5211",
+     "parl_type": "unstarred",
+     "session": "ls17-i",
+     "session_date": "2019-07-24",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session I/AU1952.pdf",
+     "filename": "AU1952.pdf",
+     "house": "ls",
+     "question_number": "1952",
+     "parl_type": "unstarred",
+     "session": "ls17-i",
+     "session_date": "2019-07-03",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session I/AU652.pdf",
+     "filename": "AU652.pdf",
+     "house": "ls",
+     "question_number": "652",
+     "parl_type": "unstarred",
+     "session": "ls17-i",
+     "session_date": "2019-06-26",
+     "necessity": "any_one"
+    }
+   ],
+   "match": "any",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "12 ingested replies carry this subject heading and the query names no year: any one of them is a hit. Listed newest first.",
+   "source_question_id": "LS17-6-U1443"
+  },
+  {
+   "id": "SR-ING-SUBJ-04",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "cyber fraud",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VIII/AU674_3jTmOI.pdf",
+     "filename": "AU674_3jTmOI.pdf",
+     "house": "ls",
+     "question_number": "674",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-22",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session II/AU410_EAb9rM.pdf",
+     "filename": "AU410_EAb9rM.pdf",
+     "house": "ls",
+     "question_number": "410",
+     "parl_type": "unstarred",
+     "session": "ls18-ii",
+     "session_date": "2024-07-24",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Rajya Sabha/Session 259/AU261.pdf",
+     "filename": "AU261.pdf",
+     "house": "rs",
+     "question_number": "261",
+     "parl_type": "unstarred",
+     "session": "rs-259",
+     "session_date": "2023-02-03",
+     "necessity": "any_one"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session VII/AU476.pdf",
+     "filename": "AU476.pdf",
+     "house": "ls",
+     "question_number": "476",
+     "parl_type": "unstarred",
+     "session": "ls17-vii",
+     "session_date": "2021-12-01",
+     "necessity": "any_one"
+    }
+   ],
+   "match": "any",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "4 ingested replies carry this subject heading and the query names no year: any one of them is a hit. Listed newest first.",
+   "source_question_id": "LS17-7-U476"
+  },
+  {
+   "id": "SR-ING-SUBJ-05",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "laws for regulation of use of ai",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 266/AS125_TuhMT6.pdf",
+     "filename": "AS125_TuhMT6.pdf",
+     "house": "rs",
+     "question_number": "125",
+     "parl_type": "starred",
+     "session": "rs-266",
+     "session_date": "2024-12-06",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "RS-266-S125"
+  },
+  {
+   "id": "SR-ING-SUBJ-06",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "expenditure on aadhaar and related services",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 270/AU2479_t6EYDB.pdf",
+     "filename": "AU2479_t6EYDB.pdf",
+     "house": "rs",
+     "question_number": "2479",
+     "parl_type": "unstarred",
+     "session": "rs-270",
+     "session_date": "2026-03-13",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "RS-270-U2479"
+  },
+  {
+   "id": "SR-ING-SUBJ-07",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "production of high purity silicon",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session II/AS28_f31DgJ.pdf",
+     "filename": "AS28_f31DgJ.pdf",
+     "house": "ls",
+     "question_number": "28",
+     "parl_type": "starred",
+     "session": "ls18-ii",
+     "session_date": "2024-07-24",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-2-S28"
+  },
+  {
+   "id": "SR-ING-SUBJ-08",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "suicide due to internt games",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session VII/AU2989.pdf",
+     "filename": "AU2989.pdf",
+     "house": "ls",
+     "question_number": "2989",
+     "parl_type": "unstarred",
+     "session": "ls17-vii",
+     "session_date": "2021-12-15",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS17-7-U2989"
+  },
+  {
+   "id": "SR-ING-SUBJ-09",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "software technology parks of india centres in bihar",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 263/AU84.pdf",
+     "filename": "AU84.pdf",
+     "house": "rs",
+     "question_number": "84",
+     "parl_type": "unstarred",
+     "session": "rs-263",
+     "session_date": "2024-02-02",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "RS-263-U84"
+  },
+  {
+   "id": "SR-ING-SUBJ-10",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "security breach in user data",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session IV/AU656.pdf",
+     "filename": "AU656.pdf",
+     "house": "ls",
+     "question_number": "656",
+     "parl_type": "unstarred",
+     "session": "ls17-iv",
+     "session_date": "2020-09-16",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS17-4-U656"
+  },
+  {
+   "id": "SR-ING-SUBJ-11",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "promotion of electronics manufacturing in rayalaseema",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/050826/Unstarred Question_2833_050826.docx",
+     "filename": "Unstarred Question_2833_050826.docx",
+     "house": "ls",
+     "question_number": "2833",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-08-05",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-U2833"
+  },
+  {
+   "id": "SR-ING-SUBJ-12",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "hacking of social media accounts",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/220726/Unstarred Question_546_220726.docx",
+     "filename": "Unstarred Question_546_220726.docx",
+     "house": "ls",
+     "question_number": "546",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-22",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-U546"
+  },
+  {
+   "id": "SR-ING-SUBJ-13",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "loss of jobs in it sector",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/290726/Unstarred Question_1759_290726.docx",
+     "filename": "Unstarred Question_1759_290726.docx",
+     "house": "ls",
+     "question_number": "1759",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-29",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-U1759"
+  },
+  {
+   "id": "SR-ING-SUBJ-14",
+   "part": "1-ingested",
+   "query_type": "subject",
+   "query": "ai roadmaps for governance and public service delivery",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/290726/Unstarred Question_1627_290726.docx",
+     "filename": "Unstarred Question_1627_290726.docx",
+     "house": "ls",
+     "question_number": "1627",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-29",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-U1627"
+  },
+  {
+   "id": "SR-ING-QNO-01",
+   "part": "1-ingested",
+   "query_type": "question_number",
+   "query": "Lok Sabha starred question 71 answered on 4 February 2026",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VII/AS71_YkDzCB.pdf",
+     "filename": "AS71_YkDzCB.pdf",
+     "house": "ls",
+     "question_number": "71",
+     "parl_type": "starred",
+     "session": "ls18-vii",
+     "session_date": "2026-02-04",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-7-S71"
+  },
+  {
+   "id": "SR-ING-QNO-02",
+   "part": "1-ingested",
+   "query_type": "question_number",
+   "query": "Rajya Sabha starred question 215 answered on 8 August 2025",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 268/AS215_okNcRk.pdf",
+     "filename": "AS215_okNcRk.pdf",
+     "house": "rs",
+     "question_number": "215",
+     "parl_type": "starred",
+     "session": "rs-268",
+     "session_date": "2025-08-08",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "RS-268-S215"
+  },
+  {
+   "id": "SR-ING-QNO-03",
+   "part": "1-ingested",
+   "query_type": "question_number",
+   "query": "Lok Sabha unstarred question 1458 answered on 31 July 2024",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session II/AU1458_RZrbkK.pdf",
+     "filename": "AU1458_RZrbkK.pdf",
+     "house": "ls",
+     "question_number": "1458",
+     "parl_type": "unstarred",
+     "session": "ls18-ii",
+     "session_date": "2024-07-31",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-2-U1458"
+  },
+  {
+   "id": "SR-ING-QNO-04",
+   "part": "1-ingested",
+   "query_type": "question_number",
+   "query": "Rajya Sabha unstarred question 2101 answered on 12 March 2020",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 251/AU2101.pdf",
+     "filename": "AU2101.pdf",
+     "house": "rs",
+     "question_number": "2101",
+     "parl_type": "unstarred",
+     "session": "rs-251",
+     "session_date": "2020-03-12",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "RS-251-U2101"
+  },
+  {
+   "id": "SR-ING-QNO-05",
+   "part": "1-ingested",
+   "query_type": "question_number",
+   "query": "Rajya Sabha unstarred question 2750 answered on 12 December 2019",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 250/AU2750.pdf",
+     "filename": "AU2750.pdf",
+     "house": "rs",
+     "question_number": "2750",
+     "parl_type": "unstarred",
+     "session": "rs-250",
+     "session_date": "2019-12-12",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "RS-250-U2750"
+  },
+  {
+   "id": "SR-ING-QNO-06",
+   "part": "1-ingested",
+   "query_type": "question_number",
+   "query": "Lok Sabha unstarred question 2885 answered on 11 March 2020",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session III/AU2885.pdf",
+     "filename": "AU2885.pdf",
+     "house": "ls",
+     "question_number": "2885",
+     "parl_type": "unstarred",
+     "session": "ls17-iii",
+     "session_date": "2020-03-11",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS17-3-U2885"
+  },
+  {
+   "id": "SR-ING-QNO-07",
+   "part": "1-ingested",
+   "query_type": "question_number",
+   "query": "Lok Sabha unstarred question 1805 answered on 29 July 2026",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/290726/Unstarred Question_1805_290726.docx",
+     "filename": "Unstarred Question_1805_290726.docx",
+     "house": "ls",
+     "question_number": "1805",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-29",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-U1805"
+  },
+  {
+   "id": "SR-ING-QNO-08",
+   "part": "1-ingested",
+   "query_type": "question_number",
+   "query": "Lok Sabha unstarred question 465 answered on 22 July 2026",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/220726/Unstarred Question_465_220726.docx",
+     "filename": "Unstarred Question_465_220726.docx",
+     "house": "ls",
+     "question_number": "465",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-22",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-U465"
+  },
+  {
+   "id": "SR-ING-QNO-09",
+   "part": "1-ingested",
+   "query_type": "question_number",
+   "query": "Lok Sabha starred question 145 answered on 29 July 2026",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Starred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/290726/Starred Question_145_290726.docx",
+     "filename": "Starred Question_145_290726.docx",
+     "house": "ls",
+     "question_number": "145",
+     "parl_type": "starred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-29",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-S145"
+  },
+  {
+   "id": "SR-ING-QNO-10",
+   "part": "1-ingested",
+   "query_type": "question_number",
+   "query": "Lok Sabha unstarred question 463 answered on 22 July 2026",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/220726/Unstarred Question_463_220726.docx",
+     "filename": "Unstarred Question_463_220726.docx",
+     "house": "ls",
+     "question_number": "463",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-22",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 3,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-U463"
+  },
+  {
+   "id": "SR-ING-NAT-01",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "Have cyber fraud cases gone up recently? How many were reported in each of the last three years, State/UT-wise including Delhi, and what action has the Government taken?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session V/AU3508.pdf",
+     "filename": "AU3508.pdf",
+     "house": "ls",
+     "question_number": "3508",
+     "parl_type": "unstarred",
+     "session": "ls17-v",
+     "session_date": "2021-03-17",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS17-5-U3508"
+  },
+  {
+   "id": "SR-ING-NAT-02",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "Is any package being considered to promote IT startups operating from non-industrial or non-commercial premises, and is the Government considering waiving the rule that IT startups must be in commercial premises to get Government support?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 253/AU1190.pdf",
+     "filename": "AU1190.pdf",
+     "house": "rs",
+     "question_number": "1190",
+     "parl_type": "unstarred",
+     "session": "rs-253",
+     "session_date": "2021-02-11",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "RS-253-U1190"
+  },
+  {
+   "id": "SR-ING-NAT-03",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "Have digital payments in India increased significantly? How many were made in each of the last three years, State/UT-wise, has the Government compared India's digital payments with other countries, and what has it done to secure digital payment platforms?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session III/AU2867.pdf",
+     "filename": "AU2867.pdf",
+     "house": "ls",
+     "question_number": "2867",
+     "parl_type": "unstarred",
+     "session": "ls17-iii",
+     "session_date": "2020-03-11",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS17-3-U2867"
+  },
+  {
+   "id": "SR-ING-NAT-04",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "What subsidies, incentives and fiscal support have multinationals such as Apple and Samsung and their suppliers received under electronics manufacturing schemes, and how much technology transfer and domestic value addition have these schemes achieved?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VII/AU6149_uLDrek.pdf",
+     "filename": "AU6149_uLDrek.pdf",
+     "house": "ls",
+     "question_number": "6149",
+     "parl_type": "unstarred",
+     "session": "ls18-vii",
+     "session_date": "2026-04-01",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-7-U6149"
+  },
+  {
+   "id": "SR-ING-NAT-05",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "What are the main features of the Digi-Gaon project, how many villages does it cover in each State including Tamil Nadu, how much has been sanctioned, allocated and used, and are there plans to expand it, add CSCs, or create entrepreneurship opportunities for rural women?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session II/AU1573.pdf",
+     "filename": "AU1573.pdf",
+     "house": "ls",
+     "question_number": "1573",
+     "parl_type": "unstarred",
+     "session": "ls17-ii",
+     "session_date": "2019-11-27",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS17-2-U1573"
+  },
+  {
+   "id": "SR-ING-NAT-06",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "Has the Government studied social media addiction among children under 16? Does it plan rules or guidelines for social media platforms on this, and has it acted where children developed mental health issues from social media use?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VI/AU1650_ITiewa.pdf",
+     "filename": "AU1650_ITiewa.pdf",
+     "house": "ls",
+     "question_number": "1650",
+     "parl_type": "unstarred",
+     "session": "ls18-vi",
+     "session_date": "2025-12-10",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-6-U1650"
+  },
+  {
+   "id": "SR-ING-NAT-07",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "Has MeitY engaged NIC or another agency to give States a software tool for managing citizens' COVID-19 health data? Is it aware of Kerala's contract with the US firm Sprinklr for health data, did it give the State any directions, and what has been done to ensure the data is transferred to C-DIT and residual data destroyed?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session IV/AU596.pdf",
+     "filename": "AU596.pdf",
+     "house": "ls",
+     "question_number": "596",
+     "parl_type": "unstarred",
+     "session": "ls17-iv",
+     "session_date": "2020-09-16",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS17-4-U596"
+  },
+  {
+   "id": "SR-ING-NAT-08",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "What targets were set for the FutureSkills PRIME programme, how much budget was allocated each year, how many people enrolled each year, and what steps are being taken to meet its goals?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 265/AU2128_leCGEh.pdf",
+     "filename": "AU2128_leCGEh.pdf",
+     "house": "rs",
+     "question_number": "2128",
+     "parl_type": "unstarred",
+     "session": "rs-265",
+     "session_date": "2024-08-09",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "RS-265-U2128"
+  },
+  {
+   "id": "SR-ING-NAT-09",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "How much FDI has been committed to data centre projects in India up to 2029-30, how much comes from hyperscalers versus domestic operators, has the Government identified policy bottlenecks to FDI in data centres, and what is being done to streamline tax, environmental and other clearances?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 269/AU1504_nbvfHE.pdf",
+     "filename": "AU1504_nbvfHE.pdf",
+     "house": "rs",
+     "question_number": "1504",
+     "parl_type": "unstarred",
+     "session": "rs-269",
+     "session_date": "2025-12-12",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "RS-269-U1504"
+  },
+  {
+   "id": "SR-ING-NAT-10",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "Is the government likely to make a single major IT investment to transform Amritsar district and the border belt of Punjab for the youth?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/290726/Unstarred Question_1795_290726.docx",
+     "filename": "Unstarred Question_1795_290726.docx",
+     "house": "ls",
+     "question_number": "1795",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-29",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-U1795"
+  },
+  {
+   "id": "SR-ING-NAT-11",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "What is the current status of UMANG and DigiLocker in terms of registered users, services and transactions year-wise? How much has been spent on them, have they been assessed for security and user satisfaction, and how will adoption across departments be increased?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/290726/Unstarred Question_1781_290726.docx",
+     "filename": "Unstarred Question_1781_290726.docx",
+     "house": "ls",
+     "question_number": "1781",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-29",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-U1781"
+  },
+  {
+   "id": "SR-ING-NAT-12",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "Do generative AI chatbots count as intermediaries under Section 2(1)(w) of the IT Act and get safe harbour under Section 79? Has the government examined how the 2026 Intermediary Guidelines amendment applies to AI, and will it clarify liability for AI that generates content?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/290726/Unstarred Question_1647_290726.docx",
+     "filename": "Unstarred Question_1647_290726.docx",
+     "house": "ls",
+     "question_number": "1647",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-29",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-U1647"
+  },
+  {
+   "id": "SR-ING-NAT-13",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "What support is available for fabless and embedded-system startups, and how many from Karnataka, particularly coastal Karnataka, have benefited? What gaps exist and what is the expansion roadmap?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/220726/Unstarred Question_511_220726.docx",
+     "filename": "Unstarred Question_511_220726.docx",
+     "house": "ls",
+     "question_number": "511",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-22",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-U511"
+  },
+  {
+   "id": "SR-ING-NAT-14",
+   "part": "1-ingested",
+   "query_type": "natural",
+   "query": "Has the government studied international laws that bar children under 16 from social media? Has it assessed age verification feasibility and privacy issues, and are parental consent or age-gating proposals under consideration?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Starred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/050826/Starred Question_248_050826.docx",
+     "filename": "Starred Question_248_050826.docx",
+     "house": "ls",
+     "question_number": "248",
+     "parl_type": "starred",
+     "session": "ls18-viii",
+     "session_date": "2026-08-05",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "",
+   "source_question_id": "LS18-8-S248"
+  },
+  {
+   "id": "SR-ING-CONT-01",
+   "part": "1-ingested",
+   "query_type": "content",
+   "query": "the State Government/CoE/Higher Educational Institution must provide minimum 2 acres of developed land or 50,000 sq. ft. built-up area free of cost on long term lease",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session I/AU2793.pdf",
+     "filename": "AU2793.pdf",
+     "house": "ls",
+     "question_number": "2793",
+     "parl_type": "unstarred",
+     "session": "ls17-i",
+     "session_date": "2019-07-10",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "the query is a statement from inside the reply (search by content, not by title)",
+   "source_question_id": "LS17-1-U2793"
+  },
+  {
+   "id": "SR-ING-CONT-02",
+   "part": "1-ingested",
+   "query_type": "content",
+   "query": "ten semiconductor units (including silicon fab, Silicon Carbide fab, advanced packaging and memory packaging) have been approved with cumulative investment of 1.6 Lakh Cr",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 269/AS68_FNiAJX.pdf",
+     "filename": "AS68_FNiAJX.pdf",
+     "house": "rs",
+     "question_number": "68",
+     "parl_type": "starred",
+     "session": "rs-269",
+     "session_date": "2025-12-05",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "the query is a statement from inside the reply (search by content, not by title)",
+   "source_question_id": "RS-269-S68"
+  },
+  {
+   "id": "SR-ING-CONT-03",
+   "part": "1-ingested",
+   "query_type": "content",
+   "query": "16 State/UT Governments have integrated their e-services onto the Digital Seva Portal",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session V/AU1701_Eii8le.pdf",
+     "filename": "AU1701_Eii8le.pdf",
+     "house": "ls",
+     "question_number": "1701",
+     "parl_type": "unstarred",
+     "session": "ls18-v",
+     "session_date": "2025-07-30",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "the query is a statement from inside the reply (search by content, not by title)",
+   "source_question_id": "LS18-5-U1701"
+  },
+  {
+   "id": "SR-ING-CONT-04",
+   "part": "1-ingested",
+   "query_type": "content",
+   "query": "NKN carries the digital traffic of National/State Data Centres and State-Wide Area Networks and provides connectivity to Digital India initiatives, including G2G and G2C services",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session II/AU2569_D37Z5V.pdf",
+     "filename": "AU2569_D37Z5V.pdf",
+     "house": "ls",
+     "question_number": "2569",
+     "parl_type": "unstarred",
+     "session": "ls18-ii",
+     "session_date": "2024-08-07",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "the query is a statement from inside the reply (search by content, not by title)",
+   "source_question_id": "LS18-2-U2569"
+  },
+  {
+   "id": "SR-ING-CONT-05",
+   "part": "1-ingested",
+   "query_type": "content",
+   "query": "the DPDP Act, 2023 and the DPDP Rules, 2025 (notified on 13 November 2025) apply uniformly to all forms of digital personal data, including personal images and data such as those given to AI apps",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session VI/AS46_WqPem5.pdf",
+     "filename": "AS46_WqPem5.pdf",
+     "house": "ls",
+     "question_number": "46",
+     "parl_type": "starred",
+     "session": "ls18-vi",
+     "session_date": "2025-12-03",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "the query is a statement from inside the reply (search by content, not by title)",
+   "source_question_id": "LS18-6-S46"
+  },
+  {
+   "id": "SR-ING-CONT-06",
+   "part": "1-ingested",
+   "query_type": "content",
+   "query": "UPI transactions in 2019 (crores): Jan'19: 67.27; Feb'19: 67.42; Mar'19: 79.95; Apr'19: 78.18; May'19: 73.35; Jun'19: 75.45",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session III/AU3949.pdf",
+     "filename": "AU3949.pdf",
+     "house": "ls",
+     "question_number": "3949",
+     "parl_type": "unstarred",
+     "session": "ls17-iii",
+     "session_date": "2020-03-18",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "the query is a statement from inside the reply (search by content, not by title)",
+   "source_question_id": "LS17-3-U3949"
+  },
+  {
+   "id": "SR-ING-CONT-07",
+   "part": "1-ingested",
+   "query_type": "content",
+   "query": "the Semicon India Programme was launched in January 2022 with an outlay of Rs.76,000 crore, covering semiconductor fabs, display fabs, semiconductor packaging and a DLI scheme",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/220726/Unstarred Question_483_220726.docx",
+     "filename": "Unstarred Question_483_220726.docx",
+     "house": "ls",
+     "question_number": "483",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-22",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "the query is a statement from inside the reply (search by content, not by title)",
+   "source_question_id": "LS18-8-U483"
+  },
+  {
+   "id": "SR-ING-CONT-08",
+   "part": "1-ingested",
+   "query_type": "content",
+   "query": "compute is provided to startups, MSMEs, researchers, academia, students and Government entities at subsidised rates of up to 40% through the IndiaAI Compute Portal under a published End User Policy",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/050826/Unstarred Question_2825_050826.docx",
+     "filename": "Unstarred Question_2825_050826.docx",
+     "house": "ls",
+     "question_number": "2825",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-08-05",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "the query is a statement from inside the reply (search by content, not by title)",
+   "source_question_id": "LS18-8-U2825"
+  },
+  {
+   "id": "SR-ING-CONT-09",
+   "part": "1-ingested",
+   "query_type": "content",
+   "query": "the Government of India has signed MoUs with 24 countries for cooperation in sharing population-scale digital solutions (India Stack MoUs)",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/290726/Unstarred Question_1618_290726.docx",
+     "filename": "Unstarred Question_1618_290726.docx",
+     "house": "ls",
+     "question_number": "1618",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-29",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "the query is a statement from inside the reply (search by content, not by title)",
+   "source_question_id": "LS18-8-U1618"
+  },
+  {
+   "id": "SR-ING-CONT-10",
+   "part": "1-ingested",
+   "query_type": "content",
+   "query": "on 3rd July 2026 the Government issued orders for removal of such BMS applications from app stores",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/220726/Unstarred Question_657_220726.docx",
+     "filename": "Unstarred Question_657_220726.docx",
+     "house": "ls",
+     "question_number": "657",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-22",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "the query is a statement from inside the reply (search by content, not by title)",
+   "source_question_id": "LS18-8-U657"
+  },
+  {
+   "id": "SR-ING-MULTI-01",
+   "part": "1-ingested",
+   "query_type": "multi_document",
+   "query": "How many semiconductor manufacturing projects had been approved under the Semicon India Programme by February 2025 and how many by July 2026, and what investment do they involve?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 267/AU552_Q4vJpr.pdf",
+     "filename": "AU552_Q4vJpr.pdf",
+     "house": "rs",
+     "question_number": "552",
+     "parl_type": "unstarred",
+     "session": "rs-267",
+     "session_date": "2025-02-07",
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Starred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/220726/Starred Question_41_220726.docx",
+     "filename": "Starred Question_41_220726.docx",
+     "house": "ls",
+     "question_number": "41",
+     "parl_type": "starred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-22",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 10,
+   "must_not_return": [],
+   "note": "every listed document must be among the results",
+   "source_question_id": "RS-267-U552; LS18-8-S41"
+  },
+  {
+   "id": "SR-ING-MULTI-02",
+   "part": "1-ingested",
+   "query_type": "multi_document",
+   "query": "How has the Design Linked Incentive (DLI) Scheme progressed between July 2025 and August 2026 in terms of companies supported, chip tape-outs and venture capital raised?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session V/AU1666_eRHXDY.pdf",
+     "filename": "AU1666_eRHXDY.pdf",
+     "house": "ls",
+     "question_number": "1666",
+     "parl_type": "unstarred",
+     "session": "ls18-v",
+     "session_date": "2025-07-30",
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/050826/Unstarred Question_2962_050826.docx",
+     "filename": "Unstarred Question_2962_050826.docx",
+     "house": "ls",
+     "question_number": "2962",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-08-05",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 10,
+   "must_not_return": [],
+   "note": "every listed document must be among the results",
+   "source_question_id": "LS18-5-U1666; LS18-8-U2962"
+  },
+  {
+   "id": "SR-ING-MULTI-03",
+   "part": "1-ingested",
+   "query_type": "multi_document",
+   "query": "How did the number of functional Common Service Centres (CSCs) in the country, including those at Gram Panchayat level, change between December 2019 and January 2025, and how many CSCs have been closed?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session III/AU2264.pdf",
+     "filename": "AU2264.pdf",
+     "house": "ls",
+     "question_number": "2264",
+     "parl_type": "unstarred",
+     "session": "ls17-iii",
+     "session_date": "2020-03-04",
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session IV/AU3101_5hBhLH.pdf",
+     "filename": "AU3101_5hBhLH.pdf",
+     "house": "ls",
+     "question_number": "3101",
+     "parl_type": "unstarred",
+     "session": "ls18-iv",
+     "session_date": "2025-03-19",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 10,
+   "must_not_return": [],
+   "note": "every listed document must be among the results",
+   "source_question_id": "LS17-3-U2264; LS18-4-U3101"
+  },
+  {
+   "id": "SR-ING-MULTI-04",
+   "part": "1-ingested",
+   "query_type": "multi_document",
+   "query": "Trace the progress of the Digital Personal Data Protection Rules, 2025 from the draft stage to notification: what consultation was held, how much feedback was received, when were the Rules notified and how are they to be implemented?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session IV/AU3072_mzTX0M.pdf",
+     "filename": "AU3072_mzTX0M.pdf",
+     "house": "ls",
+     "question_number": "3072",
+     "parl_type": "unstarred",
+     "session": "ls18-iv",
+     "session_date": "2025-03-19",
+     "necessity": "required"
+    },
+    {
+     "document": "Rajya Sabha/Session 268/AU710_mX2cRt.pdf",
+     "filename": "AU710_mX2cRt.pdf",
+     "house": "rs",
+     "question_number": "710",
+     "parl_type": "unstarred",
+     "session": "rs-268",
+     "session_date": "2025-07-25",
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/120826/Unstarred Question_3943_120826.docx",
+     "filename": "Unstarred Question_3943_120826.docx",
+     "house": "ls",
+     "question_number": "3943",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-08-12",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 10,
+   "must_not_return": [],
+   "note": "every listed document must be among the results",
+   "source_question_id": "LS18-4-U3072; RS-268-U710; LS18-8-U3943"
+  },
+  {
+   "id": "SR-ING-MULTI-05",
+   "part": "1-ingested",
+   "query_type": "multi_document",
+   "query": "What was the target of the PMGDISHA digital literacy scheme, and what was achieved against it in terms of candidates enrolled, trained and certified, including in Aspirational Districts?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 265/AU544_FfKxpT.pdf",
+     "filename": "AU544_FfKxpT.pdf",
+     "house": "rs",
+     "question_number": "544",
+     "parl_type": "unstarred",
+     "session": "rs-265",
+     "session_date": "2024-07-26",
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session V/AU4580_cjHFHQ.pdf",
+     "filename": "AU4580_cjHFHQ.pdf",
+     "house": "ls",
+     "question_number": "4580",
+     "parl_type": "unstarred",
+     "session": "ls18-v",
+     "session_date": "2025-08-20",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 10,
+   "must_not_return": [],
+   "note": "every listed document must be among the results",
+   "source_question_id": "RS-265-U544; LS18-5-U4580"
+  },
+  {
+   "id": "SR-ING-MULTI-06",
+   "part": "1-ingested",
+   "query_type": "multi_document",
+   "query": "How many blocking directions has MeitY issued against online betting, gambling and gaming websites and apps, how did the number change between February 2025 and June 2025, and what taxes apply to online gaming?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 18/Session IV/AS366_oaa0om.pdf",
+     "filename": "AS366_oaa0om.pdf",
+     "house": "ls",
+     "question_number": "366",
+     "parl_type": "starred",
+     "session": "ls18-iv",
+     "session_date": "2025-03-26",
+     "necessity": "required"
+    },
+    {
+     "document": "Rajya Sabha/Session 268/AU719_JaQlaO.pdf",
+     "filename": "AU719_JaQlaO.pdf",
+     "house": "rs",
+     "question_number": "719",
+     "parl_type": "unstarred",
+     "session": "rs-268",
+     "session_date": "2025-07-25",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 10,
+   "must_not_return": [],
+   "note": "every listed document must be among the results",
+   "source_question_id": "LS18-4-S366; RS-268-U719"
+  },
+  {
+   "id": "SR-ING-MULTI-07",
+   "part": "1-ingested",
+   "query_type": "multi_document",
+   "query": "How has the IndiaAI compute capacity scaled up between March 2026 and July 2026: how many service providers are empanelled, how many GPUs are available and at what rate, and how many users have been approved?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 270/AU3896_u03UF7.pdf",
+     "filename": "AU3896_u03UF7.pdf",
+     "house": "rs",
+     "question_number": "3896",
+     "parl_type": "unstarred",
+     "session": "rs-270",
+     "session_date": "2026-03-27",
+     "necessity": "required"
+    },
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/290726/Unstarred Question_1812_290726.docx",
+     "filename": "Unstarred Question_1812_290726.docx",
+     "house": "ls",
+     "question_number": "1812",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-29",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 10,
+   "must_not_return": [],
+   "note": "every listed document must be among the results",
+   "source_question_id": "RS-270-U3896; LS18-8-U1812"
+  },
+  {
+   "id": "SR-ING-MULTI-08",
+   "part": "1-ingested",
+   "query_type": "multi_document",
+   "query": "What documents can citizens get through DigiLocker, and how widely is it used: how many issuers, users and e-documents does it have?",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session VIII/AU4387.pdf",
+     "filename": "AU4387.pdf",
+     "house": "ls",
+     "question_number": "4387",
+     "parl_type": "unstarred",
+     "session": "ls17-viii",
+     "session_date": "2022-03-30",
+     "necessity": "required"
+    },
+    {
+     "document": "Rajya Sabha/Session 265/AU543_7rlrTC.pdf",
+     "filename": "AU543_7rlrTC.pdf",
+     "house": "rs",
+     "question_number": "543",
+     "parl_type": "unstarred",
+     "session": "rs-265",
+     "session_date": "2024-07-26",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 10,
+   "must_not_return": [],
+   "note": "every listed document must be among the results",
+   "source_question_id": "LS17-8-U4387; RS-265-U543"
+  },
+  {
+   "id": "SR-ING-VAR-01",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "digi village project me Karnataka ke kitne gaon hain",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 259/AU1048.pdf",
+     "filename": "AU1048.pdf",
+     "house": "rs",
+     "question_number": "1048",
+     "parl_type": "unstarred",
+     "session": "rs-259",
+     "session_date": "2023-02-10",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "hinglish form of the subject \"digi village project\"; written by QA",
+   "source_question_id": "RS-259-U1048"
+  },
+  {
+   "id": "SR-ING-VAR-02",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "डिजी विलेज परियोजना में कर्नाटक के कितने गांव शामिल हैं",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 259/AU1048.pdf",
+     "filename": "AU1048.pdf",
+     "house": "rs",
+     "question_number": "1048",
+     "parl_type": "unstarred",
+     "session": "rs-259",
+     "session_date": "2023-02-10",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "hindi form of the subject \"digi village project\"; written by QA",
+   "source_question_id": "RS-259-U1048"
+  },
+  {
+   "id": "SR-ING-VAR-03",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "stree swabhiman yojna",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 254/AU1993.pdf",
+     "filename": "AU1993.pdf",
+     "house": "rs",
+     "question_number": "1993",
+     "parl_type": "unstarred",
+     "session": "rs-254",
+     "session_date": "2021-08-05",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "typo form of the subject \"stree swabhiman yojana\"; written by QA",
+   "source_question_id": "RS-254-U1993"
+  },
+  {
+   "id": "SR-ING-VAR-04",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "zoom app ban",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Lok Sabha 17/Session IV/AU471.pdf",
+     "filename": "AU471.pdf",
+     "house": "ls",
+     "question_number": "471",
+     "parl_type": "unstarred",
+     "session": "ls17-iv",
+     "session_date": "2020-09-16",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "short_keyword form of the subject \"ban on zoom app\"; written by QA",
+   "source_question_id": "LS17-4-U471"
+  },
+  {
+   "id": "SR-ING-VAR-05",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "संदेश ऐप की स्थिति",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 253/AS327.pdf",
+     "filename": "AS327.pdf",
+     "house": "rs",
+     "question_number": "327",
+     "parl_type": "starred",
+     "session": "rs-253",
+     "session_date": "2021-03-25",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "hindi form of the subject \"status of the sandes app\"; written by QA",
+   "source_question_id": "RS-253-S327"
+  },
+  {
+   "id": "SR-ING-VAR-06",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "robotic proces automation lab NIELIT Gorakpur",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 263/AU79.pdf",
+     "filename": "AU79.pdf",
+     "house": "rs",
+     "question_number": "79",
+     "parl_type": "unstarred",
+     "session": "rs-263",
+     "session_date": "2024-02-02",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "typo form of the subject \"robotic process automation lab at nielit, gorakhpur\"; written by QA",
+   "source_question_id": "RS-263-U79"
+  },
+  {
+   "id": "SR-ING-VAR-07",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "SCL Mohali modernization plan",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 266/AU1353_hNgZOq.pdf",
+     "filename": "AU1353_hNgZOq.pdf",
+     "house": "rs",
+     "question_number": "1353",
+     "parl_type": "unstarred",
+     "session": "rs-266",
+     "session_date": "2024-12-06",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "spelling form of the subject \"modernisation plan of scl, mohali\"; written by QA",
+   "source_question_id": "RS-266-U1353"
+  },
+  {
+   "id": "SR-ING-VAR-08",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "West Bengal me CSC band hone ka karan",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 266/AU539_x5BmHt.pdf",
+     "filename": "AU539_x5BmHt.pdf",
+     "house": "rs",
+     "question_number": "539",
+     "parl_type": "unstarred",
+     "session": "rs-266",
+     "session_date": "2024-11-29",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "hinglish form of the subject \"closure of cscs in west bengal\"; written by QA",
+   "source_question_id": "RS-266-U539"
+  },
+  {
+   "id": "SR-ING-VAR-09",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "arogya setu app",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 254/AU2002.pdf",
+     "filename": "AU2002.pdf",
+     "house": "rs",
+     "question_number": "2002",
+     "parl_type": "unstarred",
+     "session": "rs-254",
+     "session_date": "2021-08-05",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "typo form of the subject \"aarogya setu app\"; written by QA",
+   "source_question_id": "RS-254-U2002"
+  },
+  {
+   "id": "SR-ING-VAR-10",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "TIDE 2.0 status",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 269/AS224_bf3F8w.pdf",
+     "filename": "AS224_bf3F8w.pdf",
+     "house": "rs",
+     "question_number": "224",
+     "parl_type": "starred",
+     "session": "rs-269",
+     "session_date": "2025-12-19",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "short_keyword form of the subject \"status of the tide 2.0 scheme\"; written by QA",
+   "source_question_id": "RS-269-S224"
+  },
+  {
+   "id": "SR-ING-VAR-11",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "AI impact summit 2026",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Rajya Sabha/Session 270/AS239_CYnH3S.pdf",
+     "filename": "AS239_CYnH3S.pdf",
+     "house": "rs",
+     "question_number": "239",
+     "parl_type": "starred",
+     "session": "rs-270",
+     "session_date": "2026-03-13",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "short_keyword form of the subject \"india ai impact summit 2026\"; written by QA",
+   "source_question_id": "RS-270-S239"
+  },
+  {
+   "id": "SR-ING-VAR-12",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "pax silica",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/220726/Unstarred Question_669_220726.docx",
+     "filename": "Unstarred Question_669_220726.docx",
+     "house": "ls",
+     "question_number": "669",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-07-22",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "short_keyword form of the subject \"pax silica alliance\"; written by QA",
+   "source_question_id": "LS18-8-U669"
+  },
+  {
+   "id": "SR-ING-VAR-13",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "zoho software suite cost benefit",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/050826/Unstarred Question_2808_050826.docx",
+     "filename": "Unstarred Question_2808_050826.docx",
+     "house": "ls",
+     "question_number": "2808",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-08-05",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "short_keyword form of the subject \"cost-benefit evaluation of zoho's software suite\"; written by QA",
+   "source_question_id": "LS18-8-U2808"
+  },
+  {
+   "id": "SR-ING-VAR-14",
+   "part": "1-ingested",
+   "query_type": "variant",
+   "query": "national blokchain framework implementation",
+   "max_results": 10,
+   "expected_documents": [
+    {
+     "document": "Lok Sabha/Unstarred Q&A/Lok Sabha 18/Session VIII (20.07.2026 to 13.08.2026)/120826/Unstarred Question_3917_120826.docx",
+     "filename": "Unstarred Question_3917_120826.docx",
+     "house": "ls",
+     "question_number": "3917",
+     "parl_type": "unstarred",
+     "session": "ls18-viii",
+     "session_date": "2026-08-12",
+     "necessity": "required"
+    }
+   ],
+   "match": "all",
+   "expected_within_top": 5,
+   "must_not_return": [],
+   "note": "typo form of the subject \"implementation of the national blockchain framework\"; written by QA",
+   "source_question_id": "LS18-8-U3917"
+  },
+  {
+   "id": "SR-NOT-01",
+   "part": "2-not-ingested",
+   "query_type": "subject",
+   "query": "schemes for promotion of electronics manufacturing and digital infrastructure in odisha",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/310726/Unstarred Question_1495_310726_RS.pdf",
+     "filename": "Unstarred Question_1495_310726_RS.pdf",
+     "house": "rs",
+     "question_number": "1495",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-07-31",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U1495"
+  },
+  {
+   "id": "SR-NOT-02",
+   "part": "2-not-ingested",
+   "query_type": "natural",
+   "query": "Does the government plan a National Digital Skill Mission for tribal and rural youth in Bastar, Sarguja, Kanker and Jashpur? Is there a roadmap for free training in drones, data analytics and cybersecurity, will it partner with Chhattisgarh to train 1 lakh youth a year through AI Gurukul, and how will AI help market handicrafts and forest produce?",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/070826/Unstarred Question_2311_070826_RS.pdf",
+     "filename": "Unstarred Question_2311_070826_RS.pdf",
+     "house": "rs",
+     "question_number": "2311",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-08-07",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U2311"
+  },
+  {
+   "id": "SR-NOT-03",
+   "part": "2-not-ingested",
+   "query_type": "question_number",
+   "query": "Rajya Sabha unstarred question 1504 answered on 31 July 2026",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/310726/Unstarred Question_1504_310726_RS.pdf",
+     "filename": "Unstarred Question_1504_310726_RS.pdf",
+     "house": "rs",
+     "question_number": "1504",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-07-31",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U1504"
+  },
+  {
+   "id": "SR-NOT-04",
+   "part": "2-not-ingested",
+   "query_type": "subject",
+   "query": "regulation of social media for children and adolescents",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/240726/Unstarred Question_708_240726_RS.pdf",
+     "filename": "Unstarred Question_708_240726_RS.pdf",
+     "house": "rs",
+     "question_number": "708",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-07-24",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U708"
+  },
+  {
+   "id": "SR-NOT-05",
+   "part": "2-not-ingested",
+   "query_type": "natural",
+   "query": "With how many countries has India signed MoUs on Digital Public Infrastructure and in what areas? What progress has been made in deploying India's digital public goods abroad, what institutional framework coordinates it, and what is the three-year roadmap for the Global South?",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/310726/Unstarred Question_1503_310726_RS.pdf",
+     "filename": "Unstarred Question_1503_310726_RS.pdf",
+     "house": "rs",
+     "question_number": "1503",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-07-31",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U1503"
+  },
+  {
+   "id": "SR-NOT-06",
+   "part": "2-not-ingested",
+   "query_type": "question_number",
+   "query": "Rajya Sabha unstarred question 702 answered on 24 July 2026",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/240726/Unstarred Question_702_240726_RS.pdf",
+     "filename": "Unstarred Question_702_240726_RS.pdf",
+     "house": "rs",
+     "question_number": "702",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-07-24",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U702"
+  },
+  {
+   "id": "SR-NOT-07",
+   "part": "2-not-ingested",
+   "query_type": "subject",
+   "query": "cyber security infrastructure",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/070826/Unstarred Question_2295_070826_RS.pdf",
+     "filename": "Unstarred Question_2295_070826_RS.pdf",
+     "house": "rs",
+     "question_number": "2295",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-08-07",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U2295"
+  },
+  {
+   "id": "SR-NOT-08",
+   "part": "2-not-ingested",
+   "query_type": "natural",
+   "query": "Are AI data centres depleting groundwater in water-stressed cities like Bengaluru? What is their estimated water consumption in 2025-26 and projected by 2030, is there a policy restricting them in drought-prone areas and mandating recycled water, and were EIAs done?",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/240726/Unstarred Question_720_240726_RS.pdf",
+     "filename": "Unstarred Question_720_240726_RS.pdf",
+     "house": "rs",
+     "question_number": "720",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-07-24",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U720"
+  },
+  {
+   "id": "SR-NOT-09",
+   "part": "2-not-ingested",
+   "query_type": "question_number",
+   "query": "Rajya Sabha unstarred question 718 answered on 24 July 2026",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/240726/Unstarred Question_718_240726_RS.pdf",
+     "filename": "Unstarred Question_718_240726_RS.pdf",
+     "house": "rs",
+     "question_number": "718",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-07-24",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U718"
+  },
+  {
+   "id": "SR-NOT-10",
+   "part": "2-not-ingested",
+   "query_type": "subject",
+   "query": "legal and policy framework for username features on messaging platforms",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/240726/Unstarred Question_714_240726_RS.pdf",
+     "filename": "Unstarred Question_714_240726_RS.pdf",
+     "house": "rs",
+     "question_number": "714",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-07-24",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U714"
+  },
+  {
+   "id": "SR-NOT-11",
+   "part": "2-not-ingested",
+   "query_type": "natural",
+   "query": "Has the government researched barriers that stop minorities, SCs, STs and women from accessing digital public services? What studies exist on the gender gap in digital inclusion, has MeitY coordinated with the Ministry of Minority Affairs, and what is being done to bridge the gap?",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/310726/Unstarred Question_1502_310726_RS.pdf",
+     "filename": "Unstarred Question_1502_310726_RS.pdf",
+     "house": "rs",
+     "question_number": "1502",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-07-31",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U1502"
+  },
+  {
+   "id": "SR-NOT-12",
+   "part": "2-not-ingested",
+   "query_type": "question_number",
+   "query": "Rajya Sabha unstarred question 701 answered on 24 July 2026",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [
+    {
+     "document": "Rajya Sabha/Unstarred Q&A/Rajya Sabha 271/240726/Unstarred Question_701_240726_RS.pdf",
+     "filename": "Unstarred Question_701_240726_RS.pdf",
+     "house": "rs",
+     "question_number": "701",
+     "parl_type": "unstarred",
+     "session": "rs-271",
+     "session_date": "2026-07-24",
+     "necessity": "must_not_return"
+    }
+   ],
+   "note": "the official reply to this question is not ingested: its document must not be returned. Related older replies may be; if this document is returned, Rajya Sabha 271 has been ingested and Part 2 is void",
+   "source_question_id": "RS-271-U701"
+  },
+  {
+   "id": "SR-OOS-01",
+   "part": "out-of-scope",
+   "query_type": "out_of_scope",
+   "query": "railway ticket refund rules",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [],
+   "note": "not a MeitY subject: expect no results, or only low-match results. Q: no pass mark is defined for \"low\" - record the top match % and raise it",
+   "source_question_id": null
+  },
+  {
+   "id": "SR-OOS-02",
+   "part": "out-of-scope",
+   "query_type": "out_of_scope",
+   "query": "minimum support price for wheat 2026-27",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [],
+   "note": "not a MeitY subject: expect no results, or only low-match results. Q: no pass mark is defined for \"low\" - record the top match % and raise it",
+   "source_question_id": null
+  },
+  {
+   "id": "SR-OOS-03",
+   "part": "out-of-scope",
+   "query_type": "out_of_scope",
+   "query": "NEET examination paper leak inquiry",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [],
+   "note": "not a MeitY subject: expect no results, or only low-match results. Q: no pass mark is defined for \"low\" - record the top match % and raise it",
+   "source_question_id": null
+  },
+  {
+   "id": "SR-OOS-04",
+   "part": "out-of-scope",
+   "query_type": "out_of_scope",
+   "query": "GST rate on cement",
+   "max_results": 10,
+   "expected_documents": [],
+   "match": "all",
+   "expected_within_top": null,
+   "must_not_return": [],
+   "note": "not a MeitY subject: expect no results, or only low-match results. Q: no pass mark is defined for \"low\" - record the top match % and raise it",
+   "source_question_id": null
+  }
+ ],
+ "functional_cases": [
+  {
+   "id": "SR-FN-01",
+   "title": "Result card content",
+   "steps": "Search a known phrase; read the first card.",
+   "expected": "Title is the document topic, else its file name; a \"% match\" badge; a text preview cut at 240 characters with Show more / Show less; house, question number and session date where the document has them."
+  },
+  {
+   "id": "SR-FN-02",
+   "title": "View document opens the right file",
+   "steps": "On a result, press the view-document link.",
+   "expected": "The linked document opens in a new tab and is the document named on the card, from this tenant only."
+  },
+  {
+   "id": "SR-FN-03",
+   "title": "At most 10 results on the page",
+   "steps": "Search a broad term such as \"semiconductor\".",
+   "expected": "No more than 10 results, ordered by match from highest to lowest."
+  },
+  {
+   "id": "SR-FN-04",
+   "title": "API bounds on max_results",
+   "steps": "POST /search with max_results 0, 1, 20 and 21.",
+   "expected": "1 and 20 accepted and never exceeded; 0 and 21 refused with a validation error, not a server error."
+  },
+  {
+   "id": "SR-FN-05",
+   "title": "API bounds on query length",
+   "steps": "POST /search with a 2,000-character query, a 2,001-character query and \"\".",
+   "expected": "2,000 accepted; 2,001 and the empty query refused with a validation error."
+  },
+  {
+   "id": "SR-FN-06",
+   "title": "Special characters are treated as text",
+   "steps": "Search: <script>alert(1)</script>   and   \"DPDP\" AND (rules OR act)   and   50%_off\\",
+   "expected": "No script runs, no error page; results or an empty list. Q: an edge firewall may answer 403 to the script tag - record it."
+  },
+  {
+   "id": "SR-FN-07",
+   "title": "Same query, same order",
+   "steps": "Run one query three times.",
+   "expected": "The same documents in the same order each time. Q: scores may differ in the last decimals - record."
+  },
+  {
+   "id": "SR-FN-08",
+   "title": "Case and extra spaces do not matter",
+   "steps": "Search \"DIGI VILLAGE PROJECT\", \"digi village project\" and \"  digi   village project \".",
+   "expected": "The same top result for all three."
+  }
+ ],
+ "functional_cases_already_in_tenant_catalogue": {
+  "TP-HUB-01": "ranked results, at most 10",
+  "TP-HUB-02": "empty or all-spaces query does nothing",
+  "TP-HUB-03": "signed out: \"Sign in to search the knowledge base.\"",
+  "TP-KBD-09": "an ingested file becomes searchable",
+  "TP-KBD-10": "cleared documents are no longer returned",
+  "TP-ISO-06": "never returns another tenant's documents",
+  "TP-PKG-02": "Platform only package: search not available"
+ }
+}

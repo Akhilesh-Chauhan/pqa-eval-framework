@@ -3,7 +3,7 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "PQA Evaluation Framework v0.2 — test suites, AI Assistant evaluation and the live platform (23 Nov 2026)",
-    "output": ".archify/architecture-pqa-eval-framework-20261123-162550/pqa-evaluation-framework.html",
+    "output": ".archify/architecture-pqa-eval-framework-20261215-132029/pqa-evaluation-framework.html",
     "quality_profile": "showcase"
   },
   "components": [
@@ -380,7 +380,7 @@
   "boundaries": [
     {
       "kind": "region",
-      "label": "pqa-qa (this repo) — Playwright suites",
+      "label": "pqa-qa — Playwright suites",
       "wraps": [
         "session",
         "admin-report",
@@ -397,7 +397,7 @@
     },
     {
       "kind": "region",
-      "label": "PQA_Chabot_Evaluation (companion repo)",
+      "label": "pqa-chatbot-eval — AI Assistant evaluation",
       "wraps": [
         "capture",
         "captured",
@@ -599,10 +599,10 @@
       "dot": "violet",
       "title": "Changed since v0.1 (29 Oct)",
       "items": [
-        "The vendored Ragas scorer and MLflow plan are replaced by PQA_Chabot_Evaluation: RAGAS + MeitY judges on Claude Sonnet 5",
+        "The vendored Ragas scorer and MLflow plan are replaced by pqa-chatbot-eval: RAGAS + MeitY judges on Claude Sonnet 5",
         "AI Assistant Search mode is evaluated next to Generate reply, in one combined report",
         "New: design conformance suite (DS-* cases) and the Document Intelligence recorder",
-        "score_di.py can export DI drafts as PQA_Chabot_Evaluation rows, so the same judges score drafting"
+        "score_di.py can export DI drafts as pqa-chatbot-eval rows, so the same judges score drafting"
       ]
     },
     {

@@ -16,7 +16,7 @@ that tenant's knowledge base.
 ![PQA Evaluation Framework v0.2 architecture](docs/architecture/pqa-evaluation-framework.png)
 
 **How to read it.** The diagram has three regions: the pqa-qa suites at the top left, the AI Assistant
-evaluation (`pqa-chatbot-eval`, drawn as PQA_Chabot_Evaluation) at the bottom left, and the live platform they test on the right. Each row is one suite: what
+evaluation (`pqa-chatbot-eval`) at the bottom left, and the live platform they test on the right. Each row is one suite: what
 it reads is above it, the results it writes are to its left, and the part of the platform it drives is to its right.
 Solid arrows are calls and data the framework handles itself. Dashed arrows are indirect: the sign-in cookies, the
 judge calls and the platform team's ingestion. The box colour gives its kind: green for suites and services, purple
